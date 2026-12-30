@@ -1,0 +1,317 @@
+[
+  {
+    "filename": "01_finops_principles.md",
+    "chunk_id": "1",
+    "text": "# FinOps Principles\n\n## Purpose\n\nThis document summarizes the core principles used to guide a FinOps practice and provides a clean reference for RAG retrieval.\n\n## Principles\n\n### Teams need to collaborate\n\nFinOps requires engineering, finance, product, procurement, and leadership to work together instead of treating cloud cost as a finance-only problem.\n\n### Business value drives technology decisions\n\nTechnology choices should be evaluated based on the value they create, not only on raw spend reduction.\n\n### Everyone takes ownership for their technology usage\n\nTeams that create or consume technology should be accountable for understanding and improving their usage patterns.\n\n### FinOps data should be accessible, timely, and accurate"
+  },
+  {
+    "filename": "01_finops_principles.md",
+    "chunk_id": "2",
+    "text": "ng and improving their usage patterns.\n\n### FinOps data should be accessible, timely, and accurate\n\nDecision-making depends on cost and usage data being available quickly and in a form that teams can trust.\n\n### FinOps should be enabled centrally\n\nA central practice should provide standards, tooling, education, and governance while allowing teams to act locally.\n\n### Take advantage of the variable cost model of the cloud\n\nCloud pricing flexibility should be used intentionally through rightsizing, scheduling, elasticity, and commitment management.\n\n## Why this matters for an AWS project\n\nIn an AWS environment, these principles translate into:"
+  },
+  {
+    "filename": "01_finops_principles.md",
+    "chunk_id": "3",
+    "text": ".\n\n## Why this matters for an AWS project\n\nIn an AWS environment, these principles translate into:\n\n* shared ownership of Cost and Usage Report analysis\n* clear tagging standards\n* regular review of EC2, S3, Redshift, and data platform spend\n* a balance between optimization and delivery speed\n\n## Typical questions this document helps answer\n\n* What is FinOps trying to achieve?\n* Why is collaboration important in cloud cost management?\n* Why is optimization not only about cutting spend?\n* Why should engineering teams care about cost data?\n\n## Metadata\n\n* source: finops\\_framework\\_adapted\n* section: principles\n* document\\_type: framework\\_reference\n* authority: official\\_adapted\n\n\\## Cloud Financial Management"
+  },
+  {
+    "filename": "01_finops_principles.md",
+    "chunk_id": "4",
+    "text": "ocument\\_type: framework\\_reference\n* authority: official\\_adapted\n\n\\## Cloud Financial Management\n\nCloud financial management refers to the discipline of managing cloud costs, budgeting, forecasting, and financial accountability.\n\nIt includes:\n\n\\- cost visibility\n\n\\- budgeting\n\n\\- forecasting\n\n\\- allocation\n\n\\- optimization\n\n\\- financial governance\n\nFinOps is a key operating model used to implement cloud financial management practices in cloud environments."
+  },
+  {
+    "filename": "02_finops_scopes.md",
+    "chunk_id": "1",
+    "text": "# FinOps Scopes\n\n## Purpose\nThis document defines how spending can be segmented into practical scopes for analysis and decision-making.\n\n## Definition\nA FinOps scope is a defined segment of technology-related spending aligned to business constructs such as products, cost centers, environments, or teams.\n\n## Why scopes matter\nScopes make FinOps usable. Without scopes, cost analysis stays too broad and actionability stays weak.\n\n## Recommended scopes for this AWS RAG project\n### Scope: Product\nUse when a platform supports multiple products or customer-facing offerings.\n\n### Scope: Cost Center\nUse when finance accountability is organized around departments or budgets.\n\n### Scope: Environment\nUse when separating production, staging, development, and sandbox cost is important."
+  },
+  {
+    "filename": "02_finops_scopes.md",
+    "chunk_id": "2",
+    "text": ": Environment\nUse when separating production, staging, development, and sandbox cost is important.\n\n### Scope: Team\nUse when ownership is tied to engineering squads, analytics teams, or platform groups.\n\n### Scope: Account\nUse when AWS accounts map cleanly to business or platform boundaries.\n\n### Scope: Workload\nUse when a single workload, pipeline, model, dashboard, or application needs dedicated tracking.\n\n## Example scope model\n- Product: FinOps Assistant\n- Team: Data Platform\n- Environment: Production\n- Account: aws-prod-finops\n- Workload: daily-cost-ingestion-pipeline\n\n## Typical questions this document helps answer\n- What unit should we use to analyze spend?\n- Should we group by product, environment, or team?\n- How do we align cost analysis with business ownership?"
+  },
+  {
+    "filename": "02_finops_scopes.md",
+    "chunk_id": "3",
+    "text": "e group by product, environment, or team?\n- How do we align cost analysis with business ownership?\n\n## Metadata\n- source: finops_framework_adapted\n- section: scopes\n- document_type: framework_reference\n- authority: official_adapted"
+  },
+  {
+    "filename": "03_finops_personas.md",
+    "chunk_id": "1",
+    "text": "# FinOps Personas\n\n## Purpose\nThis document lists the main personas involved in a FinOps practice and clarifies their roles in an AWS-focused organization.\n\n## Core personas\n### FinOps Practitioner\nCoordinates the practice, translates between teams, defines standards, and drives reporting, education, and optimization workflows.\n\n### Engineering\nOwns resource usage, architecture choices, deployment patterns, and service-level cost drivers.\n\n### Finance\nValidates reporting, supports budgeting and forecasting, and helps align cost visibility to financial planning.\n\n### Leadership\nSets business priorities, approves targets, and evaluates trade-offs between performance, resilience, and spend.\n\n### Procurement\nSupports negotiations, commitment planning, and vendor management."
+  },
+  {
+    "filename": "03_finops_personas.md",
+    "chunk_id": "2",
+    "text": "ce, and spend.\n\n### Procurement\nSupports negotiations, commitment planning, and vendor management.\n\n### Product\nConnects cloud spend to product value, usage patterns, and customer outcomes.\n\n## Allied personas\n### IT Asset Management\nHelps align software, licensing, and asset tracking.\n\n### IT Financial Management\nSupports financial governance and cost planning.\n\n### IT Service Management\nConnects service operations to usage and cost behavior.\n\n### Security\nEvaluates controls, risk posture, and compliance-related cost impact.\n\n### Sustainability\nConnects optimization efforts to environmental impact where relevant."
+  },
+  {
+    "filename": "03_finops_personas.md",
+    "chunk_id": "3",
+    "text": "impact.\n\n### Sustainability\nConnects optimization efforts to environmental impact where relevant.\n\n## AWS mapping examples\n- Engineering: EC2 rightsizing, Redshift cluster design, data pipeline scheduling\n- Finance: monthly variance analysis, forecast review\n- Leadership: budget thresholds, target unit economics\n- Procurement: Savings Plans and Reserved Instance coverage strategy\n\n## Typical questions this document helps answer\n- Who should act on a cost anomaly?\n- Which team owns rate optimization?\n- Why must finance and engineering both be involved?\n\n## Metadata\n- source: finops_framework_adapted\n- section: personas\n- document_type: framework_reference\n- authority: official_adapted"
+  },
+  {
+    "filename": "04_finops_domains_capabilities.md",
+    "chunk_id": "1",
+    "text": "# FinOps Domains and Capabilities\n\n## Purpose\nThis document organizes the major FinOps outcome areas and the capabilities that support them.\n\n## Domain: Understand Usage & Cost\n### Goal\nCreate visibility into what is being used, by whom, and at what cost.\n\n### Capabilities\n- Data Ingestion\n- Allocation\n- Reporting & Analytics\n- Anomaly Management\n\n### Example AWS interpretation\n- ingest AWS CUR data\n- allocate cost with tags and account mappings\n- build cost dashboards\n- detect unusual cost spikes\n\n## Domain: Quantify Business Value\n### Goal\nConnect spend to planning, forecasting, budgets, benchmarks, and business outcomes.\n\n### Capabilities\n- Planning & Estimating\n- Forecasting\n- Budgeting\n- KPIs & Benchmarking\n- Unit Economics"
+  },
+  {
+    "filename": "04_finops_domains_capabilities.md",
+    "chunk_id": "2",
+    "text": "abilities\n- Planning & Estimating\n- Forecasting\n- Budgeting\n- KPIs & Benchmarking\n- Unit Economics\n\n### Example AWS interpretation\n- estimate monthly run rate\n- compare actuals versus budget\n- track cost per product, dashboard, pipeline, or customer cohort\n\n## Domain: Optimize Usage & Cost\n### Goal\nImprove technology efficiency without losing needed business value.\n\n### Capabilities\n- Architecting & Workload Placement\n- Usage Optimization\n- Rate Optimization\n- Licensing & SaaS\n- Sustainability\n\n### Example AWS interpretation\n- rightsize EC2\n- optimize S3 storage class usage\n- review Redshift sizing and pause patterns\n- improve commitment coverage strategy\n\n## Domain: Manage the FinOps Practice\n### Goal\nRun FinOps as an operating model, not as a one-off reporting exercise."
+  },
+  {
+    "filename": "04_finops_domains_capabilities.md",
+    "chunk_id": "3",
+    "text": "he FinOps Practice\n### Goal\nRun FinOps as an operating model, not as a one-off reporting exercise.\n\n### Capabilities\n- Executive Strategy Alignment\n- FinOps Practice Operations\n- Governance, Policy & Risk\n- FinOps Education & Enablement\n- Invoicing & Chargeback\n- FinOps Assessment\n- Automation, Tools & Services\n- Intersecting Disciplines\n\n### Example AWS interpretation\n- define monthly review cadence\n- establish policy for untagged resources\n- automate anomaly alerts and remediation suggestions\n\n## Retrieval hints\nThis document should be used whenever the user asks:\n- which part of FinOps a task belongs to\n- which capability is relevant\n- how to classify a cost-management activity"
+  },
+  {
+    "filename": "04_finops_domains_capabilities.md",
+    "chunk_id": "4",
+    "text": "nOps a task belongs to\n- which capability is relevant\n- how to classify a cost-management activity\n\n## Metadata\n- source: finops_framework_adapted\n- section: domains_capabilities\n- document_type: framework_reference\n- authority: official_adapted"
+  },
+  {
+    "filename": "05_finops_kpis_glossary.md",
+    "chunk_id": "1",
+    "text": "# FinOps KPI and Glossary Reference\n\n## Purpose\n\nThis document standardizes common FinOps metrics and terms for consistent retrieval.\n\n## KPI references\n\n### Monthly cloud spend\n\nTotal technology spend for a defined period and scope.\n\n### Variance to budget\n\nDifference between actual spend and planned budget.\n\n### Forecast accuracy\n\nDifference between forecasted and actual spend.\n\n### Cost per workload\n\nAllocated spend divided by the number of tracked workloads.\n\n### Cost per dashboard\n\nAllocated spend divided by the number of active dashboards or reporting assets.\n\n### Cost per pipeline run\n\nAllocated spend divided by pipeline execution count.\n\n### Commitment coverage\n\nShare of eligible spend covered by Savings Plans or Reserved Instances.\n\n### Commitment utilization"
+  },
+  {
+    "filename": "05_finops_kpis_glossary.md",
+    "chunk_id": "2",
+    "text": "hare of eligible spend covered by Savings Plans or Reserved Instances.\n\n### Commitment utilization\n\nDegree to which purchased commitments are actually consumed.\n\n### Tagging coverage\n\nShare of spend attached to complete and valid business tags.\n\n### Untagged spend\n\nSpend that cannot be assigned accurately because of missing or invalid tags.\n\n## Glossary\n\n### Amortized cost\n\nCost distributed across the time period of a commitment so that committed spend is represented more evenly.\n\n### Unblended cost\n\nDirect line-item cost without blended averaging.\n\n### Idle resource\n\nA resource that incurs cost while delivering low or no useful value.\n\n### Rightsizing\n\nAdjusting resource size to better match actual demand.\n\n### Allocation\n\nAssigning shared or direct spend to business-relevant scopes."
+  },
+  {
+    "filename": "05_finops_kpis_glossary.md",
+    "chunk_id": "3",
+    "text": "atch actual demand.\n\n### Allocation\n\nAssigning shared or direct spend to business-relevant scopes.\n\n### Unit economics\n\nCost measured per business or operational unit, such as per customer, product, dataset, or pipeline.\n\n### Anomaly\n\nA cost or usage pattern that deviates meaningfully from expected behavior.\n\n## Typical questions this document helps answer\n\n* What is amortized cost?\n* What KPI should be used to measure forecast quality?\n* What is the difference between coverage and utilization?\n* What does unit economics mean in FinOps?\n\n## Metadata\n\n* source: internal\\_project\\_docs\n* section: glossary\\_kpis\n* document\\_type: reference\n* authority: project\\_internal\n\n\\## Unit Economics (FinOps)\n\nUnit economics in FinOps refers to measuring cloud cost per unit of business value."
+  },
+  {
+    "filename": "05_finops_kpis_glossary.md",
+    "chunk_id": "4",
+    "text": "mics (FinOps)\n\nUnit economics in FinOps refers to measuring cloud cost per unit of business value.\n\nA unit can be:\n\n\\- a user\n\n\\- a transaction\n\n\\- a product feature\n\n\\- a data pipeline run\n\nThis allows organizations to understand how cloud spending scales with business activity and supports cost efficiency decisions.\n\n\\## Common FinOps KPIs\n\nCommon FinOps KPIs include:\n\n\\- cost per unit\n\n\\- total cloud spend\n\n\\- budget variance\n\n\\- forecast accuracy\n\n\\- cost allocation coverage\n\nThese KPIs help organizations track financial performance and optimization progress."
+  },
+  {
+    "filename": "06_aws_cost_allocation_policy.md",
+    "chunk_id": "1",
+    "text": "# AWS Cost Allocation Policy\n\n## Purpose\n\nThis document defines how AWS cost should be allocated across products, teams, environments, and workloads in the project.\n\n## Allocation hierarchy\n\n1. Direct assignment using mandatory tags\n2. Account-based assignment if tagging is missing\n3. Shared-cost allocation using approved allocation rules\n4. Unallocated bucket only as a temporary exception\n\n## Mandatory tags\n\n* owner\\_team\n* product\n* environment\n* workload\n* cost\\_center\n\n## Allocation rules\n\n### Direct costs\n\nAssign directly when resource-level ownership is clear.\n\n### Shared platform costs\n\nAllocate by a documented driver such as:\n\n* percentage of compute hours\n* percentage of storage consumed\n* number of active workloads\n* number of users or consumers\n* fixed platform share"
+  },
+  {
+    "filename": "06_aws_cost_allocation_policy.md",
+    "chunk_id": "2",
+    "text": "torage consumed\n* number of active workloads\n* number of users or consumers\n* fixed platform share\n\n### Temporary unallocated costs\n\nAllow only when:\n\n* the resource is newly deployed\n* tagging enforcement failed\n* upstream metadata is missing\n\nAll temporary unallocated cost must be remediated within the next reporting cycle.\n\n## Examples\n\n* Shared S3 bucket for analytics landing zone: allocate by data volume written per workload\n* Shared Redshift cluster: allocate by compute usage or scheduled workload share\n* Shared orchestration environment: allocate by pipeline execution count\n\n## Governance\n\n* FinOps Practitioner reviews allocation exceptions weekly\n* Engineering remediates missing ownership metadata\n* Finance validates reporting consistency monthly"
+  },
+  {
+    "filename": "06_aws_cost_allocation_policy.md",
+    "chunk_id": "3",
+    "text": "ngineering remediates missing ownership metadata\n* Finance validates reporting consistency monthly\n\n## Typical questions this document helps answer\n\n* How should shared cost be allocated?\n* What happens when tagging is incomplete?\n* Which tag fields are mandatory?\n\n## Metadata\n\n* source: internal\\_project\\_docs\n* domain: Understand Usage \\& Cost\n* capability: Allocation\n* document\\_type: policy\n* authority: project\\_internal\n\n\\## Cloud Cost Allocation\n\nCloud cost allocation is the practice of assigning cloud costs to specific teams, products, or business units.\n\nIt ensures:\n\n\\- visibility of spending\n\n\\- accountability\n\n\\- accurate financial reporting\n\nThis is typically done using tagging, cost centers, and allocation rules."
+  },
+  {
+    "filename": "10_budget_forecast_unit_economics.md",
+    "chunk_id": "1",
+    "text": "# Budget, Forecast, and Unit Economics Guide\n\n## Purpose\nThis document defines how to connect AWS spend to planning and business value.\n\n## Budgeting\nBudget should be set by approved scope:\n- product\n- team\n- environment\n- account\n- workload\n\nBudget owners must be named explicitly.\n\n## Forecasting\nForecast should be updated using:\n- month-to-date actuals\n- known upcoming deployments\n- expected seasonality\n- commitment changes\n- anomaly adjustments\n\n## Unit economics examples\n### Cost per pipeline run\nAllocated monthly cost divided by total pipeline runs.\n\n### Cost per dashboard\nAllocated monthly cost divided by number of active dashboards served.\n\n### Cost per analytics product\nAllocated monthly cost divided by number of active products or product tenants."
+  },
+  {
+    "filename": "10_budget_forecast_unit_economics.md",
+    "chunk_id": "2",
+    "text": "analytics product\nAllocated monthly cost divided by number of active products or product tenants.\n\n### Cost per model evaluation cycle\nAllocated monthly cost divided by number of model evaluation batches.\n\n## Interpretation guidance\nA rising unit cost is not automatically bad. It can reflect:\n- declining demand\n- inefficient architecture\n- temporary migration effort\n- poor allocation quality\n- healthy growth in a more expensive feature mix\n\n## Review cadence\n- weekly review for anomalies and run rate\n- monthly review for budget, forecast, and unit economics\n- quarterly review for commitment strategy and structural optimization"
+  },
+  {
+    "filename": "10_budget_forecast_unit_economics.md",
+    "chunk_id": "3",
+    "text": "orecast, and unit economics\n- quarterly review for commitment strategy and structural optimization\n\n## Typical questions this document helps answer\n- How do we forecast cloud cost?\n- What unit economics should be tracked?\n- How do we connect spend to business value?\n\n## Metadata\n- source: internal_project_docs\n- domain: Quantify Business Value\n- capability: Budgeting\n- document_type: guide\n- authority: project_internal"
+  },
+  {
+    "filename": "11_cfo_finops_best_practices.md",
+    "chunk_id": "1",
+    "text": "# CFO FinOps Best Practices Guide\n\n## Purpose\n\nThis guide answers broad executive questions about how to run FinOps well across an organization.\n\n## What good FinOps looks like\n\nGood FinOps is not only about lowering cloud spend. It is an operating practice that maximizes business value from technology by enabling timely, data-driven decisions and financial accountability through collaboration across engineering, finance, product, and leadership. The FinOps Framework groups the practice into four domains: **Understand Usage \\& Cost**, **Quantify Business Value**, **Optimize Usage \\& Cost**, and **Manage the FinOps Practice**.\n\n## CFO-level principles"
+  },
+  {
+    "filename": "11_cfo_finops_best_practices.md",
+    "chunk_id": "2",
+    "text": "Value**, **Optimize Usage \\& Cost**, and **Manage the FinOps Practice**.\n\n## CFO-level principles\n\n* Treat cloud and technology spend as a variable business input, not just a fixed overhead line.\n* Require shared ownership across Finance, Engineering, Product, and Operations.\n* Make cost, usage, and value visible at a decision-ready level: team, product, environment, customer segment, and business unit.\n* Balance control with speed. The goal is not to block innovation; it is to make trade-offs explicit.\n* Use forecasts, budgets, and unit economics to link spend to outcomes.\n* Review spend continuously rather than waiting for monthly invoice surprises.\n* Use policy and automation to scale discipline without relying only on manual reviews.\n\n## Executive operating model"
+  },
+  {
+    "filename": "11_cfo_finops_best_practices.md",
+    "chunk_id": "3",
+    "text": "tomation to scale discipline without relying only on manual reviews.\n\n## Executive operating model\n\n### Executive sponsorship\n\n* CFO sponsors financial accountability and budgeting discipline.\n* CTO and engineering leaders sponsor architectural and optimization actions.\n* Product and business leaders sponsor value measurement and prioritization.\n\n### Meeting cadence\n\n* Weekly: anomaly review, major deltas, urgent actions.\n* Monthly: budget vs actuals, forecast updates, optimization decisions, business-value review.\n* Quarterly: commitment strategy, policy updates, KPI target resets, maturity review.\n\n### Decision rights"
+  },
+  {
+    "filename": "11_cfo_finops_best_practices.md",
+    "chunk_id": "4",
+    "text": "rly: commitment strategy, policy updates, KPI target resets, maturity review.\n\n### Decision rights\n\n* Finance owns budget guardrails and financial policy.\n* Engineering owns technical remediation and workload changes.\n* FinOps practice coordinates data, analytics, recommendations, and accountability.\n* Executive steering group resolves trade-offs involving growth, resilience, and cost.\n\n## Best practices for CFO questions\n\n### 1\\. “How do we control cost without slowing the business?”\n\n* Set budget guardrails by product, team, and environment.\n* Use anomaly detection and forecast variance thresholds for early warning.\n* Prefer review thresholds and approval workflows only for material exceptions.\n* Track cost with value metrics so optimization does not harm priority outcomes."
+  },
+  {
+    "filename": "11_cfo_finops_best_practices.md",
+    "chunk_id": "5",
+    "text": "erial exceptions.\n* Track cost with value metrics so optimization does not harm priority outcomes.\n\n### 2\\. “What should we measure?”\n\n* Actual spend by scope.\n* Forecast accuracy.\n* Budget variance.\n* Allocation coverage.\n* Tag compliance.\n* Savings plan and reservation coverage/utilization, where relevant.\n* Cost per business unit metric.\n* Top anomalies and remediation cycle time.\n\n### 3\\. “How do we know whether spend is healthy?”\n\nA spend increase may be healthy if it improves revenue capacity, resilience, customer growth, or productivity. It is unhealthy when usage grows without business justification, idle capacity rises, allocations are unclear, or teams cannot explain the change.\n\n### 4\\. “What are the minimum controls?”"
+  },
+  {
+    "filename": "11_cfo_finops_best_practices.md",
+    "chunk_id": "6",
+    "text": "cations are unclear, or teams cannot explain the change.\n\n### 4\\. “What are the minimum controls?”\n\n* Mandatory ownership tags.\n* Monthly budget per scope.\n* Forecast refresh.\n* Anomaly alerting.\n* Named owner for each major cloud account or data platform scope.\n* Optimization playbooks for common services.\n* Executive review of material variances.\n\n## Common CFO mistakes to avoid\n\n* Treating FinOps only as a cost-cutting program.\n* Reviewing invoices without usage context.\n* Running budgets without forecasts.\n* Ignoring allocation and ownership quality.\n* Measuring only total cost and not cost per unit of value.\n* Over-centralizing all decisions in Finance.\n* Delaying action until month-end close.\n\n## Recommended response pattern for general CFO questions"
+  },
+  {
+    "filename": "11_cfo_finops_best_practices.md",
+    "chunk_id": "7",
+    "text": "Delaying action until month-end close.\n\n## Recommended response pattern for general CFO questions\n\n1. Identify the scope.\n2. State the baseline cost, usage, and trend.\n3. State whether the issue is visibility, value, optimization, or governance.\n4. Link to one or more KPIs.\n5. Recommend the least disruptive corrective action first.\n6. State expected impact and owner.\n\n## Related FinOps Framework areas\n\n* Domains: Understand Usage \\& Cost; Quantify Business Value; Optimize Usage \\& Cost; Manage the FinOps Practice.\n* Capabilities: Reporting \\& Analytics; Anomaly Management; Forecasting; Budgeting; KPIs \\& Benchmarking; Unit Economics; Governance, Policy \\& Risk; Automation, Tools \\& Services.\n\n## Metadata"
+  },
+  {
+    "filename": "11_cfo_finops_best_practices.md",
+    "chunk_id": "8",
+    "text": "chmarking; Unit Economics; Governance, Policy \\& Risk; Automation, Tools \\& Services.\n\n## Metadata\n\n* source: internal\\_project\\_docs\n* document\\_type: executive\\_best\\_practice\\_guide\n* audience: CFO\n* authority: project\\_internal\\_aligned\\_to\\_finops\\_framework\n\n\\## Drivers of Cloud Cost Growth\n\nCommon drivers of cloud cost growth include:\n\n\\- increased usage and scale\n\n\\- lack of cost visibility\n\n\\- poor resource optimization\n\n\\- unused or idle resources\n\n\\- inefficient architecture decisions\n\nUnderstanding these drivers helps organizations take proactive cost control actions."
+  },
+  {
+    "filename": "12_finops_governance_operating_model.md",
+    "chunk_id": "1",
+    "text": "# FinOps Governance and Operating Model\n\n## Purpose\nDefine how FinOps is run as a cross-functional practice.\n\n## Governance goals\n- Clear ownership for spend, usage, value, and remediation.\n- Consistent decisions across finance, engineering, and product.\n- Fast escalation for material anomalies or budget risks.\n- Repeatable policy with auditable decisions.\n\n## Governance layers\n### Executive steering\nParticipants: CFO, CTO, Head of Engineering, FinOps lead, key business owners.\nResponsibilities:\n- approve policy and targets\n- resolve trade-offs between growth, resilience, and cost\n- review quarterly commitments and major variances"
+  },
+  {
+    "filename": "12_finops_governance_operating_model.md",
+    "chunk_id": "2",
+    "text": "trade-offs between growth, resilience, and cost\n- review quarterly commitments and major variances\n\n### Monthly FinOps review\nParticipants: FinOps, finance partner, engineering managers, product owners.\nResponsibilities:\n- review actuals vs budget and forecast\n- explain material deltas\n- assign optimization actions\n- review unit economics and KPI trends\n\n### Weekly operational review\nParticipants: FinOps analysts, platform team, service owners.\nResponsibilities:\n- review anomalies\n- check unresolved budget risks\n- validate tagging and allocation quality\n- confirm action progress\n\n## RACI summary\n### Finance\n- accountable for budget governance and forecasting alignment\n- consulted on holdbacks, accruals, and reporting standards"
+  },
+  {
+    "filename": "12_finops_governance_operating_model.md",
+    "chunk_id": "3",
+    "text": "t governance and forecasting alignment\n- consulted on holdbacks, accruals, and reporting standards\n\n### Engineering\n- responsible for remediation, rightsizing, scheduling, architecture, and service selection\n\n### Product / Business\n- accountable for value definition, demand assumptions, and prioritization trade-offs\n\n### FinOps Practice\n- responsible for analytics, policy coordination, recommendations, and operating cadence\n\n## Minimum policies\n- tagging policy for owner, environment, application, cost center, and data classification where needed\n- budget and forecast refresh policy\n- anomaly management severity thresholds\n- commitment management review policy\n- exception handling and approval policy\n- retention policy for cost and usage data"
+  },
+  {
+    "filename": "12_finops_governance_operating_model.md",
+    "chunk_id": "4",
+    "text": "review policy\n- exception handling and approval policy\n- retention policy for cost and usage data\n\n## Standard decisions that should be documented\n- who can approve budget increases\n- who can launch material new workloads\n- who can purchase commitments\n- when idle resources must be stopped or removed\n- what variance triggers executive review\n\n## Measures of success\n- high allocation coverage\n- high tag compliance on spend\n- forecast accuracy improving over time\n- budget variance within defined thresholds\n- remediation cycle time for anomalies decreasing\n- rising share of spend linked to unit metrics and business outcomes\n\n## Metadata\n- source: internal_project_docs\n- document_type: governance_operating_model\n- audience: CFO, CTO, FinOps lead"
+  },
+  {
+    "filename": "13_finops_cfo_faq.md",
+    "chunk_id": "1",
+    "text": "# CFO FAQ for FinOps\n\n## Purpose\nProvide fast answers to broad executive questions.\n\n## Question\nWhat is FinOps in simple terms?\n\n## Answer\nFinOps is a cross-functional operating practice that helps an organization understand technology spend, connect it to business value, and make timely decisions about cost, usage, and optimization.\n\n## Question\nIs FinOps mainly about cutting cost?\n\n## Answer\nNo. It is about maximizing business value. Cost reduction is one possible outcome, but the better question is whether spend is justified, visible, and aligned to outcomes.\n\n## Question\nWhat should a CFO ask every month?"
+  },
+  {
+    "filename": "13_finops_cfo_faq.md",
+    "chunk_id": "2",
+    "text": "nd is justified, visible, and aligned to outcomes.\n\n## Question\nWhat should a CFO ask every month?\n\n## Answer\n- Where did spend change the most?\n- Which changes were expected versus unexpected?\n- What is budget variance by major scope?\n- How accurate is the latest forecast?\n- Which teams cannot explain their deltas?\n- What is cost per key business metric?\n- Which actions are pending and what savings or value impact are expected?\n\n## Question\nHow many KPIs should leadership review?\n\n## Answer\nKeep the executive view small and stable: spend, forecast variance, budget variance, allocation coverage, tag compliance, anomaly count and resolution time, and one or two unit economics metrics.\n\n## Question\nWhat is the first sign that FinOps is weak?"
+  },
+  {
+    "filename": "13_finops_cfo_faq.md",
+    "chunk_id": "3",
+    "text": "e, and one or two unit economics metrics.\n\n## Question\nWhat is the first sign that FinOps is weak?\n\n## Answer\nTeams cannot explain spend changes in business terms, ownership is unclear, and finance learns about overruns too late.\n\n## Question\nShould every team own cloud cost?\n\n## Answer\nYes, but with support. Shared accountability means Finance, Engineering, Product, and FinOps each own a part of the decision loop.\n\n## Question\nWhen should we increase spend instead of optimize it down?\n\n## Answer\nWhen the additional spend supports strategic growth, improves resilience, accelerates delivery, or lowers a larger risk or operating cost elsewhere.\n\n## Question\nWhat is a practical maturity path?"
+  },
+  {
+    "filename": "13_finops_cfo_faq.md",
+    "chunk_id": "4",
+    "text": "lowers a larger risk or operating cost elsewhere.\n\n## Question\nWhat is a practical maturity path?\n\n## Answer\nStart with visibility and ownership, then improve forecast and budget discipline, then scale optimization and unit economics, then automate policy and decision workflows.\n\n## Metadata\n- source: internal_project_docs\n- document_type: executive_faq\n- audience: CFO"
+  },
+  {
+    "filename": "14_finops_kpi_decision_tree.md",
+    "chunk_id": "1",
+    "text": "# FinOps KPI and Decision Tree\n\n## Purpose\nHelp answer general FinOps questions with a consistent decision path.\n\n## Core executive KPIs\n- Total spend by scope\n- Spend trend month-over-month and quarter-over-quarter\n- Forecast variance\n- Budget variance\n- Allocation coverage\n- Tag compliance on spend\n- Top anomalies and mean time to assign and resolve\n- Commitment coverage and utilization, if applicable\n- Cost per business unit metric\n\n## Decision tree\n### Question type: visibility\nUse when the issue is “what happened?”\n- check spend by account, team, product, environment, service\n- validate allocation and tag quality\n- identify top deltas and top drivers"
+  },
+  {
+    "filename": "14_finops_kpi_decision_tree.md",
+    "chunk_id": "2",
+    "text": ", environment, service\n- validate allocation and tag quality\n- identify top deltas and top drivers\n\n### Question type: forecasting\nUse when the issue is “what is likely to happen?”\n- compare actuals vs prior forecast\n- update assumptions for growth, seasonality, launches, and infrastructure changes\n- estimate end-of-month and end-of-quarter outcomes\n\n### Question type: value\nUse when the issue is “is this worth it?”\n- tie spend to product, customer, transaction, or workload metrics\n- compute cost per unit and trend\n- compare with target or strategic goal\n\n### Question type: optimization\nUse when the issue is “what should we change?”\n- check idle usage, oversized resources, storage lifecycle, commitment gaps, scheduling opportunities\n- rank actions by impact, effort, and risk"
+  },
+  {
+    "filename": "14_finops_kpi_decision_tree.md",
+    "chunk_id": "3",
+    "text": "ge lifecycle, commitment gaps, scheduling opportunities\n- rank actions by impact, effort, and risk\n\n### Question type: governance\nUse when the issue is “how do we prevent repeat issues?”\n- check policy compliance\n- identify missing owners or approvals\n- define stronger thresholds, workflows, or automation\n\n## Metadata\n- source: internal_project_docs\n- document_type: kpi_decision_tree\n- audience: CFO, FinOps analyst"
+  },
+  {
+    "filename": "15_showback_chargeback_policy.md",
+    "chunk_id": "1",
+    "text": "# Showback and Chargeback Policy\n\n## Purpose\nExplain how technology costs are communicated and allocated to business owners.\n\n## Definitions\n### Showback\nProvide cost visibility to teams without directly billing them.\n\n### Chargeback\nAllocate and assign costs to teams, products, or business units for financial accountability.\n\n## When to use each model\n- Use showback first when organizational maturity is low or allocation quality is still improving.\n- Use chargeback when ownership is accepted, allocation rules are stable, and the business needs tighter accountability."
+  },
+  {
+    "filename": "15_showback_chargeback_policy.md",
+    "chunk_id": "2",
+    "text": "ownership is accepted, allocation rules are stable, and the business needs tighter accountability.\n\n## Policy principles\n- Allocation rules must be transparent and documented.\n- Shared costs need a defined allocation basis.\n- Unallocated spend must be tracked and reduced over time.\n- Business owners should be able to understand and challenge allocation logic.\n\n## Allocation bases\n- direct tag-based allocation\n- usage-based allocation\n- proportional allocation by agreed driver such as active users, transactions, or storage volume\n- fixed split only when no better driver exists"
+  },
+  {
+    "filename": "15_showback_chargeback_policy.md",
+    "chunk_id": "3",
+    "text": "h as active users, transactions, or storage volume\n- fixed split only when no better driver exists\n\n## Executive guidance\nFor a CFO audience, showback is often the fastest route to behavior change. Chargeback is stronger, but it should not be introduced before ownership, data quality, and escalation paths are clear.\n\n## Metadata\n- source: internal_project_docs\n- document_type: policy\n- audience: CFO, Finance, FinOps"
+  },
+  {
+    "filename": "16_commitment_management_strategy.md",
+    "chunk_id": "1",
+    "text": "# Commitment Management Strategy\n\n## Purpose\nGuide decisions about commitments such as savings plans or reservations.\n\n## Executive objective\nLower effective rates without creating unnecessary lock-in or forecasting risk.\n\n## Best practices\n- buy commitments only after allocation, forecast, and usage visibility are sufficiently reliable\n- separate steady-state baseline usage from volatile usage\n- review coverage and utilization regularly\n- align commitment terms with business confidence and demand stability\n- document downside risk if workloads shrink, migrate, or change architecture"
+  },
+  {
+    "filename": "16_commitment_management_strategy.md",
+    "chunk_id": "2",
+    "text": "and demand stability\n- document downside risk if workloads shrink, migrate, or change architecture\n\n## CFO questions this document supports\n- Are we under-committed and paying on-demand rates unnecessarily?\n- Are we over-committed and carrying waste risk?\n- Which workloads are stable enough for commitments?\n- What governance should exist before purchase approval?\n\n## Decision criteria\n- stability of baseline usage\n- confidence in forecast\n- business criticality\n- flexibility needs\n- expected savings vs downside risk\n\n## Metadata\n- source: internal_project_docs\n- document_type: strategy\n- audience: CFO, FinOps, cloud platform lead"
+  },
+  {
+    "filename": "17_finops_cfo_response_patterns.md",
+    "chunk_id": "1",
+    "text": "# CFO Response Patterns for a FinOps Agent\n\n## Purpose\nStandardize how the agent answers broad executive questions.\n\n## Response template\n### 1. Direct answer\nProvide a plain-language conclusion first.\n\n### 2. Why it matters\nState the business implication.\n\n### 3. Evidence to review\nList the 3 to 5 facts or KPIs that should support the answer.\n\n### 4. Best-practice guidance\nState the relevant FinOps practice or policy.\n\n### 5. Recommended next action\nGive the next action with owner and timeframe.\n\n## Example question\nHow do we achieve best-practice FinOps overall?"
+  },
+  {
+    "filename": "17_finops_cfo_response_patterns.md",
+    "chunk_id": "2",
+    "text": "ion with owner and timeframe.\n\n## Example question\nHow do we achieve best-practice FinOps overall?\n\n## Example answer pattern\n- Establish shared accountability across Finance, Engineering, Product, and FinOps.\n- Make spend visible by owner, product, environment, and service.\n- Run monthly budget and forecast reviews with weekly anomaly handling.\n- Track a small executive KPI set and link cost to business value.\n- Use documented policies and automation to scale decisions.\n\n## Guardrails\n- do not answer only with generic savings tips\n- do not recommend commitments without visibility and forecast confidence\n- do not claim optimization success without business context\n- do not give a single KPI without explaining how it informs a decision"
+  },
+  {
+    "filename": "17_finops_cfo_response_patterns.md",
+    "chunk_id": "3",
+    "text": "s without business context\n- do not give a single KPI without explaining how it informs a decision\n\n## Metadata\n- source: internal_project_docs\n- document_type: agent_response_policy\n- audience: LLM_agent, CFO"
+  },
+  {
+    "filename": "18_finops_maturity_roadmap.md",
+    "chunk_id": "1",
+    "text": "# FinOps Maturity Roadmap\n\n## Purpose\n\nProvide a realistic roadmap for improving FinOps capability over time.\n\n## Stage 1: Visibility and ownership\n\nFocus:\n\n* cost and usage ingestion\n* allocation basics\n* tag policy\n* reporting\n* anomaly alerts\nOutcome:\n* leaders can explain major spend changes and assign owners\n\n## Stage 2: Financial discipline\n\nFocus:\n\n* monthly budgets\n* rolling forecasts\n* variance analysis\n* commitment review process\nOutcome:\n* finance and engineering can anticipate overspend and take earlier action\n\n## Stage 3: Value optimization\n\nFocus:\n\n* unit economics\n* workload optimization\n* architecture trade-offs\n* portfolio prioritization\nOutcome:\n* spend decisions are tied to business impact rather than cost alone\n\n## Stage 4: Scaled practice\n\nFocus:"
+  },
+  {
+    "filename": "18_finops_maturity_roadmap.md",
+    "chunk_id": "2",
+    "text": "decisions are tied to business impact rather than cost alone\n\n## Stage 4: Scaled practice\n\nFocus:\n\n* policy automation\n* exception workflows\n* standardized playbooks\n* mature operating cadence\nOutcome:\n* FinOps becomes repeatable across teams and products\n\n## Executive note\n\nA CFO should expect progression from visibility to discipline to value. Skipping directly to advanced optimization without ownership and allocation quality usually fails.\n\n## Metadata\n\n* source: internal\\_project\\_docs\n* document\\_type: maturity\\_roadmap\n* audience: CFO, FinOps leadership\n\n\\## FinOps Maturity Stages\n\nCommon FinOps maturity stages include:\n\n1\\. Visibility – understanding cloud usage and cost\n\n2\\. Optimization – improving efficiency and reducing waste"
+  },
+  {
+    "filename": "18_finops_maturity_roadmap.md",
+    "chunk_id": "3",
+    "text": "y – understanding cloud usage and cost\n\n2\\. Optimization – improving efficiency and reducing waste\n\n3\\. Governance – implementing financial controls and accountability\n\n4\\. Advanced – aligning cost with business value and scaling FinOps practices"
+  },
+  {
+    "filename": "24_finops_agent_response_policy.md",
+    "chunk_id": "1",
+    "text": "# FinOps Agent Response Policy\n\n## Purpose\nDefine how the assistant should answer FinOps questions in a way that is safe, useful, and executive-ready.\n\n## Core response principles\n- prefer evidence over confident speculation\n- cite the metric used and state whether it is amortized or unblended\n- distinguish fact, interpretation, and recommendation\n- provide owner-oriented next actions\n- explain uncertainty clearly when the data is incomplete\n\n## Standard answer format\n### 1. Executive answer\nOne short paragraph answering the question directly.\n\n### 2. What the data shows\n- metric\n- time period\n- scope\n- major drivers\n\n### 3. Interpretation\n- why it likely happened\n- whether it appears controllable\n- business significance\n\n### 4. Recommended actions\n- concrete next steps\n- owner\n- urgency"
+  },
+  {
+    "filename": "24_finops_agent_response_policy.md",
+    "chunk_id": "2",
+    "text": "llable\n- business significance\n\n### 4. Recommended actions\n- concrete next steps\n- owner\n- urgency\n\n### 5. Confidence and caveats\n- data gaps\n- assumptions\n- unresolved items\n\n## Special rules for CFO questions\nWhen a CFO asks a general best-practice question, the assistant should:\n- start with governance and visibility\n- mention budgeting, forecasting, and accountability\n- include optimization only after visibility and ownership\n- connect cost action to business value, not just reduction\n\n## Special rules for operational questions\nWhen an engineer or platform owner asks how to fix cost, the assistant should:\n- identify probable driver\n- isolate scope\n- recommend the smallest safe action first\n- avoid broad disruptive optimization without evidence"
+  },
+  {
+    "filename": "24_finops_agent_response_policy.md",
+    "chunk_id": "3",
+    "text": "- recommend the smallest safe action first\n- avoid broad disruptive optimization without evidence\n\n## Red flag language to avoid\n- \"just reduce usage\" without scope\n- \"buy commitments now\" without baseline stability\n- \"this cost is bad\" without linking to value or service level\n- \"anomaly confirmed\" without evidence threshold\n\n## Metadata\n- source: internal_project_docs\n- domain: Manage the FinOps Practice\n- capability: Executive Strategy Alignment\n- document_type: response_policy"
+  },
+  {
+    "filename": "25_finops_monthly_business_review.md",
+    "chunk_id": "1",
+    "text": "# FinOps Monthly Business Review Template\n\n## Purpose\nProvide a standard monthly review structure for leadership, finance, engineering, and product.\n\n## Audience\n- CFO\n- Finance business partner\n- FinOps lead\n- Engineering leadership\n- Platform owners\n- Product or business owners where relevant\n\n## Standard agenda\n1. Last month actuals\n2. Current month run rate\n3. Forecast to month end and quarter end\n4. Top cost drivers\n5. Budget variance\n6. Commitment posture\n7. Optimization actions and owner status\n8. Risks, exceptions, and decisions required"
+  },
+  {
+    "filename": "25_finops_monthly_business_review.md",
+    "chunk_id": "2",
+    "text": "ment posture\n7. Optimization actions and owner status\n8. Risks, exceptions, and decisions required\n\n## Minimum scorecard\n- total amortized spend\n- month-over-month percentage change\n- budget variance\n- top three services by spend\n- top three scopes by variance\n- allocation coverage percentage\n- commitment coverage and utilization\n- unit economics metric for major platforms\n\n## Discussion rules\n- separate noise from meaningful variance\n- distinguish growth-driven spend from waste\n- identify one-time events explicitly\n- assign owners for corrective actions\n- close prior action items before creating new ones"
+  },
+  {
+    "filename": "25_finops_monthly_business_review.md",
+    "chunk_id": "3",
+    "text": "licitly\n- assign owners for corrective actions\n- close prior action items before creating new ones\n\n## Output expected from the assistant\nFor review support, the assistant should produce:\n- concise executive summary\n- bullet list of drivers\n- decision-focused recommendations\n- unresolved questions requiring human validation\n\n## Metadata\n- source: internal_project_docs\n- domain: Manage the FinOps Practice\n- capability: FinOps Practice Operations\n- document_type: meeting_template"
+  },
+  {
+    "filename": "26_finops_general_best_practices_master.md",
+    "chunk_id": "1",
+    "text": "# FinOps General Best Practices Master Guide\n\n## Purpose\nAnswer broad executive questions about what \"good FinOps\" looks like in practice.\n\n## Best practice pillars\n### 1. Visibility before optimization\nOrganizations should first make cost data accessible, timely, accurate, and understandable.\n\n### 2. Ownership by scope\nEvery meaningful spend segment should have an accountable owner.\n\n### 3. Finance and engineering collaboration\nFinancial accountability cannot be delegated to finance alone or engineering alone.\n\n### 4. Forecasting as a management habit\nForecasting is not a once-a-quarter exercise. It should be part of routine operating discipline.\n\n### 5. Optimization tied to business value\nThe goal is not minimum spend. The goal is the best business value from technology spend."
+  },
+  {
+    "filename": "26_finops_general_best_practices_master.md",
+    "chunk_id": "2",
+    "text": "ss value\nThe goal is not minimum spend. The goal is the best business value from technology spend.\n\n### 6. Central enablement with distributed action\nA central FinOps function should define standards, while product and platform teams take local action.\n\n### 7. Progressive maturity\nStart with a narrow scope, prove value, then expand in scale and complexity.\n\n## Common failure modes\n- poor allocation and missing tags\n- budgets without owners\n- noisy alerts with no response process\n- commitment purchases without stable demand\n- optimization tracked as savings theater rather than realized value\n- no linkage between cloud cost and business outcomes"
+  },
+  {
+    "filename": "26_finops_general_best_practices_master.md",
+    "chunk_id": "3",
+    "text": "s savings theater rather than realized value\n- no linkage between cloud cost and business outcomes\n\n## CFO answer shortcut\nWhen asked for the most important best practices:\n1. establish visibility\n2. define accountable scopes\n3. implement forecast and budget discipline\n4. govern commitments carefully\n5. review optimization as a recurring operating process\n6. connect spend to business value\n\n## Metadata\n- source: framework_aligned_adaptation\n- domain: Manage the FinOps Practice\n- document_type: best_practices"
+  }
+]

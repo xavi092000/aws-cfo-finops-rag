@@ -1,0 +1,232 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>CFO FinOps — Guided decision workspace</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <div class="brand"><span class="mark">F</span><div>CFO FinOps<small>AI decision workspace · guided UX</small></div></div>
+  <div class="sim-badge" id="sim-badge" title="Simulation pendant cette mission">SIMULATION · AWS/Athena &amp; Power BI simulated</div>
+  <div class="connection"><span id="health" class="status">Connecting…</span><button class="quiet" id="auth" type="button">API access</button></div>
+</header>
+<div class="layout">
+  <aside>
+    <div class="side-title">Your session</div>
+    <p id="side-name" class="muted">Local display name: not set</p>
+    <p id="side-mode" class="muted">Guided Mode</p>
+    <p id="side-session" class="muted">No analysis session yet.</p>
+    <hr>
+    <div class="side-title">Voice</div>
+    <label for="language">Speech language</label>
+    <select id="language"><option value="en">English</option><option value="fr">French</option></select>
+    <label class="check" for="autoplay"><input type="checkbox" id="autoplay" checked> Voice playback (Piper local)</label>
+    <p class="muted">Playback is independent from the microphone. When unchecked, no answer, welcome or narration audio is played; text stays visible.</p>
+    <fieldset class="voice-modes">
+      <legend>Voice input mode</legend>
+      <label class="check"><input type="radio" name="voicemode" id="mode-dictation" value="dictation" checked> Dictation — editable draft, manual send</label>
+      <label class="check"><input type="radio" name="voicemode" id="mode-handsfree" value="handsfree"> Hands-free — auto-send conversation only</label>
+    </fieldset>
+    <p id="voice-mode-rule" class="muted">Dictation fills the editable draft; you review and click Ask CFO. Nothing is auto-sent.</p>
+    <div class="voice-actions">
+      <button id="voice-enable" type="button" class="secondary">Enable microphone</button>
+      <button id="voice-disable" type="button" class="quiet" disabled>Stop microphone</button>
+      <button id="voice-cancel" type="button" class="quiet" disabled>Cancel utterance</button>
+    </div>
+    <p id="voice-state" class="voice-state" role="status">Microphone off</p>
+    <div class="transcript-box"><div class="side-title">Last transcription</div><p id="voice-transcript" class="muted">—</p></div>
+    <p id="voice-status" class="muted">Checking voice services…</p>
+    <details class="transparency">
+      <summary>Voice &amp; data transparency</summary>
+      <ul id="voice-transparency"></ul>
+    </details>
+    <hr>
+    <div class="side-title">Reporting</div>
+    <button id="report" type="button" class="secondary full" disabled>Open configured Power BI ↗</button>
+    <p id="report-note" class="muted">External report link only · not synchronized · simulated operations never call Power BI.</p>
+    <div class="side-bottom">AWS FinOps · Simulation mode · frozen engine untouched</div>
+  </aside>
+
+  <main>
+    <div class="sim-banner" id="sim-banner" role="note">
+      <strong>SIMULATION</strong> — Local CSV preview. Athena and Power BI operations are simulated only; no real query, refresh or synchronization is performed.
+    </div>
+
+    <section class="panel guided-panel" id="guided-panel">
+      <div class="panel-head">
+        <div><div class="eyebrow">Guided user experience</div><h2>Plan your analysis</h2></div>
+        <span id="experience-badge" class="badge">Guided Mode</span>
+      </div>
+      <ol id="stepper" class="stepper" aria-label="Guided progress">
+        <li><button type="button" data-step-target="1" class="step-button active" aria-current="step">1 Welcome</button></li>
+        <li><button type="button" data-step-target="2" class="step-button" disabled>2 Period</button></li>
+        <li><button type="button" data-step-target="3" class="step-button" disabled>3 Preview &amp; apply</button></li>
+        <li><button type="button" data-step-target="4" class="step-button" disabled>4 Dashboard &amp; simulation</button></li>
+        <li><button type="button" data-step-target="5" class="step-button" disabled>5 Ask CFO</button></li>
+      </ol>
+
+      <section class="wizard-step" id="step-welcome" data-step="1">
+        <h3>1 · Welcome</h3>
+        <p id="welcome-text" class="welcome-copy">Welcome to the FinOps AI assistant. First provide a local display name, then choose Guided Mode or Expert Mode. The historical period rules apply unchanged: Days, Weeks, Months; blocks A/B/C; Week 1 starts on Wednesday because Monday and Tuesday are closed. You can go back and correct any choice before execution.</p>
+        <div class="intro-audio-actions">
+          <button id="intro-listen" type="button" class="secondary">▶ Listen to welcome (optional, Piper local)</button>
+          <button id="intro-stop" type="button" class="quiet" disabled>Stop welcome audio</button>
+        </div>
+        <label for="display-name">Local display name <span class="muted">(required — greeting only, not an authenticated identity)</span></label>
+        <input id="display-name" type="text" maxlength="80" autocomplete="off" placeholder="Your name">
+        <p id="greeting" class="greeting" aria-live="polite"></p>
+        <fieldset class="experience-choice">
+          <legend>Experience mode</legend>
+          <label class="check"><input type="radio" name="experience" id="experience-guided" value="guided" checked> Guided Mode — step by step with visible progress and back navigation</label>
+          <label class="check"><input type="radio" name="experience" id="experience-expert" value="expert"> Expert Mode — same rules and controls, direct access to every section</label>
+        </fieldset>
+        <p id="identity-note" class="muted">This display name is local greeting text only. It is never sent as an authenticated identity; API access keeps using the existing API access button.</p>
+        <div class="wizard-actions guided-only">
+          <button id="welcome-continue" type="button" class="primary">Continue to period →</button>
+        </div>
+      </section>
+
+      <section class="wizard-step" id="step-period" data-step="2" hidden>
+        <h3>2 · Analysis period</h3>
+        <p class="muted">Same rules as the legacy walkthrough: Days needs a block, a week in that block and a consecutive day count; Weeks needs a block and 1–3 consecutive weeks inside it; Months accepts only A, B, C, AB, BC or ABC.</p>
+        <div class="tabs" id="modes">
+          <button type="button" data-mode="days">Days</button>
+          <button type="button" data-mode="weeks" class="active">Weeks</button>
+          <button type="button" data-mode="months">Months</button>
+        </div>
+        <div id="period-fields"></div>
+        <p id="period-rule-note" class="muted"></p>
+        <div id="selection-validation" class="validation" role="status" aria-live="polite"></div>
+        <div class="wizard-actions">
+          <button id="period-back" type="button" class="quiet guided-only">← Back</button>
+          <button id="period-continue" type="button" class="secondary guided-only" disabled>Continue to preview →</button>
+        </div>
+      </section>
+
+      <section class="wizard-step" id="step-review" data-step="3" hidden>
+        <h3>3 · Local preview &amp; apply</h3>
+        <p id="review-selection" class="selection-pill">No validated selection yet.</p>
+        <div id="preview-summary" class="preview-summary">Validate a period to compute the local preview.</div>
+        <p class="muted">Preview computed from local CSV only — no Athena or Power BI call. Applying creates the isolated conversation session for this selection.</p>
+        <div class="wizard-actions">
+          <button id="review-back" type="button" class="quiet">← Back to period</button>
+          <button id="preview-reload" type="button" class="quiet">Reload local preview</button>
+          <button id="apply" type="button" class="primary" disabled>Apply period &amp; open dashboard</button>
+        </div>
+      </section>
+
+      <div class="wizard-actions guided-only" id="wizard-later-actions" hidden>
+        <button id="dashboard-back" type="button" class="quiet">← Back to preview</button>
+        <button id="dashboard-continue" type="button" class="primary">Continue to Ask CFO →</button>
+      </div>
+    </section>
+
+    <div id="step-dashboard" data-step="4" hidden>
+      <section class="heading">
+        <div><div class="eyebrow">Financial operations · simulation</div><h1 id="period-title">Cost overview</h1><p id="period-subtitle">Choose and apply a period to load the financial preview.</p></div>
+        <button id="narrate" type="button" class="secondary" disabled>Generate briefing</button>
+      </section>
+      <section class="cards">
+        <article><label>Actual cost</label><strong id="actual">—</strong><small>Products + internal</small></article>
+        <article><label>Allocated budget</label><strong id="budget">—</strong><small>Selected period</small></article>
+        <article><label>Budget variance</label><strong id="variance">—</strong><small>Sum of recorded CSV variances</small></article>
+      </section>
+
+      <p class="muted" id="variance-reconciliation" role="status" hidden></p>
+      <section class="panel" id="operations-panel">
+        <div class="panel-head">
+          <div><h2>Refresh choice &amp; simulated operations</h2><p class="muted">Explicitly confirmed, one preview per operation. No real AWS/Athena or Power BI call is made.</p></div>
+          <span class="badge sim">SIMULATION ONLY</span>
+        </div>
+        <fieldset class="refresh-choice">
+          <legend>Refresh mode</legend>
+          <label class="check"><input type="radio" name="refreshmode" id="refresh-manual" value="manual" checked> Manual — I trigger each simulated operation explicitly after review</label>
+          <label class="check"><input type="radio" name="refreshmode" id="refresh-auto" value="automatic"> Automatic — one-shot simulated trigger after my own explicit confirmation (no scheduler, no permanent service)</label>
+        </fieldset>
+        <div class="op-buttons">
+          <button id="preview-update" type="button" class="secondary" disabled>Preview: Update Power BI views (Athena) — simulation</button>
+          <button id="preview-refresh" type="button" class="secondary" disabled>Preview: Refresh Power BI dataset — simulation</button>
+        </div>
+        <div id="refresh-state" class="state-box" aria-live="off">No analysis session yet.</div>
+        <button id="refresh-stop" type="button" class="quiet" disabled>Stop simulated refresh</button>
+        <div id="operation-preview" class="op-preview" hidden></div>
+        <div id="op-result" class="op-result" role="status"></div>
+      </section>
+
+      <section class="panel" id="live-panel" hidden>
+        <div class="panel-head">
+          <div><h2>Live Athena &amp; Power BI synchronization</h2>
+          <p class="muted">Separate from the simulated controls. Updates shared Athena views, then requests one real Power BI refresh. Dashboard and CFO still use local data.</p></div>
+          <span class="badge sim">REAL CLOUD OPERATIONS</span>
+        </div>
+        <p id="live-info" class="muted">Live synchronization disabled.</p>
+        <button id="live-preview" class="secondary" type="button" disabled>Preview real synchronization</button>
+        <div id="live-plan" class="op-preview" hidden>
+          <p id="live-description"></p>
+          <details><summary>Review exact targets and SQL</summary><pre id="live-sql" style="white-space:pre-wrap;overflow-wrap:anywhere"></pre></details>
+          <label class="check"><input id="live-confirm" type="checkbox"> I authorize these real AWS queries, shared view replacements and one Power BI refresh. Costs may apply.</label>
+          <button id="live-execute" class="primary" type="button" disabled>Execute real synchronization</button>
+          <button id="live-cancel" class="quiet" type="button">Discard preview</button>
+        </div>
+        <div id="live-result" class="state-box" role="status">No live synchronization started.</div>
+        <button id="live-check" class="secondary" type="button" disabled>Check real refresh status</button>
+        <p class="muted">Closing this page or stopping the application does not cancel submitted cloud operations. Avoid running the legacy update script concurrently.</p>
+      </section>
+
+      <section class="panel">
+        <div class="panel-head"><h2>Cost breakdown</h2><span class="muted">USD · local budget records · simulation</span></div>
+        <div id="breakdown" class="empty">No period applied.</div>
+      </section>
+
+      <section class="panel" id="charts-panel">
+        <div class="panel-head"><div><h2>Dashboard charts</h2><p class="muted">Historical order: Top Cost Variance by Product → Top Cost by Service → Cost Vs Budget Trend.</p></div><span class="muted" id="source-label">SIMULATION · local CSV preview (not live Power BI)</span></div>
+        <div id="charts" class="charts"><div class="empty">Apply a period to load local charts.</div></div>
+      </section>
+
+      <section class="panel" id="briefing" hidden>
+        <div class="panel-head">
+          <div><h2>Dashboard narration</h2><p class="muted" id="narrate-status">Existing graph narration text; audio synthesized locally by Piper, no paid call.</p></div>
+          <span class="badge">TEXT + LOCAL PIPER</span>
+        </div>
+        <div class="narration-controls">
+          <button id="narrate-play" type="button" class="primary">▶ Read active segment</button>
+          <button id="narrate-pause" type="button" class="secondary" disabled>Pause</button>
+          <button id="narrate-stop" type="button" class="quiet" disabled>Stop</button>
+          <button id="narrate-next" type="button" class="secondary" disabled>Next segment →</button>
+          <span id="narrate-active" class="muted"></span>
+        </div>
+        <div id="narration-steps" class="narration-steps" aria-label="Narration order"></div>
+        <p id="narrate-current" class="current-segment"></p>
+        <details open id="full-narration-details"><summary>Full narration text (existing generator)</summary><div id="narration" class="answer"></div></details>
+        <p class="muted">Simulation note: charts and narration describe the displayed local CSV preview, not a live Power BI report. Audio stops if the displayed data changes.</p>
+      </section>
+    </div>
+
+    <section class="panel conversation" id="conversation" data-step="5" hidden>
+      <div class="panel-head">
+        <div><h2>Ask the CFO</h2><p class="muted">Financial analysis and documented FinOps guidance · session-scoped memory</p></div>
+        <button id="cancel" type="button" class="quiet" disabled>Cancel request</button>
+      </div>
+      <div id="messages" role="log" aria-live="polite"><div class="welcome"><h3>What would you like to explore?</h3><p>Apply a period, then ask a question about costs, budgets or FinOps governance. You can type, dictate into an editable draft, or use hands-free mode.</p></div></div>
+      <div id="suggestions" class="suggestions"><button type="button">What is the total products actual cost?</button><button type="button">Which internal AWS service costs the most?</button><button type="button">How should teams manage shared costs?</button></div>
+      <form id="compose">
+        <textarea id="question" maxlength="4000" rows="2" placeholder="Ask a question, or enable the microphone…" disabled></textarea>
+        <div class="composer-actions">
+          <span id="record-state" class="muted" role="status">Text input is always available.</span>
+          <button id="stop-audio" type="button" class="quiet" disabled>■ Stop audio</button>
+          <button id="send" type="submit" class="primary" disabled>Ask CFO →</button>
+        </div>
+      </form>
+      <p class="muted foot">Review transcripts before sending in Dictation mode. In Hands-free mode a finalized utterance is sent only to the conversation after the visible 1 s rule; it never confirms an operation. Transcription uses Groq server-side; questions may call the configured FinOps harness/provider. All operation confirmations are click-only.</p>
+    </section>
+
+    <p id="notice" role="status" class="notice"></p>
+  </main>
+</div>
+<audio id="audio" preload="none"></audio>
+<script src="vad.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

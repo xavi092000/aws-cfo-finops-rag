@@ -1,0 +1,593 @@
+{
+  "experiment_kind": "evidence_coverage_chunking_independent",
+  "generated_at": "2026-12-23T03:34:47+00:00",
+  "dataset_file": "evaluations/golden_dataset_v1_1.json",
+  "dataset_sha256": "48fcdf262c4bce3fd66fdeed2a33644c732803e0950a6b65eb0cc436e88723c9",
+  "corpus_file": "data/chunks_general_questions.json",
+  "corpus_sha256": "2fdf1a7f924c872df923041869d8c71456d3ffb28a8aaa4dc4fc2d9efc3b214c",
+  "manifest_file": "evaluations/evidence_manifest_development.json",
+  "manifest_sha256": "b95ed46d41f882b2e1058ed3f43650ffad75c7c32a6a80c3f4b8f146034f68b2",
+  "source_documents": [
+    {
+      "file": "data/general_questions/01_finops_principles.md",
+      "sha256": "4d5eae7d3549f535df3be3b101e8b30d4be15ec740d40d7a1f7ef294042505ac"
+    },
+    {
+      "file": "data/general_questions/02_finops_scopes.md",
+      "sha256": "73f1f8a17ad2a5abdf1565ee577fd1217598cfd8279fdc3e8446da6a8ae289fc"
+    },
+    {
+      "file": "data/general_questions/04_finops_domains_capabilities.md",
+      "sha256": "1819a35f82c8ca245465f6e5e4acb985b9f7fce6cc0a1d0e306ea41c736ea3a8"
+    },
+    {
+      "file": "data/general_questions/05_finops_kpis_glossary.md",
+      "sha256": "1b73bda42914545611839f46b25d9f22411d7ed1805bfa673fd436f016958448"
+    },
+    {
+      "file": "data/general_questions/06_aws_cost_allocation_policy.md",
+      "sha256": "e2af6c4710173271fffa6d77e5b592ba9629e3495e10469e279f3f42d83725b9"
+    },
+    {
+      "file": "data/general_questions/11_cfo_finops_best_practices.md",
+      "sha256": "2e0886e54dfc544946fcf640b6952ee2520f21719bdcf3b3036024d8122b82f3"
+    },
+    {
+      "file": "data/general_questions/12_finops_governance_operating_model.md",
+      "sha256": "6f3c5b5a655caf55989c83618d99f158ca5f872c65f3963088fdff18aadc3acf"
+    },
+    {
+      "file": "data/general_questions/13_finops_cfo_faq.md",
+      "sha256": "e58ad8c138a993fd73f77f24720ad7fcb7c2ea048af2de696635545e0c073fb8"
+    },
+    {
+      "file": "data/general_questions/14_finops_kpi_decision_tree.md",
+      "sha256": "bc6d028d83cc67e011327416a36b77500811b091ac364b24a1393dbd4959fa28"
+    },
+    {
+      "file": "data/general_questions/15_showback_chargeback_policy.md",
+      "sha256": "177437b8c590c5ac90ade44f12f0ecc59637a876e4ab6a03342d38d7397ef2b4"
+    },
+    {
+      "file": "data/general_questions/16_commitment_management_strategy.md",
+      "sha256": "f9f502d421033aa21b3235a562c07d28184b157d90d378f16ff272f3775ba95c"
+    },
+    {
+      "file": "data/general_questions/18_finops_maturity_roadmap.md",
+      "sha256": "984f12415d9206f98a5ddc14d37496acc4cd7a7c0f49869ae8b683d6e7987034"
+    },
+    {
+      "file": "data/general_questions/24_finops_agent_response_policy.md",
+      "sha256": "36f7d4938eacecdeb759c3367a08f27298f7c771c5d75c25b2d2349a5899c78c"
+    },
+    {
+      "file": "data/general_questions/25_finops_monthly_business_review.md",
+      "sha256": "36a7775d65c0d2ee3841af722df2cce93caeb604ec04cb46d1883dc2f14e1cea"
+    }
+  ],
+  "split": "development",
+  "case_ids": [
+    "DEV-R01",
+    "DEV-R02",
+    "DEV-H01",
+    "DEV-H02"
+  ],
+  "k_values": [
+    3,
+    4,
+    5,
+    6
+  ],
+  "manifest_entries": 24,
+  "scores": [
+    {
+      "case_id": "DEV-R01",
+      "k": 3,
+      "selected_chunks": 3,
+      "matched_chunks": 3,
+      "unmatched_chunks": 0,
+      "evidence_entries": 8,
+      "evidence_spans": 8,
+      "covered_spans": 4,
+      "partial_spans": 0,
+      "coverage": 0.5,
+      "coverage_reason": null,
+      "evidence_chars": 352,
+      "covered_evidence_chars": 186,
+      "char_coverage": 0.5284090909090909,
+      "char_coverage_reason": null
+    },
+    {
+      "case_id": "DEV-R02",
+      "k": 3,
+      "selected_chunks": 3,
+      "matched_chunks": 3,
+      "unmatched_chunks": 0,
+      "evidence_entries": 6,
+      "evidence_spans": 6,
+      "covered_spans": 6,
+      "partial_spans": 0,
+      "coverage": 1.0,
+      "coverage_reason": null,
+      "evidence_chars": 286,
+      "covered_evidence_chars": 286,
+      "char_coverage": 1.0,
+      "char_coverage_reason": null
+    },
+    {
+      "case_id": "DEV-H01",
+      "k": 3,
+      "selected_chunks": 3,
+      "matched_chunks": 3,
+      "unmatched_chunks": 0,
+      "evidence_entries": 2,
+      "evidence_spans": 2,
+      "covered_spans": 0,
+      "partial_spans": 0,
+      "coverage": 0.0,
+      "coverage_reason": null,
+      "evidence_chars": 256,
+      "covered_evidence_chars": 0,
+      "char_coverage": 0.0,
+      "char_coverage_reason": null
+    },
+    {
+      "case_id": "DEV-H02",
+      "k": 3,
+      "selected_chunks": 3,
+      "matched_chunks": 3,
+      "unmatched_chunks": 0,
+      "evidence_entries": 4,
+      "evidence_spans": 4,
+      "covered_spans": 4,
+      "partial_spans": 0,
+      "coverage": 1.0,
+      "coverage_reason": null,
+      "evidence_chars": 356,
+      "covered_evidence_chars": 356,
+      "char_coverage": 1.0,
+      "char_coverage_reason": null
+    },
+    {
+      "case_id": "DEV-R01",
+      "k": 4,
+      "selected_chunks": 4,
+      "matched_chunks": 4,
+      "unmatched_chunks": 0,
+      "evidence_entries": 8,
+      "evidence_spans": 8,
+      "covered_spans": 8,
+      "partial_spans": 0,
+      "coverage": 1.0,
+      "coverage_reason": null,
+      "evidence_chars": 352,
+      "covered_evidence_chars": 352,
+      "char_coverage": 1.0,
+      "char_coverage_reason": null
+    },
+    {
+      "case_id": "DEV-R02",
+      "k": 4,
+      "selected_chunks": 4,
+      "matched_chunks": 4,
+      "unmatched_chunks": 0,
+      "evidence_entries": 6,
+      "evidence_spans": 6,
+      "covered_spans": 6,
+      "partial_spans": 0,
+      "coverage": 1.0,
+      "coverage_reason": null,
+      "evidence_chars": 286,
+      "covered_evidence_chars": 286,
+      "char_coverage": 1.0,
+      "char_coverage_reason": null
+    },
+    {
+      "case_id": "DEV-H01",
+      "k": 4,
+      "selected_chunks": 4,
+      "matched_chunks": 4,
+      "unmatched_chunks": 0,
+      "evidence_entries": 2,
+      "evidence_spans": 2,
+      "covered_spans": 0,
+      "partial_spans": 0,
+      "coverage": 0.0,
+      "coverage_reason": null,
+      "evidence_chars": 256,
+      "covered_evidence_chars": 0,
+      "char_coverage": 0.0,
+      "char_coverage_reason": null
+    },
+    {
+      "case_id": "DEV-H02",
+      "k": 4,
+      "selected_chunks": 4,
+      "matched_chunks": 4,
+      "unmatched_chunks": 0,
+      "evidence_entries": 4,
+      "evidence_spans": 4,
+      "covered_spans": 4,
+      "partial_spans": 0,
+      "coverage": 1.0,
+      "coverage_reason": null,
+      "evidence_chars": 356,
+      "covered_evidence_chars": 356,
+      "char_coverage": 1.0,
+      "char_coverage_reason": null
+    },
+    {
+      "case_id": "DEV-R01",
+      "k": 5,
+      "selected_chunks": 5,
+      "matched_chunks": 5,
+      "unmatched_chunks": 0,
+      "evidence_entries": 8,
+      "evidence_spans": 8,
+      "covered_spans": 8,
+      "partial_spans": 0,
+      "coverage": 1.0,
+      "coverage_reason": null,
+      "evidence_chars": 352,
+      "covered_evidence_chars": 352,
+      "char_coverage": 1.0,
+      "char_coverage_reason": null
+    },
+    {
+      "case_id": "DEV-R02",
+      "k": 5,
+      "selected_chunks": 5,
+      "matched_chunks": 5,
+      "unmatched_chunks": 0,
+      "evidence_entries": 6,
+      "evidence_spans": 6,
+      "covered_spans": 6,
+      "partial_spans": 0,
+      "coverage": 1.0,
+      "coverage_reason": null,
+      "evidence_chars": 286,
+      "covered_evidence_chars": 286,
+      "char_coverage": 1.0,
+      "char_coverage_reason": null
+    },
+    {
+      "case_id": "DEV-H01",
+      "k": 5,
+      "selected_chunks": 5,
+      "matched_chunks": 5,
+      "unmatched_chunks": 0,
+      "evidence_entries": 2,
+      "evidence_spans": 2,
+      "covered_spans": 0,
+      "partial_spans": 0,
+      "coverage": 0.0,
+      "coverage_reason": null,
+      "evidence_chars": 256,
+      "covered_evidence_chars": 0,
+      "char_coverage": 0.0,
+      "char_coverage_reason": null
+    },
+    {
+      "case_id": "DEV-H02",
+      "k": 5,
+      "selected_chunks": 5,
+      "matched_chunks": 5,
+      "unmatched_chunks": 0,
+      "evidence_entries": 4,
+      "evidence_spans": 4,
+      "covered_spans": 4,
+      "partial_spans": 0,
+      "coverage": 1.0,
+      "coverage_reason": null,
+      "evidence_chars": 356,
+      "covered_evidence_chars": 356,
+      "char_coverage": 1.0,
+      "char_coverage_reason": null
+    },
+    {
+      "case_id": "DEV-R01",
+      "k": 6,
+      "selected_chunks": 6,
+      "matched_chunks": 6,
+      "unmatched_chunks": 0,
+      "evidence_entries": 8,
+      "evidence_spans": 8,
+      "covered_spans": 8,
+      "partial_spans": 0,
+      "coverage": 1.0,
+      "coverage_reason": null,
+      "evidence_chars": 352,
+      "covered_evidence_chars": 352,
+      "char_coverage": 1.0,
+      "char_coverage_reason": null
+    },
+    {
+      "case_id": "DEV-R02",
+      "k": 6,
+      "selected_chunks": 6,
+      "matched_chunks": 6,
+      "unmatched_chunks": 0,
+      "evidence_entries": 6,
+      "evidence_spans": 6,
+      "covered_spans": 6,
+      "partial_spans": 0,
+      "coverage": 1.0,
+      "coverage_reason": null,
+      "evidence_chars": 286,
+      "covered_evidence_chars": 286,
+      "char_coverage": 1.0,
+      "char_coverage_reason": null
+    },
+    {
+      "case_id": "DEV-H01",
+      "k": 6,
+      "selected_chunks": 6,
+      "matched_chunks": 6,
+      "unmatched_chunks": 0,
+      "evidence_entries": 2,
+      "evidence_spans": 2,
+      "covered_spans": 0,
+      "partial_spans": 0,
+      "coverage": 0.0,
+      "coverage_reason": null,
+      "evidence_chars": 256,
+      "covered_evidence_chars": 0,
+      "char_coverage": 0.0,
+      "char_coverage_reason": null
+    },
+    {
+      "case_id": "DEV-H02",
+      "k": 6,
+      "selected_chunks": 6,
+      "matched_chunks": 6,
+      "unmatched_chunks": 0,
+      "evidence_entries": 4,
+      "evidence_spans": 4,
+      "covered_spans": 4,
+      "partial_spans": 0,
+      "coverage": 1.0,
+      "coverage_reason": null,
+      "evidence_chars": 356,
+      "covered_evidence_chars": 356,
+      "char_coverage": 1.0,
+      "char_coverage_reason": null
+    }
+  ],
+  "e012_reference": {
+    "results_file": "evaluations/experiments/retrieval_context_k/results.json",
+    "artifact_file": "evaluations/experiments/retrieval_context_k/artifact.json",
+    "recall": {
+      "3": {
+        "DEV-R01": 0.5,
+        "DEV-R02": 1.0,
+        "DEV-H01": 0.0,
+        "DEV-H02": 1.0
+      },
+      "4": {
+        "DEV-R01": 1.0,
+        "DEV-R02": 1.0,
+        "DEV-H01": 0.0,
+        "DEV-H02": 1.0
+      },
+      "5": {
+        "DEV-R01": 1.0,
+        "DEV-R02": 1.0,
+        "DEV-H01": 0.0,
+        "DEV-H02": 1.0
+      },
+      "6": {
+        "DEV-R01": 1.0,
+        "DEV-R02": 1.0,
+        "DEV-H01": 0.0,
+        "DEV-H02": 1.0
+      }
+    }
+  },
+  "comparison": [
+    {
+      "case_id": "DEV-R01",
+      "k": 3,
+      "e012_recall": 0.5,
+      "coverage": 0.5,
+      "char_coverage": 0.5284090909090909,
+      "delta": 0.0,
+      "classification": "equal"
+    },
+    {
+      "case_id": "DEV-R02",
+      "k": 3,
+      "e012_recall": 1.0,
+      "coverage": 1.0,
+      "char_coverage": 1.0,
+      "delta": 0.0,
+      "classification": "equal"
+    },
+    {
+      "case_id": "DEV-H01",
+      "k": 3,
+      "e012_recall": 0.0,
+      "coverage": 0.0,
+      "char_coverage": 0.0,
+      "delta": 0.0,
+      "classification": "equal"
+    },
+    {
+      "case_id": "DEV-H02",
+      "k": 3,
+      "e012_recall": 1.0,
+      "coverage": 1.0,
+      "char_coverage": 1.0,
+      "delta": 0.0,
+      "classification": "equal"
+    },
+    {
+      "case_id": "DEV-R01",
+      "k": 4,
+      "e012_recall": 1.0,
+      "coverage": 1.0,
+      "char_coverage": 1.0,
+      "delta": 0.0,
+      "classification": "equal"
+    },
+    {
+      "case_id": "DEV-R02",
+      "k": 4,
+      "e012_recall": 1.0,
+      "coverage": 1.0,
+      "char_coverage": 1.0,
+      "delta": 0.0,
+      "classification": "equal"
+    },
+    {
+      "case_id": "DEV-H01",
+      "k": 4,
+      "e012_recall": 0.0,
+      "coverage": 0.0,
+      "char_coverage": 0.0,
+      "delta": 0.0,
+      "classification": "equal"
+    },
+    {
+      "case_id": "DEV-H02",
+      "k": 4,
+      "e012_recall": 1.0,
+      "coverage": 1.0,
+      "char_coverage": 1.0,
+      "delta": 0.0,
+      "classification": "equal"
+    },
+    {
+      "case_id": "DEV-R01",
+      "k": 5,
+      "e012_recall": 1.0,
+      "coverage": 1.0,
+      "char_coverage": 1.0,
+      "delta": 0.0,
+      "classification": "equal"
+    },
+    {
+      "case_id": "DEV-R02",
+      "k": 5,
+      "e012_recall": 1.0,
+      "coverage": 1.0,
+      "char_coverage": 1.0,
+      "delta": 0.0,
+      "classification": "equal"
+    },
+    {
+      "case_id": "DEV-H01",
+      "k": 5,
+      "e012_recall": 0.0,
+      "coverage": 0.0,
+      "char_coverage": 0.0,
+      "delta": 0.0,
+      "classification": "equal"
+    },
+    {
+      "case_id": "DEV-H02",
+      "k": 5,
+      "e012_recall": 1.0,
+      "coverage": 1.0,
+      "char_coverage": 1.0,
+      "delta": 0.0,
+      "classification": "equal"
+    },
+    {
+      "case_id": "DEV-R01",
+      "k": 6,
+      "e012_recall": 1.0,
+      "coverage": 1.0,
+      "char_coverage": 1.0,
+      "delta": 0.0,
+      "classification": "equal"
+    },
+    {
+      "case_id": "DEV-R02",
+      "k": 6,
+      "e012_recall": 1.0,
+      "coverage": 1.0,
+      "char_coverage": 1.0,
+      "delta": 0.0,
+      "classification": "equal"
+    },
+    {
+      "case_id": "DEV-H01",
+      "k": 6,
+      "e012_recall": 0.0,
+      "coverage": 0.0,
+      "char_coverage": 0.0,
+      "delta": 0.0,
+      "classification": "equal"
+    },
+    {
+      "case_id": "DEV-H02",
+      "k": 6,
+      "e012_recall": 1.0,
+      "coverage": 1.0,
+      "char_coverage": 1.0,
+      "delta": 0.0,
+      "classification": "equal"
+    }
+  ],
+  "aggregate": {
+    "3": {
+      "cases": 4,
+      "cases_scored": 4,
+      "coverage_mean": 0.625,
+      "char_coverage_mean": 0.6321022727272727,
+      "evidence_spans_total": 20,
+      "covered_spans_total": 14,
+      "evidence_chars_total": 1250,
+      "covered_evidence_chars_total": 828,
+      "unmatched_chunks_total": 0,
+      "e012_recall_mean": 0.625,
+      "equal_cases": 4
+    },
+    "4": {
+      "cases": 4,
+      "cases_scored": 4,
+      "coverage_mean": 0.75,
+      "char_coverage_mean": 0.75,
+      "evidence_spans_total": 20,
+      "covered_spans_total": 18,
+      "evidence_chars_total": 1250,
+      "covered_evidence_chars_total": 994,
+      "unmatched_chunks_total": 0,
+      "e012_recall_mean": 0.75,
+      "equal_cases": 4
+    },
+    "5": {
+      "cases": 4,
+      "cases_scored": 4,
+      "coverage_mean": 0.75,
+      "char_coverage_mean": 0.75,
+      "evidence_spans_total": 20,
+      "covered_spans_total": 18,
+      "evidence_chars_total": 1250,
+      "covered_evidence_chars_total": 994,
+      "unmatched_chunks_total": 0,
+      "e012_recall_mean": 0.75,
+      "equal_cases": 4
+    },
+    "6": {
+      "cases": 4,
+      "cases_scored": 4,
+      "coverage_mean": 0.75,
+      "char_coverage_mean": 0.75,
+      "evidence_spans_total": 20,
+      "covered_spans_total": 18,
+      "evidence_chars_total": 1250,
+      "covered_evidence_chars_total": 994,
+      "unmatched_chunks_total": 0,
+      "e012_recall_mean": 0.75,
+      "equal_cases": 4
+    }
+  },
+  "notes": [
+    "coverage is measured against original document passages (character offsets), not chunk ids, so it is comparable across chunking configurations; the current scoring replays the existing 65-chunk corpus order (no new chunking strategy implemented)",
+    "evidence spans are deduplicated by (source_file, start, end) and chunk spans are merged before measurement: split evidence, overlapping chunks and duplicate entries never double count",
+    "E-012 recall@k judges dataset evidence entries by corpus_index/chunk_id membership in the top-k; coverage judges phrase spans by source-offset containment — see comparison rows for per-case deltas",
+    "MRR from E-012 has no coverage counterpart: it is rank-based over the reranked candidate list and does not depend on context size",
+    "relevance judgments remain partial (dataset annotates required phrases for selected sections), so coverage is a lower bound on full-document evidence awareness"
+  ]
+}

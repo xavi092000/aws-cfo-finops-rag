@@ -1,0 +1,19 @@
+# Evaluation Framework v2 — reproducible offline dependencies.
+#
+# The legacy pipeline keeps its own `requirements.txt` (untouched); this
+# file pins ONLY what the offline evaluation framework needs, so a fresh
+# environment can reproduce the validated setup exactly.
+#
+# Install:    python -m pip install -r requirements-evaluation.txt
+# Verify:     python -c "import pydantic; print(pydantic.VERSION)"
+#             (must print the pinned version below)
+# Checked by: operator_tests/test_compliance_review.py
+#             (DependencyManagementTests pins vs installed versions)
+#
+# Validated on 2026-12-22 with Python 3.11.9 (no installation was
+# required locally: pydantic 2.13.4 was already present).
+pydantic==2.13.4
+pydantic-core==2.46.4
+annotated-types==0.7.0
+typing-extensions==4.15.0
+typing-inspection==0.4.2

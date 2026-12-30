@@ -1,0 +1,15 @@
+FinOps Agentic Platform API deployed.
+
+1. Create/update the referenced Kubernetes Secret before rollout:
+   kubectl create secret generic {{ .Values.existingSecret.name }} \
+     --from-literal=FINOPS_API_TOKEN='<token>' \
+     --from-literal=OPENAI_API_KEY='<key>'
+
+2. Port-forward for local checks:
+   kubectl port-forward svc/{{ include "finops-api.fullname" . }} 8000:{{ .Values.service.port }}
+
+3. Sessions and conversation history are in-memory and are NOT shared across
+   replicas. ClientIP session affinity is configured, but it is not a shared
+   session store: pod restarts and scale-in lose sessions, and proxies may
+   collapse client IPs. Keep maxReplicas=1 for strict continuity until an
+   external session store exists.

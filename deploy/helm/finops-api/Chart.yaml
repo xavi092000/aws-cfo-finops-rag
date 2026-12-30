@@ -1,0 +1,6 @@
+apiVersion: v2
+name: finops-api
+description: FinOps Agentic Platform API (FastAPI over the frozen V3 operator and harness)
+type: application
+version: 0.1.0
+appVersion: "1.0.0"

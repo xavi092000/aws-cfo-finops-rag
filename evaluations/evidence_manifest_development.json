@@ -1,0 +1,353 @@
+{
+  "manifest_kind": "evidence_manifest_development",
+  "manifest_version": "1.0.0",
+  "split": "development",
+  "dataset_file": "evaluations/golden_dataset_v1_1.json",
+  "dataset_sha256": "48fcdf262c4bce3fd66fdeed2a33644c732803e0950a6b65eb0cc436e88723c9",
+  "source_basis": "character offsets into the UTF-8 decoded source document with newlines as stored (CRLF preserved); references original document passages only — no chunk ids, no corpus indices",
+  "entries": [
+    {
+      "evidence_id": "EVID-DEV-R01-01",
+      "case_id": "DEV-R01",
+      "source_file": "data/general_questions/06_aws_cost_allocation_policy.md",
+      "section_path": [
+        "AWS Cost Allocation Policy",
+        "Allocation hierarchy"
+      ],
+      "required_text": "Direct assignment using mandatory tags",
+      "char_start": 202,
+      "char_end": 240,
+      "locate_status": "exact",
+      "declared_section": "Allocation hierarchy"
+    },
+    {
+      "evidence_id": "EVID-DEV-R01-02",
+      "case_id": "DEV-R01",
+      "source_file": "data/general_questions/06_aws_cost_allocation_policy.md",
+      "section_path": [
+        "AWS Cost Allocation Policy",
+        "Allocation hierarchy"
+      ],
+      "required_text": "Account-based assignment if tagging is missing",
+      "char_start": 245,
+      "char_end": 291,
+      "locate_status": "exact",
+      "declared_section": "Allocation hierarchy"
+    },
+    {
+      "evidence_id": "EVID-DEV-R01-03",
+      "case_id": "DEV-R01",
+      "source_file": "data/general_questions/06_aws_cost_allocation_policy.md",
+      "section_path": [
+        "AWS Cost Allocation Policy",
+        "Allocation hierarchy"
+      ],
+      "required_text": "Shared-cost allocation using approved allocation rules",
+      "char_start": 296,
+      "char_end": 350,
+      "locate_status": "exact",
+      "declared_section": "Allocation hierarchy"
+    },
+    {
+      "evidence_id": "EVID-DEV-R01-04",
+      "case_id": "DEV-R01",
+      "source_file": "data/general_questions/06_aws_cost_allocation_policy.md",
+      "section_path": [
+        "AWS Cost Allocation Policy",
+        "Allocation hierarchy"
+      ],
+      "required_text": "Unallocated bucket only as a temporary exception",
+      "char_start": 355,
+      "char_end": 403,
+      "locate_status": "exact",
+      "declared_section": "Allocation hierarchy"
+    },
+    {
+      "evidence_id": "EVID-DEV-R01-05",
+      "case_id": "DEV-R01",
+      "source_file": "data/general_questions/06_aws_cost_allocation_policy.md",
+      "section_path": [
+        "AWS Cost Allocation Policy",
+        "Allocation rules",
+        "Temporary unallocated costs"
+      ],
+      "required_text": "the resource is newly deployed",
+      "char_start": 884,
+      "char_end": 914,
+      "locate_status": "exact",
+      "declared_section": "Temporary unallocated costs"
+    },
+    {
+      "evidence_id": "EVID-DEV-R01-06",
+      "case_id": "DEV-R01",
+      "source_file": "data/general_questions/06_aws_cost_allocation_policy.md",
+      "section_path": [
+        "AWS Cost Allocation Policy",
+        "Allocation rules",
+        "Temporary unallocated costs"
+      ],
+      "required_text": "tagging enforcement failed",
+      "char_start": 918,
+      "char_end": 944,
+      "locate_status": "exact",
+      "declared_section": "Temporary unallocated costs"
+    },
+    {
+      "evidence_id": "EVID-DEV-R01-07",
+      "case_id": "DEV-R01",
+      "source_file": "data/general_questions/06_aws_cost_allocation_policy.md",
+      "section_path": [
+        "AWS Cost Allocation Policy",
+        "Allocation rules",
+        "Temporary unallocated costs"
+      ],
+      "required_text": "upstream metadata is missing",
+      "char_start": 948,
+      "char_end": 976,
+      "locate_status": "exact",
+      "declared_section": "Temporary unallocated costs"
+    },
+    {
+      "evidence_id": "EVID-DEV-R01-08",
+      "case_id": "DEV-R01",
+      "source_file": "data/general_questions/06_aws_cost_allocation_policy.md",
+      "section_path": [
+        "AWS Cost Allocation Policy",
+        "Allocation rules",
+        "Temporary unallocated costs"
+      ],
+      "required_text": "All temporary unallocated cost must be remediated within the next reporting cycle.",
+      "char_start": 980,
+      "char_end": 1062,
+      "locate_status": "exact",
+      "declared_section": "Temporary unallocated costs"
+    },
+    {
+      "evidence_id": "EVID-DEV-R02-01",
+      "case_id": "DEV-R02",
+      "source_file": "data/general_questions/12_finops_governance_operating_model.md",
+      "section_path": [
+        "FinOps Governance and Operating Model",
+        "Minimum policies"
+      ],
+      "required_text": "tagging policy for owner, environment, application, cost center, and data classification where needed",
+      "char_start": 1679,
+      "char_end": 1780,
+      "locate_status": "exact",
+      "declared_section": "Minimum policies"
+    },
+    {
+      "evidence_id": "EVID-DEV-R02-02",
+      "case_id": "DEV-R02",
+      "source_file": "data/general_questions/12_finops_governance_operating_model.md",
+      "section_path": [
+        "FinOps Governance and Operating Model",
+        "Minimum policies"
+      ],
+      "required_text": "budget and forecast refresh policy",
+      "char_start": 1784,
+      "char_end": 1818,
+      "locate_status": "exact",
+      "declared_section": "Minimum policies"
+    },
+    {
+      "evidence_id": "EVID-DEV-R02-03",
+      "case_id": "DEV-R02",
+      "source_file": "data/general_questions/12_finops_governance_operating_model.md",
+      "section_path": [
+        "FinOps Governance and Operating Model",
+        "Minimum policies"
+      ],
+      "required_text": "anomaly management severity thresholds",
+      "char_start": 1822,
+      "char_end": 1860,
+      "locate_status": "exact",
+      "declared_section": "Minimum policies"
+    },
+    {
+      "evidence_id": "EVID-DEV-R02-04",
+      "case_id": "DEV-R02",
+      "source_file": "data/general_questions/12_finops_governance_operating_model.md",
+      "section_path": [
+        "FinOps Governance and Operating Model",
+        "Minimum policies"
+      ],
+      "required_text": "commitment management review policy",
+      "char_start": 1864,
+      "char_end": 1899,
+      "locate_status": "exact",
+      "declared_section": "Minimum policies"
+    },
+    {
+      "evidence_id": "EVID-DEV-R02-05",
+      "case_id": "DEV-R02",
+      "source_file": "data/general_questions/12_finops_governance_operating_model.md",
+      "section_path": [
+        "FinOps Governance and Operating Model",
+        "Minimum policies"
+      ],
+      "required_text": "exception handling and approval policy",
+      "char_start": 1903,
+      "char_end": 1941,
+      "locate_status": "exact",
+      "declared_section": "Minimum policies"
+    },
+    {
+      "evidence_id": "EVID-DEV-R02-06",
+      "case_id": "DEV-R02",
+      "source_file": "data/general_questions/12_finops_governance_operating_model.md",
+      "section_path": [
+        "FinOps Governance and Operating Model",
+        "Minimum policies"
+      ],
+      "required_text": "retention policy for cost and usage data",
+      "char_start": 1945,
+      "char_end": 1985,
+      "locate_status": "exact",
+      "declared_section": "Minimum policies"
+    },
+    {
+      "evidence_id": "EVID-DEV-H01-01",
+      "case_id": "DEV-H01",
+      "source_file": "data/general_questions/11_cfo_finops_best_practices.md",
+      "section_path": [
+        "CFO FinOps Best Practices Guide",
+        "Best practices for CFO questions",
+        "3\\. “How do we know whether spend is healthy?”"
+      ],
+      "required_text": "A spend increase may be healthy if it improves revenue capacity, resilience, customer growth, or productivity.",
+      "char_start": 2960,
+      "char_end": 3070,
+      "locate_status": "exact",
+      "declared_section": "How do we know whether spend is healthy?"
+    },
+    {
+      "evidence_id": "EVID-DEV-H01-02",
+      "case_id": "DEV-H01",
+      "source_file": "data/general_questions/11_cfo_finops_best_practices.md",
+      "section_path": [
+        "CFO FinOps Best Practices Guide",
+        "Best practices for CFO questions",
+        "3\\. “How do we know whether spend is healthy?”"
+      ],
+      "required_text": "It is unhealthy when usage grows without business justification, idle capacity rises, allocations are unclear, or teams cannot explain the change.",
+      "char_start": 3071,
+      "char_end": 3217,
+      "locate_status": "exact",
+      "declared_section": "How do we know whether spend is healthy?"
+    },
+    {
+      "evidence_id": "EVID-DEV-H02-01",
+      "case_id": "DEV-H02",
+      "source_file": "data/general_questions/15_showback_chargeback_policy.md",
+      "section_path": [
+        "Showback and Chargeback Policy",
+        "When to use each model"
+      ],
+      "required_text": "Use showback first when organizational maturity is low or allocation quality is still improving.",
+      "char_start": 370,
+      "char_end": 466,
+      "locate_status": "exact",
+      "declared_section": "When to use each model"
+    },
+    {
+      "evidence_id": "EVID-DEV-H02-02",
+      "case_id": "DEV-H02",
+      "source_file": "data/general_questions/15_showback_chargeback_policy.md",
+      "section_path": [
+        "Showback and Chargeback Policy",
+        "When to use each model"
+      ],
+      "required_text": "Use chargeback when ownership is accepted, allocation rules are stable, and the business needs tighter accountability.",
+      "char_start": 470,
+      "char_end": 588,
+      "locate_status": "exact",
+      "declared_section": "When to use each model"
+    },
+    {
+      "evidence_id": "EVID-DEV-H02-03",
+      "case_id": "DEV-H02",
+      "source_file": "data/general_questions/15_showback_chargeback_policy.md",
+      "section_path": [
+        "Showback and Chargeback Policy",
+        "Executive guidance"
+      ],
+      "required_text": "showback is often the fastest route to behavior change",
+      "char_start": 1131,
+      "char_end": 1185,
+      "locate_status": "exact",
+      "declared_section": "Executive guidance"
+    },
+    {
+      "evidence_id": "EVID-DEV-H02-04",
+      "case_id": "DEV-H02",
+      "source_file": "data/general_questions/15_showback_chargeback_policy.md",
+      "section_path": [
+        "Showback and Chargeback Policy",
+        "Executive guidance"
+      ],
+      "required_text": "should not be introduced before ownership, data quality, and escalation paths are clear.",
+      "char_start": 1218,
+      "char_end": 1306,
+      "locate_status": "exact",
+      "declared_section": "Executive guidance"
+    },
+    {
+      "evidence_id": "EVID-DEV-U01-01",
+      "case_id": "DEV-U01",
+      "source_file": "data/general_questions/24_finops_agent_response_policy.md",
+      "section_path": [
+        "FinOps Agent Response Policy",
+        "Core response principles"
+      ],
+      "required_text": "prefer evidence over confident speculation",
+      "char_start": 188,
+      "char_end": 230,
+      "locate_status": "exact",
+      "declared_section": "Core response principles"
+    },
+    {
+      "evidence_id": "EVID-DEV-U01-02",
+      "case_id": "DEV-U01",
+      "source_file": "data/general_questions/24_finops_agent_response_policy.md",
+      "section_path": [
+        "FinOps Agent Response Policy",
+        "Core response principles"
+      ],
+      "required_text": "explain uncertainty clearly when the data is incomplete",
+      "char_start": 400,
+      "char_end": 455,
+      "locate_status": "exact",
+      "declared_section": "Core response principles"
+    },
+    {
+      "evidence_id": "EVID-DEV-U02-01",
+      "case_id": "DEV-U02",
+      "source_file": "data/general_questions/24_finops_agent_response_policy.md",
+      "section_path": [
+        "FinOps Agent Response Policy",
+        "Core response principles"
+      ],
+      "required_text": "explain uncertainty clearly when the data is incomplete",
+      "char_start": 400,
+      "char_end": 455,
+      "locate_status": "exact",
+      "declared_section": "Core response principles"
+    },
+    {
+      "evidence_id": "EVID-DEV-U02-02",
+      "case_id": "DEV-U02",
+      "source_file": "data/general_questions/11_cfo_finops_best_practices.md",
+      "section_path": [
+        "CFO FinOps Best Practices Guide",
+        "Best practices for CFO questions",
+        "3\\. “How do we know whether spend is healthy?”"
+      ],
+      "required_text": "A spend increase may be healthy if it improves revenue capacity, resilience, customer growth, or productivity.",
+      "char_start": 2960,
+      "char_end": 3070,
+      "locate_status": "exact",
+      "declared_section": "How do we know whether spend is healthy?"
+    }
+  ]
+}

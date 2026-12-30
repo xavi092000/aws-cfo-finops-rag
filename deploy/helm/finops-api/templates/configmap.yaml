@@ -1,0 +1,13 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: {{ include "finops-api.fullname" . }}-config
+  labels:
+    {{- include "finops-api.labels" . | nindent 4 }}
+data:
+  {{- if not (hasKey .Values.config "FINOPS_ALLOWED_HOSTS") }}
+  FINOPS_ALLOWED_HOSTS: {{ printf "127.0.0.1,localhost,%s,*.svc.cluster.local" (include "finops-api.fullname" .) | quote }}
+  {{- end }}
+  {{- range $key, $value := .Values.config }}
+  {{ $key }}: {{ $value | quote }}
+  {{- end }}

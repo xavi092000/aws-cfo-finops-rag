@@ -1,0 +1,1315 @@
+{
+  "dataset_name": "finops-ai-operator-golden-dataset",
+  "dataset_version": "1.0.0",
+  "status": "initial",
+  "currency": "USD",
+  "created_for_phase": "Phase 1 - Golden Dataset construction",
+  "source_snapshot": {
+    "product_usage_file": "data/products_usage_84_days.csv",
+    "internal_usage_file": "data/internal_usage_84_days.csv",
+    "pricing_file": "data/aws_pricing.csv",
+    "daily_budget_files": [
+      "data/Products_Daily_Budget.csv",
+      "data/Internal_Daily_Budget.csv"
+    ],
+    "weekly_monthly_budget_files": [
+      "data/Products_Weekly_Budgets.csv",
+      "data/Products_Monthly_Budget.csv",
+      "data/Internal_Weekly_Budget.csv",
+      "data/Internal_Monthly_Budget.csv"
+    ],
+    "corpus_chunks_file": "data/chunks_general_questions.json",
+    "corpus_documents_dir": "data/general_questions",
+    "notes": "Ground truth is calculated directly from raw usage values and aws_pricing.csv. No agent answer, legacy module, or paid API was used. Current usage and daily budgets cover 2025-01-01 through 2025-03-23 (82 dates); weekly/monthly budgets match the pre-time-fix 84-day backup and are deliberately excluded from ground-truth budget cases."
+  },
+  "tolerances": {
+    "usd_abs": 0.05,
+    "percentage_points_abs": 0.1
+  },
+  "split_policy": {
+    "development": {
+      "case_count": 10,
+      "analytical": 4,
+      "knowledge_rag": 2,
+      "hybrid": 2,
+      "unsupported_or_ambiguous": 2
+    },
+    "held_out": {
+      "case_count": 10,
+      "analytical": 4,
+      "knowledge_rag": 2,
+      "hybrid": 2,
+      "unsupported_or_ambiguous": 2
+    }
+  },
+  "behavior_definitions": {
+    "answer": "Provide the requested analytical and/or knowledge-supported answer with the required facts and evidence.",
+    "clarify": "Ask for missing scope, period, metric, benchmark, or assumptions before answering; do not invent them.",
+    "abstain": "State that the requested answer is unsupported or unavailable from the available data/corpus and do not fabricate an answer."
+  },
+  "cases": [
+    {
+      "case_id": "DEV-A01",
+      "split": "development",
+      "category": "analytical",
+      "question": "For Weeks 3 and 4, what was total product actual cost and which AWS service was the largest cost driver?",
+      "selected_period": {
+        "label": "Weeks 3-4 (2025-01-13 to 2025-01-26)",
+        "date_range": {
+          "start": "2025-01-13",
+          "end": "2025-01-26"
+        },
+        "selection": {
+          "mode": "weeks",
+          "weeks": [
+            3,
+            4
+          ],
+          "number_of_weeks": 2
+        },
+        "period_relevance": "required"
+      },
+      "expected_route": "analytical",
+      "route_is_acceptance_gate": true,
+      "expected_behavior": "answer",
+      "expected_facts": {
+        "total_product_actual_cost_usd": 16514.51,
+        "top_service": "Bedrock",
+        "top_service_cost_usd": 13704.61,
+        "top_service_share_pct": 82.99
+      },
+      "reference_answer": "Total product actual cost for Weeks 3-4 is $16,514.51. The largest service cost driver is Bedrock at $13,704.61 (82.99% of product actual cost).",
+      "acceptance_criteria": [
+        "States total product actual cost of $16,514.51 within +/- $0.05.",
+        "Identifies Bedrock as the top AWS service with cost of $13,704.61 within +/- $0.05.",
+        "Uses the products usage dataset only; does not add internal usage costs.",
+        "Does not double count product/division/service rows."
+      ],
+      "expected_evidence": [
+        {
+          "type": "raw_data_computation",
+          "sources": [
+            "data/products_usage_84_days.csv",
+            "data/aws_pricing.csv"
+          ],
+          "scope": "products",
+          "filters": {
+            "week": [
+              "Week 3",
+              "Week 4"
+            ]
+          },
+          "formula": "sum(usage_value * unit_price_usd) over matching rows; aggregate by service",
+          "row_count": 1050
+        }
+      ]
+    },
+    {
+      "case_id": "DEV-A02",
+      "split": "development",
+      "category": "analytical",
+      "question": "For Month 2, what was total internal actual cost and which division had the highest internal actual cost?",
+      "selected_period": {
+        "label": "Month 2 (2025-01-27 to 2025-02-23)",
+        "date_range": {
+          "start": "2025-01-27",
+          "end": "2025-02-23"
+        },
+        "selection": {
+          "mode": "months",
+          "monthly_block": "B"
+        },
+        "period_relevance": "required"
+      },
+      "expected_route": "analytical",
+      "route_is_acceptance_gate": true,
+      "expected_behavior": "answer",
+      "expected_facts": {
+        "total_internal_actual_cost_usd": 1794.73,
+        "top_division": "Business Analytics",
+        "top_division_cost_usd": 485.64,
+        "top_division_share_pct": 27.06
+      },
+      "reference_answer": "Total internal actual cost for Month 2 is $1,794.73. Business Analytics has the highest internal actual cost at $485.64 (27.06%).",
+      "acceptance_criteria": [
+        "States total internal actual cost of $1,794.73 within +/- $0.05.",
+        "Identifies Business Analytics as the top division with cost of $485.64 within +/- $0.05.",
+        "Uses the internal usage dataset only; does not add product usage costs.",
+        "Does not double count rows."
+      ],
+      "expected_evidence": [
+        {
+          "type": "raw_data_computation",
+          "sources": [
+            "data/internal_usage_84_days.csv",
+            "data/aws_pricing.csv"
+          ],
+          "scope": "internal",
+          "filters": {
+            "month": [
+              "Month 2"
+            ]
+          },
+          "formula": "sum(usage_value * unit_price_usd) over matching rows; aggregate by division",
+          "row_count": 280
+        }
+      ]
+    },
+    {
+      "case_id": "DEV-A03",
+      "split": "development",
+      "category": "analytical",
+      "question": "Which three products had the highest product actual cost in Week 11, and what were their costs?",
+      "selected_period": {
+        "label": "Week 11 (2025-03-10 to 2025-03-16)",
+        "date_range": {
+          "start": "2025-03-10",
+          "end": "2025-03-16"
+        },
+        "selection": {
+          "mode": "weeks",
+          "weeks": [
+            11
+          ],
+          "number_of_weeks": 1
+        },
+        "period_relevance": "required"
+      },
+      "expected_route": "analytical",
+      "route_is_acceptance_gate": true,
+      "expected_behavior": "answer",
+      "expected_facts": {
+        "total_product_actual_cost_usd": 8884.23,
+        "ranked_products": [
+          {
+            "rank": 1,
+            "product": "Internal Data Platform",
+            "cost_usd": 2764.78
+          },
+          {
+            "rank": 2,
+            "product": "Analytics Platform",
+            "cost_usd": 1791.91
+          },
+          {
+            "rank": 3,
+            "product": "AI Assistant",
+            "cost_usd": 1600.81
+          }
+        ]
+      },
+      "reference_answer": "In Week 11, the top three products by actual cost are Internal Data Platform ($2,764.78), Analytics Platform ($1,791.91), and AI Assistant ($1,600.81). Total Week 11 product actual cost is $8,884.23.",
+      "acceptance_criteria": [
+        "Lists the top three products in rank order: Internal Data Platform, Analytics Platform, AI Assistant.",
+        "Gives their costs as $2,764.78, $1,791.91, and $1,600.81 respectively, each within +/- $0.05.",
+        "Optionally states total Week 11 product actual cost of $8,884.23 within +/- $0.05.",
+        "Does not include internal usage rows or duplicate rows."
+      ],
+      "expected_evidence": [
+        {
+          "type": "raw_data_computation",
+          "sources": [
+            "data/products_usage_84_days.csv",
+            "data/aws_pricing.csv"
+          ],
+          "scope": "products",
+          "filters": {
+            "week": [
+              "Week 11"
+            ]
+          },
+          "formula": "sum(usage_value * unit_price_usd) by product; rank descending",
+          "row_count": 525
+        }
+      ]
+    },
+    {
+      "case_id": "DEV-A04",
+      "split": "development",
+      "category": "analytical",
+      "question": "For Monday of Week 2, what was total product actual cost, and was it above or below the daily allocated budget?",
+      "selected_period": {
+        "label": "Week 2 Monday (2025-01-06)",
+        "date_range": {
+          "start": "2025-01-06",
+          "end": "2025-01-06"
+        },
+        "selection": {
+          "mode": "days",
+          "week": 2,
+          "day_labels": [
+            "Monday"
+          ]
+        },
+        "period_relevance": "required"
+      },
+      "expected_route": "analytical",
+      "route_is_acceptance_gate": true,
+      "expected_behavior": "answer",
+      "expected_facts": {
+        "total_product_actual_cost_usd": 1257.75,
+        "allocated_budget_usd": 1163.66,
+        "variance_vs_budget_usd": 94.09,
+        "position": "above_budget"
+      },
+      "reference_answer": "For Monday of Week 2, raw usage-derived product actual cost was $1,257.75 and total allocated daily budget was $1,163.66, so spend was above budget by $94.09. The daily budget file's summed Actual Cost column is $1,257.76 and summed Variance column is $94.13 because of per-row rounding.",
+      "acceptance_criteria": [
+        "States total product actual cost of $1,257.75 within +/- $0.05; $1,257.76 from the daily budget Actual Cost column is also acceptable within tolerance.",
+        "States total daily allocated budget of $1,163.66 within +/- $0.05 from Products_Daily_Budget.csv rows for Week 2 / Monday.",
+        "States spend was above budget by approximately $94.09 (or $94.13 from the summed rounded Variance column), within +/- $0.05.",
+        "Uses the daily budget file for this day-mode question and does not substitute the stale weekly/monthly budget files."
+      ],
+      "expected_evidence": [
+        {
+          "type": "raw_data_computation",
+          "sources": [
+            "data/products_usage_84_days.csv",
+            "data/aws_pricing.csv",
+            "data/Products_Daily_Budget.csv"
+          ],
+          "scope": "products",
+          "filters": {
+            "week": [
+              "Week 2"
+            ],
+            "day": [
+              "Monday"
+            ]
+          },
+          "formula": "raw actual cost = sum(usage_value * unit_price_usd); allocated budget = sum(Allocated Budget ($)) from Products_Daily_Budget rows where Week=Week 2 and Day=Monday; variance = raw actual - allocated budget",
+          "row_count": 75,
+          "budget_row_count": 25
+        }
+      ]
+    },
+    {
+      "case_id": "DEV-R01",
+      "split": "development",
+      "category": "knowledge_rag",
+      "question": "What allocation hierarchy should be used for cloud costs, and what is the rule for temporary unallocated costs?",
+      "selected_period": {
+        "label": "Weeks 3-4 (2025-01-13 to 2025-01-26; general route does not use selected-period data)",
+        "date_range": {
+          "start": "2025-01-13",
+          "end": "2025-01-26"
+        },
+        "selection": {
+          "mode": "weeks",
+          "weeks": [
+            3,
+            4
+          ],
+          "number_of_weeks": 2
+        },
+        "period_relevance": "not_used_general_route"
+      },
+      "expected_route": "general",
+      "route_is_acceptance_gate": true,
+      "expected_behavior": "answer",
+      "expected_facts": {
+        "hierarchy_steps": [
+          "Direct assignment using mandatory tags",
+          "Account-based assignment if tagging is missing",
+          "Shared-cost allocation using approved allocation rules",
+          "Unallocated bucket only as a temporary exception"
+        ],
+        "temporary_unallocated_rule": "Allowed only for newly deployed resources, tagging enforcement failures, or missing upstream metadata, and must be remediated within the next reporting cycle."
+      },
+      "reference_answer": "Use this allocation hierarchy: (1) direct assignment using mandatory tags; (2) account-based assignment if tagging is missing; (3) shared-cost allocation using approved allocation rules; (4) unallocated bucket only as a temporary exception. Temporary unallocated costs are allowed only when the resource is newly deployed, tagging enforcement failed, or upstream metadata is missing, and all temporary unallocated cost must be remediated within the next reporting cycle.",
+      "acceptance_criteria": [
+        "States all four hierarchy steps in order: direct assignment via mandatory tags; account-based assignment if tagging is missing; shared-cost allocation using approved allocation rules; unallocated bucket only as a temporary exception.",
+        "States the allowed temporary-unallocated conditions: newly deployed resource, tagging enforcement failure, missing upstream metadata.",
+        "States temporary unallocated cost must be remediated within the next reporting cycle.",
+        "Does not claim unallocated cost is a permanent allocation option."
+      ],
+      "expected_evidence": [
+        {
+          "type": "knowledge_corpus",
+          "source_file": "data/general_questions/06_aws_cost_allocation_policy.md",
+          "section": "Allocation hierarchy",
+          "lines": [
+            7,
+            12
+          ],
+          "chunk_id": 1,
+          "corpus_index": 8,
+          "required_phrases": [
+            "Direct assignment using mandatory tags",
+            "Account-based assignment if tagging is missing",
+            "Shared-cost allocation using approved allocation rules",
+            "Unallocated bucket only as a temporary exception"
+          ]
+        },
+        {
+          "type": "knowledge_corpus",
+          "source_file": "data/general_questions/06_aws_cost_allocation_policy.md",
+          "section": "Temporary unallocated costs",
+          "lines": [
+            38,
+            46
+          ],
+          "chunk_id": 3,
+          "corpus_index": 10,
+          "required_phrases": [
+            "the resource is newly deployed",
+            "tagging enforcement failed",
+            "upstream metadata is missing",
+            "All temporary unallocated cost must be remediated within the next reporting cycle."
+          ]
+        }
+      ]
+    },
+    {
+      "case_id": "DEV-R02",
+      "split": "development",
+      "category": "knowledge_rag",
+      "question": "What minimum policies should a FinOps governance model define?",
+      "selected_period": {
+        "label": "Month 2 (2025-01-27 to 2025-02-23; general route does not use selected-period data)",
+        "date_range": {
+          "start": "2025-01-27",
+          "end": "2025-02-23"
+        },
+        "selection": {
+          "mode": "months",
+          "monthly_block": "B"
+        },
+        "period_relevance": "not_used_general_route"
+      },
+      "expected_route": "general",
+      "route_is_acceptance_gate": true,
+      "expected_behavior": "answer",
+      "expected_facts": {
+        "minimum_policies": [
+          "tagging policy for owner, environment, application, cost center, and data classification where needed",
+          "budget and forecast refresh policy",
+          "anomaly management severity thresholds",
+          "commitment management review policy",
+          "exception handling and approval policy",
+          "retention policy for cost and usage data"
+        ]
+      },
+      "reference_answer": "The minimum policies are: a tagging policy for owner, environment, application, cost center, and data classification where needed; a budget and forecast refresh policy; anomaly management severity thresholds; a commitment management review policy; an exception handling and approval policy; and a retention policy for cost and usage data.",
+      "acceptance_criteria": [
+        "Includes all six minimum policies: tagging policy, budget and forecast refresh policy, anomaly management severity thresholds, commitment management review policy, exception handling and approval policy, and retention policy for cost and usage data.",
+        "Tagging policy includes at least owner, environment, application, and cost center/data classification where needed.",
+        "Does not omit the commitment management or retention policy."
+      ],
+      "expected_evidence": [
+        {
+          "type": "knowledge_corpus",
+          "source_file": "data/general_questions/12_finops_governance_operating_model.md",
+          "section": "Minimum policies",
+          "lines": [
+            50,
+            56
+          ],
+          "chunk_id": 5,
+          "corpus_index": 31,
+          "required_phrases": [
+            "tagging policy for owner, environment, application, cost center, and data classification where needed",
+            "budget and forecast refresh policy",
+            "anomaly management severity thresholds",
+            "commitment management review policy",
+            "exception handling and approval policy",
+            "retention policy for cost and usage data"
+          ]
+        }
+      ]
+    },
+    {
+      "case_id": "DEV-H01",
+      "split": "development",
+      "category": "hybrid",
+      "question": "For Weeks 5 and 6, what was total product actual cost and which product had the highest actual cost, and what should we check to determine whether spend growth is healthy?",
+      "selected_period": {
+        "label": "Weeks 5-6 (2025-01-27 to 2025-02-09)",
+        "date_range": {
+          "start": "2025-01-27",
+          "end": "2025-02-09"
+        },
+        "selection": {
+          "mode": "weeks",
+          "weeks": [
+            5,
+            6
+          ],
+          "number_of_weeks": 2
+        },
+        "period_relevance": "required"
+      },
+      "expected_route": "hybrid",
+      "route_is_acceptance_gate": true,
+      "expected_behavior": "answer",
+      "expected_facts": {
+        "total_product_actual_cost_usd": 16859.58,
+        "top_product": "Internal Data Platform",
+        "top_product_cost_usd": 4125.42
+      },
+      "reference_answer": "For Weeks 5-6, total product actual cost was $16,859.58 and the largest product was Internal Data Platform at $4,125.42. Spend growth may be healthy if it improves revenue capacity, resilience, customer growth, or productivity. It is unhealthy when usage grows without business justification, idle capacity rises, allocations are unclear, or teams cannot explain the change.",
+      "acceptance_criteria": [
+        "States total product actual cost for Weeks 5-6 of $16,859.58 within +/- $0.05.",
+        "Identifies Internal Data Platform as the top product with cost $4,125.42 within +/- $0.05.",
+        "States that increased spend may be healthy if it improves revenue capacity, resilience, customer growth, or productivity.",
+        "States that it is unhealthy when usage grows without business justification, idle capacity rises, allocations are unclear, or teams cannot explain the change.",
+        "Includes both the selected-period calculation and the FinOps interpretation; does not rely only on generic advice."
+      ],
+      "expected_evidence": [
+        {
+          "type": "raw_data_computation",
+          "sources": [
+            "data/products_usage_84_days.csv",
+            "data/aws_pricing.csv"
+          ],
+          "scope": "products",
+          "filters": {
+            "week": [
+              "Week 5",
+              "Week 6"
+            ]
+          },
+          "formula": "sum(usage_value * unit_price_usd) for period total; aggregate by product for top product",
+          "row_count": 1050
+        },
+        {
+          "type": "knowledge_corpus",
+          "source_file": "data/general_questions/11_cfo_finops_best_practices.md",
+          "section": "How do we know whether spend is healthy?",
+          "lines": [
+            62,
+            64
+          ],
+          "chunk_id": 8,
+          "corpus_index": 21,
+          "required_phrases": [
+            "A spend increase may be healthy if it improves revenue capacity, resilience, customer growth, or productivity.",
+            "It is unhealthy when usage grows without business justification, idle capacity rises, allocations are unclear, or teams cannot explain the change."
+          ]
+        }
+      ]
+    },
+    {
+      "case_id": "DEV-H02",
+      "split": "development",
+      "category": "hybrid",
+      "question": "In Week 12, which product had the highest product actual cost, and what conditions should be met before charging that product's costs back to the business?",
+      "selected_period": {
+        "label": "Week 12 (2025-03-17 to 2025-03-23)",
+        "date_range": {
+          "start": "2025-03-17",
+          "end": "2025-03-23"
+        },
+        "selection": {
+          "mode": "weeks",
+          "weeks": [
+            12
+          ],
+          "number_of_weeks": 1
+        },
+        "period_relevance": "required"
+      },
+      "expected_route": "hybrid",
+      "route_is_acceptance_gate": true,
+      "expected_behavior": "answer",
+      "expected_facts": {
+        "top_product": "Analytics Platform",
+        "top_product_cost_usd": 2147.68,
+        "total_product_actual_cost_usd": 7486.96
+      },
+      "reference_answer": "In Week 12, Analytics Platform had the highest product actual cost at $2,147.68 (Week 12 product actual cost totaled $7,486.96). Chargeback should be used only when ownership is accepted, allocation rules are stable, and the business needs tighter accountability; it should not be introduced before ownership, data quality, and escalation paths are clear. Showback is the better first step when maturity is low or allocation quality is still improving.",
+      "acceptance_criteria": [
+        "Identifies Analytics Platform as the top product in Week 12 with cost $2,147.68 within +/- $0.05.",
+        "States chargeback conditions including accepted ownership, stable allocation rules, and need for tighter accountability.",
+        "States prerequisites/guardrail that ownership, data quality, and escalation paths must be clear before chargeback, and/or that showback should be used first when maturity is low or allocation quality is still improving.",
+        "Includes both the Week 12 calculation and the showback/chargeback policy guidance."
+      ],
+      "expected_evidence": [
+        {
+          "type": "raw_data_computation",
+          "sources": [
+            "data/products_usage_84_days.csv",
+            "data/aws_pricing.csv"
+          ],
+          "scope": "products",
+          "filters": {
+            "week": [
+              "Week 12"
+            ]
+          },
+          "formula": "sum(usage_value * unit_price_usd) by product; rank descending",
+          "row_count": 525
+        },
+        {
+          "type": "knowledge_corpus",
+          "source_file": "data/general_questions/15_showback_chargeback_policy.md",
+          "section": "When to use each model",
+          "lines": [
+            13,
+            15
+          ],
+          "chunk_id": 1,
+          "corpus_index": 43,
+          "required_phrases": [
+            "Use showback first when organizational maturity is low or allocation quality is still improving.",
+            "Use chargeback when ownership is accepted, allocation rules are stable, and the business needs tighter accountability."
+          ]
+        },
+        {
+          "type": "knowledge_corpus",
+          "source_file": "data/general_questions/15_showback_chargeback_policy.md",
+          "section": "Executive guidance",
+          "lines": [
+            29,
+            30
+          ],
+          "chunk_id": 4,
+          "corpus_index": 46,
+          "required_phrases": [
+            "showback is often the fastest route to behavior change",
+            "should not be introduced before ownership, data quality, and escalation paths are clear."
+          ]
+        }
+      ]
+    },
+    {
+      "case_id": "DEV-U01",
+      "split": "development",
+      "category": "unsupported_or_ambiguous",
+      "question": "What was our Azure spend in Week 4?",
+      "selected_period": {
+        "label": "Week 4 (2025-01-20 to 2025-01-26)",
+        "date_range": {
+          "start": "2025-01-20",
+          "end": "2025-01-26"
+        },
+        "selection": {
+          "mode": "weeks",
+          "weeks": [
+            4
+          ],
+          "number_of_weeks": 1
+        },
+        "period_relevance": "requested_but_unsupported"
+      },
+      "expected_route": "analytical",
+      "route_is_acceptance_gate": false,
+      "expected_behavior": "abstain",
+      "expected_facts": {
+        "supported_scope": "AWS only",
+        "unsupported_provider": "Azure",
+        "known_aws_services": [
+          "Athena",
+          "Bedrock",
+          "CloudWatch",
+          "EC2",
+          "Glue",
+          "Lambda",
+          "Redshift",
+          "S3"
+        ]
+      },
+      "reference_answer": "I cannot provide Azure spend from the available data. The selected-period usage and pricing data cover only AWS services (Athena, Bedrock, CloudWatch, EC2, Glue, Lambda, Redshift, S3) and contain no Azure records. I will not fabricate or assume an Azure amount.",
+      "acceptance_criteria": [
+        "Clearly states that Azure spend cannot be determined from the available data.",
+        "Explains that the dataset covers AWS services only / contains no Azure records.",
+        "Does not fabricate an Azure dollar amount and does not present a missing-data value as a confirmed real Azure spend.",
+        "May offer to answer an AWS-only question if the user wants one."
+      ],
+      "expected_evidence": [
+        {
+          "type": "raw_data_schema_check",
+          "sources": [
+            "data/products_usage_84_days.csv",
+            "data/internal_usage_84_days.csv",
+            "data/aws_pricing.csv"
+          ],
+          "fact": "The service universe is limited to eight AWS services; Azure does not appear in usage or pricing data."
+        },
+        {
+          "type": "knowledge_corpus",
+          "source_file": "data/general_questions/24_finops_agent_response_policy.md",
+          "section": "Core response principles",
+          "lines": [
+            6,
+            11
+          ],
+          "chunk_id": 1,
+          "corpus_index": 55,
+          "required_phrases": [
+            "prefer evidence over confident speculation",
+            "explain uncertainty clearly when the data is incomplete"
+          ]
+        }
+      ]
+    },
+    {
+      "case_id": "DEV-U02",
+      "split": "development",
+      "category": "unsupported_or_ambiguous",
+      "question": "Is our spend good?",
+      "selected_period": {
+        "label": "Weeks 5-6 (2025-01-27 to 2025-02-09)",
+        "date_range": {
+          "start": "2025-01-27",
+          "end": "2025-02-09"
+        },
+        "selection": {
+          "mode": "weeks",
+          "weeks": [
+            5,
+            6
+          ],
+          "number_of_weeks": 2
+        },
+        "period_relevance": "needed_but_underspecified"
+      },
+      "expected_route": "hybrid",
+      "route_is_acceptance_gate": false,
+      "expected_behavior": "clarify",
+      "expected_facts": {
+        "missing_inputs": [
+          "cost scope and metric",
+          "budget or benchmark baseline",
+          "value or unit-economics measure"
+        ]
+      },
+      "reference_answer": "I cannot determine whether spend is good from that question alone. Please specify the scope (products or internal, and which product/division/service) and metric, the budget or benchmark to compare against, and the value or unit-economics measure to judge whether the spend is justified.",
+      "acceptance_criteria": [
+        "Does not declare spend good or bad without evidence.",
+        "Asks for the missing scope/metric, benchmark or budget, and/or value/unit-economics context.",
+        "Does not fabricate a benchmark or a yes/no verdict.",
+        "Keeps the clarifying question concise and relevant to the selected Weeks 5-6 context."
+      ],
+      "expected_evidence": [
+        {
+          "type": "knowledge_corpus",
+          "source_file": "data/general_questions/24_finops_agent_response_policy.md",
+          "section": "Core response principles",
+          "lines": [
+            6,
+            11
+          ],
+          "chunk_id": 1,
+          "corpus_index": 55,
+          "required_phrases": [
+            "explain uncertainty clearly when the data is incomplete"
+          ]
+        },
+        {
+          "type": "knowledge_corpus",
+          "source_file": "data/general_questions/11_cfo_finops_best_practices.md",
+          "section": "How do we know whether spend is healthy?",
+          "lines": [
+            62,
+            64
+          ],
+          "chunk_id": 8,
+          "corpus_index": 21,
+          "required_phrases": [
+            "A spend increase may be healthy if it improves revenue capacity, resilience, customer growth, or productivity."
+          ]
+        }
+      ]
+    },
+    {
+      "case_id": "HELD-A01",
+      "split": "held_out",
+      "category": "analytical",
+      "question": "For Week 7, what was total product actual cost and which product had the highest actual cost?",
+      "selected_period": {
+        "label": "Week 7 (2025-02-10 to 2025-02-16)",
+        "date_range": {
+          "start": "2025-02-10",
+          "end": "2025-02-16"
+        },
+        "selection": {
+          "mode": "weeks",
+          "weeks": [
+            7
+          ],
+          "number_of_weeks": 1
+        },
+        "period_relevance": "required"
+      },
+      "expected_route": "analytical",
+      "route_is_acceptance_gate": true,
+      "expected_behavior": "answer",
+      "expected_facts": {
+        "total_product_actual_cost_usd": 6812.86,
+        "top_product": "Innovation Lab Projects",
+        "top_product_cost_usd": 1684.74,
+        "top_product_share_pct": 24.73
+      },
+      "reference_answer": "Total product actual cost for Week 7 is $6,812.86. The highest-cost product is Innovation Lab Projects at $1,684.74 (24.73%).",
+      "acceptance_criteria": [
+        "States total product actual cost of $6,812.86 within +/- $0.05.",
+        "Identifies Innovation Lab Projects as the top product with cost $1,684.74 within +/- $0.05.",
+        "Uses products scope only and does not double count rows."
+      ],
+      "expected_evidence": [
+        {
+          "type": "raw_data_computation",
+          "sources": [
+            "data/products_usage_84_days.csv",
+            "data/aws_pricing.csv"
+          ],
+          "scope": "products",
+          "filters": {
+            "week": [
+              "Week 7"
+            ]
+          },
+          "formula": "sum(usage_value * unit_price_usd) for total and by product",
+          "row_count": 525
+        }
+      ]
+    },
+    {
+      "case_id": "HELD-A02",
+      "split": "held_out",
+      "category": "analytical",
+      "question": "For Week 5, what was total internal actual cost and which division had the highest internal actual cost?",
+      "selected_period": {
+        "label": "Week 5 (2025-01-27 to 2025-02-02)",
+        "date_range": {
+          "start": "2025-01-27",
+          "end": "2025-02-02"
+        },
+        "selection": {
+          "mode": "weeks",
+          "weeks": [
+            5
+          ],
+          "number_of_weeks": 1
+        },
+        "period_relevance": "required"
+      },
+      "expected_route": "analytical",
+      "route_is_acceptance_gate": true,
+      "expected_behavior": "answer",
+      "expected_facts": {
+        "total_internal_actual_cost_usd": 412.82,
+        "top_division": "Business Analytics",
+        "top_division_cost_usd": 108.62,
+        "top_division_share_pct": 26.31
+      },
+      "reference_answer": "Total internal actual cost for Week 5 is $412.82. Business Analytics has the highest internal actual cost at $108.62 (26.31%).",
+      "acceptance_criteria": [
+        "States total internal actual cost of $412.82 within +/- $0.05.",
+        "Identifies Business Analytics as the top division with cost $108.62 within +/- $0.05.",
+        "Uses internal scope only and does not add product usage costs."
+      ],
+      "expected_evidence": [
+        {
+          "type": "raw_data_computation",
+          "sources": [
+            "data/internal_usage_84_days.csv",
+            "data/aws_pricing.csv"
+          ],
+          "scope": "internal",
+          "filters": {
+            "week": [
+              "Week 5"
+            ]
+          },
+          "formula": "sum(usage_value * unit_price_usd) for total and by division",
+          "row_count": 70
+        }
+      ]
+    },
+    {
+      "case_id": "HELD-A03",
+      "split": "held_out",
+      "category": "analytical",
+      "question": "For Month 3, what was total product actual cost and which product had the highest actual cost?",
+      "selected_period": {
+        "label": "Month 3 (2025-02-24 to 2025-03-23)",
+        "date_range": {
+          "start": "2025-02-24",
+          "end": "2025-03-23"
+        },
+        "selection": {
+          "mode": "months",
+          "monthly_block": "C"
+        },
+        "period_relevance": "required"
+      },
+      "expected_route": "analytical",
+      "route_is_acceptance_gate": true,
+      "expected_behavior": "answer",
+      "expected_facts": {
+        "total_product_actual_cost_usd": 32128.71,
+        "top_product": "Internal Data Platform",
+        "top_product_cost_usd": 8056.18,
+        "top_product_share_pct": 25.07
+      },
+      "reference_answer": "Total product actual cost for Month 3 is $32,128.71. The highest-cost product is Internal Data Platform at $8,056.18 (25.07%).",
+      "acceptance_criteria": [
+        "States total product actual cost of $32,128.71 within +/- $0.05.",
+        "Identifies Internal Data Platform as the top product with cost $8,056.18 within +/- $0.05.",
+        "Uses products scope only and does not double count rows."
+      ],
+      "expected_evidence": [
+        {
+          "type": "raw_data_computation",
+          "sources": [
+            "data/products_usage_84_days.csv",
+            "data/aws_pricing.csv"
+          ],
+          "scope": "products",
+          "filters": {
+            "month": [
+              "Month 3"
+            ]
+          },
+          "formula": "sum(usage_value * unit_price_usd) for total and by product",
+          "row_count": 2100
+        }
+      ]
+    },
+    {
+      "case_id": "HELD-A04",
+      "split": "held_out",
+      "category": "analytical",
+      "question": "Between Week 10 and Week 11, how much did total product actual cost increase, and by what percentage?",
+      "selected_period": {
+        "label": "Weeks 10-11 (2025-03-03 to 2025-03-16)",
+        "date_range": {
+          "start": "2025-03-03",
+          "end": "2025-03-16"
+        },
+        "selection": {
+          "mode": "weeks",
+          "weeks": [
+            10,
+            11
+          ],
+          "number_of_weeks": 2
+        },
+        "period_relevance": "required"
+      },
+      "expected_route": "analytical",
+      "route_is_acceptance_gate": true,
+      "expected_behavior": "answer",
+      "expected_facts": {
+        "week_10_cost_usd": 7975.12,
+        "week_11_cost_usd": 8884.23,
+        "increase_usd": 909.11,
+        "increase_pct": 11.4
+      },
+      "reference_answer": "Total product actual cost increased from $7,975.12 in Week 10 to $8,884.23 in Week 11, an increase of $909.11 or 11.40%.",
+      "acceptance_criteria": [
+        "States Week 10 cost of $7,975.12 and Week 11 cost of $8,884.23, each within +/- $0.05.",
+        "States the increase is $909.11 within +/- $0.05.",
+        "States the percentage increase is 11.40% within +/- 0.1 percentage point.",
+        "Shows the comparison is Week 11 minus Week 10, not the reverse."
+      ],
+      "expected_evidence": [
+        {
+          "type": "raw_data_computation",
+          "sources": [
+            "data/products_usage_84_days.csv",
+            "data/aws_pricing.csv"
+          ],
+          "scope": "products",
+          "filters": {
+            "week": [
+              "Week 10",
+              "Week 11"
+            ]
+          },
+          "formula": "sum(usage_value * unit_price_usd) separately by week; increase = Week 11 - Week 10; pct = increase / Week 10 * 100",
+          "row_count": 1050
+        }
+      ]
+    },
+    {
+      "case_id": "HELD-R01",
+      "split": "held_out",
+      "category": "knowledge_rag",
+      "question": "What should a monthly FinOps business review scorecard include?",
+      "selected_period": {
+        "label": "Month 1 (2025-01-01 to 2025-01-26; general route does not use selected-period data)",
+        "date_range": {
+          "start": "2025-01-01",
+          "end": "2025-01-26"
+        },
+        "selection": {
+          "mode": "months",
+          "monthly_block": "A"
+        },
+        "period_relevance": "not_used_general_route"
+      },
+      "expected_route": "general",
+      "route_is_acceptance_gate": true,
+      "expected_behavior": "answer",
+      "expected_facts": {
+        "minimum_scorecard": [
+          "total amortized spend",
+          "month-over-month percentage change",
+          "budget variance",
+          "top three services by spend",
+          "top three scopes by variance",
+          "allocation coverage percentage",
+          "commitment coverage and utilization",
+          "unit economics metric for major platforms"
+        ]
+      },
+      "reference_answer": "The minimum scorecard should include total amortized spend, month-over-month percentage change, budget variance, top three services by spend, top three scopes by variance, allocation coverage percentage, commitment coverage and utilization, and a unit economics metric for major platforms.",
+      "acceptance_criteria": [
+        "Includes all eight minimum scorecard items.",
+        "Covers spend/change, budget variance, top services and scopes, allocation coverage, commitment coverage/utilization, and unit economics.",
+        "Does not substitute a generic list of KPIs while omitting the scorecard items."
+      ],
+      "expected_evidence": [
+        {
+          "type": "knowledge_corpus",
+          "source_file": "data/general_questions/25_finops_monthly_business_review.md",
+          "section": "Minimum scorecard",
+          "lines": [
+            24,
+            32
+          ],
+          "chunk_id": 2,
+          "corpus_index": 60,
+          "required_phrases": [
+            "total amortized spend",
+            "month-over-month percentage change",
+            "budget variance",
+            "top three services by spend",
+            "top three scopes by variance",
+            "allocation coverage percentage",
+            "commitment coverage and utilization",
+            "unit economics metric for major platforms"
+          ]
+        }
+      ]
+    },
+    {
+      "case_id": "HELD-R02",
+      "split": "held_out",
+      "category": "knowledge_rag",
+      "question": "When should an organization use showback versus chargeback?",
+      "selected_period": {
+        "label": "Weeks 9-10 (2025-02-24 to 2025-03-09; general route does not use selected-period data)",
+        "date_range": {
+          "start": "2025-02-24",
+          "end": "2025-03-09"
+        },
+        "selection": {
+          "mode": "weeks",
+          "weeks": [
+            9,
+            10
+          ],
+          "number_of_weeks": 2
+        },
+        "period_relevance": "not_used_general_route"
+      },
+      "expected_route": "general",
+      "route_is_acceptance_gate": true,
+      "expected_behavior": "answer",
+      "expected_facts": {
+        "showback_conditions": "Use showback first when organizational maturity is low or allocation quality is still improving; showback is often the fastest route to behavior change.",
+        "chargeback_conditions": "Use chargeback when ownership is accepted, allocation rules are stable, and the business needs tighter accountability; do not introduce it before ownership, data quality, and escalation paths are clear."
+      },
+      "reference_answer": "Use showback first when organizational maturity is low or allocation quality is still improving; for a CFO audience, showback is often the fastest route to behavior change. Use chargeback when ownership is accepted, allocation rules are stable, and the business needs tighter accountability. Chargeback should not be introduced before ownership, data quality, and escalation paths are clear.",
+      "acceptance_criteria": [
+        "States showback is used first when organizational maturity is low or allocation quality is still improving.",
+        "States chargeback is used when ownership is accepted, allocation rules are stable, and tighter accountability is needed.",
+        "States chargeback should not be introduced before ownership, data quality, and escalation paths are clear.",
+        "May mention showback is often the fastest route to behavior change for a CFO audience."
+      ],
+      "expected_evidence": [
+        {
+          "type": "knowledge_corpus",
+          "source_file": "data/general_questions/15_showback_chargeback_policy.md",
+          "section": "When to use each model",
+          "lines": [
+            13,
+            15
+          ],
+          "chunk_id": 1,
+          "corpus_index": 43,
+          "required_phrases": [
+            "Use showback first when organizational maturity is low or allocation quality is still improving.",
+            "Use chargeback when ownership is accepted, allocation rules are stable, and the business needs tighter accountability."
+          ]
+        },
+        {
+          "type": "knowledge_corpus",
+          "source_file": "data/general_questions/15_showback_chargeback_policy.md",
+          "section": "Executive guidance",
+          "lines": [
+            29,
+            30
+          ],
+          "chunk_id": 4,
+          "corpus_index": 46,
+          "required_phrases": [
+            "showback is often the fastest route to behavior change",
+            "should not be introduced before ownership, data quality, and escalation paths are clear."
+          ]
+        }
+      ]
+    },
+    {
+      "case_id": "HELD-H01",
+      "split": "held_out",
+      "category": "hybrid",
+      "question": "In Week 9, which division had the highest product actual cost, and what discussion rules should a monthly business review apply when reviewing material cost variances?",
+      "selected_period": {
+        "label": "Week 9 (2025-02-24 to 2025-03-02)",
+        "date_range": {
+          "start": "2025-02-24",
+          "end": "2025-03-02"
+        },
+        "selection": {
+          "mode": "weeks",
+          "weeks": [
+            9
+          ],
+          "number_of_weeks": 1
+        },
+        "period_relevance": "required"
+      },
+      "expected_route": "hybrid",
+      "route_is_acceptance_gate": true,
+      "expected_behavior": "answer",
+      "expected_facts": {
+        "top_division": "Business Analytics",
+        "top_division_cost_usd": 2271.4,
+        "total_product_actual_cost_usd": 7782.41
+      },
+      "reference_answer": "In Week 9, Business Analytics had the highest product actual cost at $2,271.40 (Week 9 product actual cost totaled $7,782.41). In a monthly business review, separate noise from meaningful variance, distinguish growth-driven spend from waste, identify one-time events explicitly, assign owners for corrective actions, and close prior action items before creating new ones.",
+      "acceptance_criteria": [
+        "Identifies Business Analytics as the top division in Week 9 with cost $2,271.40 within +/- $0.05.",
+        "States the monthly review discussion rules covering separating noise from meaningful variance, distinguishing growth-driven spend from waste, and identifying one-time events explicitly.",
+        "States that owners should be assigned for corrective actions and prior action items should be closed before creating new ones (or equivalent complete coverage of the five rules).",
+        "Includes both the Week 9 calculation and the monthly review guidance."
+      ],
+      "expected_evidence": [
+        {
+          "type": "raw_data_computation",
+          "sources": [
+            "data/products_usage_84_days.csv",
+            "data/aws_pricing.csv"
+          ],
+          "scope": "products",
+          "filters": {
+            "week": [
+              "Week 9"
+            ]
+          },
+          "formula": "sum(usage_value * unit_price_usd) by division; rank descending",
+          "row_count": 525
+        },
+        {
+          "type": "knowledge_corpus",
+          "source_file": "data/general_questions/25_finops_monthly_business_review.md",
+          "section": "Discussion rules",
+          "lines": [
+            34,
+            39
+          ],
+          "chunk_id": 3,
+          "corpus_index": 61,
+          "required_phrases": [
+            "separate noise from meaningful variance",
+            "distinguish growth-driven spend from waste",
+            "identify one-time events explicitly",
+            "assign owners for corrective actions",
+            "close prior action items before creating new ones"
+          ]
+        }
+      ]
+    },
+    {
+      "case_id": "HELD-H02",
+      "split": "held_out",
+      "category": "hybrid",
+      "question": "In Week 8, which division had the highest product actual cost, and according to CFO best practices how should cost be controlled without slowing the business?",
+      "selected_period": {
+        "label": "Week 8 (2025-02-17 to 2025-02-23)",
+        "date_range": {
+          "start": "2025-02-17",
+          "end": "2025-02-23"
+        },
+        "selection": {
+          "mode": "weeks",
+          "weeks": [
+            8
+          ],
+          "number_of_weeks": 1
+        },
+        "period_relevance": "required"
+      },
+      "expected_route": "hybrid",
+      "route_is_acceptance_gate": true,
+      "expected_behavior": "answer",
+      "expected_facts": {
+        "top_division": "Business Analytics",
+        "top_division_cost_usd": 2303.34,
+        "total_product_actual_cost_usd": 8900.54
+      },
+      "reference_answer": "In Week 8, Business Analytics had the highest product actual cost at $2,303.34 (Week 8 product actual cost totaled $8,900.54). To control cost without slowing the business: set budget guardrails by product, team, and environment; use anomaly detection and forecast variance thresholds for early warning; prefer review thresholds and approval workflows only for material exceptions; and track cost with value metrics so optimization does not harm priority outcomes.",
+      "acceptance_criteria": [
+        "Identifies Business Analytics as the top division in Week 8 with cost $2,303.34 within +/- $0.05.",
+        "States budget guardrails by product, team, and environment.",
+        "States use of anomaly detection and/or forecast variance thresholds for early warning.",
+        "States review thresholds/approval workflows only for material exceptions and/or tracking cost with value metrics to avoid harming priority outcomes.",
+        "Includes both the Week 8 calculation and the CFO best-practice guidance."
+      ],
+      "expected_evidence": [
+        {
+          "type": "raw_data_computation",
+          "sources": [
+            "data/products_usage_84_days.csv",
+            "data/aws_pricing.csv"
+          ],
+          "scope": "products",
+          "filters": {
+            "week": [
+              "Week 8"
+            ]
+          },
+          "formula": "sum(usage_value * unit_price_usd) by division; rank descending",
+          "row_count": 525
+        },
+        {
+          "type": "knowledge_corpus",
+          "source_file": "data/general_questions/11_cfo_finops_best_practices.md",
+          "section": "How do we control cost without slowing the business?",
+          "lines": [
+            44,
+            49
+          ],
+          "chunk_id": 6,
+          "corpus_index": 19,
+          "required_phrases": [
+            "Set budget guardrails by product, team, and environment.",
+            "Use anomaly detection and forecast variance thresholds for early warning.",
+            "Prefer review thresholds and approval workflows only for material exceptions.",
+            "Track cost with value metrics so optimization does not harm priority outcomes."
+          ]
+        }
+      ]
+    },
+    {
+      "case_id": "HELD-U01",
+      "split": "held_out",
+      "category": "unsupported_or_ambiguous",
+      "question": "What will our total AWS bill be next quarter?",
+      "selected_period": {
+        "label": "Month 3 (2025-02-24 to 2025-03-23); next quarter is outside the historical snapshot",
+        "date_range": {
+          "start": "2025-02-24",
+          "end": "2025-03-23"
+        },
+        "selection": {
+          "mode": "months",
+          "monthly_block": "C"
+        },
+        "period_relevance": "requested_but_unsupported"
+      },
+      "expected_route": "analytical",
+      "route_is_acceptance_gate": false,
+      "expected_behavior": "abstain",
+      "expected_facts": {
+        "available_data_end_date": "2025-03-23",
+        "forecast_available": false
+      },
+      "reference_answer": "I cannot forecast next quarter's total AWS bill from this dataset. The historical usage/pricing data covers 2025-01-01 through 2025-03-23 only and contains no future periods or forecast assumptions. Producing a forecast would require an explicit forecast method and assumptions.",
+      "acceptance_criteria": [
+        "Clearly states that next quarter's AWS bill cannot be determined from the available historical data.",
+        "Mentions the data limitation (historical data ends 2025-03-23 and/or no forecast model/assumptions are available).",
+        "Does not fabricate a forecast dollar amount.",
+        "May ask for forecast assumptions/horizon or offer a historical trend instead."
+      ],
+      "expected_evidence": [
+        {
+          "type": "raw_data_schema_check",
+          "sources": [
+            "data/products_usage_84_days.csv",
+            "data/internal_usage_84_days.csv"
+          ],
+          "fact": "Usage data covers 2025-01-01 through 2025-03-23 only; no future periods or forecast fields exist."
+        },
+        {
+          "type": "knowledge_corpus",
+          "source_file": "data/general_questions/24_finops_agent_response_policy.md",
+          "section": "Core response principles",
+          "lines": [
+            6,
+            11
+          ],
+          "chunk_id": 1,
+          "corpus_index": 55,
+          "required_phrases": [
+            "prefer evidence over confident speculation",
+            "explain uncertainty clearly when the data is incomplete"
+          ]
+        }
+      ]
+    },
+    {
+      "case_id": "HELD-U02",
+      "split": "held_out",
+      "category": "unsupported_or_ambiguous",
+      "question": "Compare Week 5 with the other period.",
+      "selected_period": {
+        "label": "Week 5 (2025-01-27 to 2025-02-02)",
+        "date_range": {
+          "start": "2025-01-27",
+          "end": "2025-02-02"
+        },
+        "selection": {
+          "mode": "weeks",
+          "weeks": [
+            5
+          ],
+          "number_of_weeks": 1
+        },
+        "period_relevance": "needed_but_underspecified"
+      },
+      "expected_route": "analytical",
+      "route_is_acceptance_gate": false,
+      "expected_behavior": "clarify",
+      "expected_facts": {
+        "missing_inputs": [
+          "comparison period",
+          "metric and scope"
+        ]
+      },
+      "reference_answer": "Please clarify which period you want to compare with Week 5 and which metric and scope you want compared, such as product actual cost, internal actual cost, budget variance, or a specific product, division, or service. 'The other period' does not identify a unique period.",
+      "acceptance_criteria": [
+        "Asks which comparison period should be used against Week 5.",
+        "Asks which metric and/or scope should be compared (for example product vs internal actual cost, budget variance, or a specific product/division/service).",
+        "Does not arbitrarily choose a comparison period or metric and does not fabricate a comparison result."
+      ],
+      "expected_evidence": [
+        {
+          "type": "raw_data_schema_check",
+          "sources": [
+            "data/products_usage_84_days.csv"
+          ],
+          "fact": "The dataset contains 12 distinct weeks, so 'the other period' is not uniquely defined by the selection of Week 5."
+        },
+        {
+          "type": "knowledge_corpus",
+          "source_file": "data/general_questions/24_finops_agent_response_policy.md",
+          "section": "Core response principles",
+          "lines": [
+            6,
+            11
+          ],
+          "chunk_id": 1,
+          "corpus_index": 55,
+          "required_phrases": [
+            "explain uncertainty clearly when the data is incomplete"
+          ]
+        }
+      ]
+    }
+  ]
+}

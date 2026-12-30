@@ -1,0 +1,1429 @@
+{
+  "experiment_kind": "retrieval_context_k",
+  "generated_at": "2026-12-23T03:05:58+00:00",
+  "dataset_file": "evaluations\\golden_dataset_v1_1.json",
+  "dataset_sha256": "48fcdf262c4bce3fd66fdeed2a33644c732803e0950a6b65eb0cc436e88723c9",
+  "chunks_file": "data\\chunks_general_questions.json",
+  "case_ids": [
+    "DEV-R01",
+    "DEV-R02",
+    "DEV-H01",
+    "DEV-H02"
+  ],
+  "queries": {
+    "DEV-R01": "According to the company's AWS Cost Allocation Policy, what allocation hierarchy should be used for cloud costs, which situations are permitted exceptions for temporary unallocated costs, and by when must temporary unallocated costs be remediated?",
+    "DEV-R02": "Under the company's FinOps governance operating model, what are the six minimum policies that should be defined, and what tagging requirements does the tagging policy specify?",
+    "DEV-H01": "For Weeks 5 and 6, what was total product actual cost, and which product had the highest product actual cost with its cost? Separately, what qualitative criteria indicate whether spend growth is healthy or unhealthy?",
+    "DEV-H02": "In Week 12, which product had the highest product actual cost and what was its cost? Under the company's Showback and Chargeback Policy, what conditions must be met before charging that product's costs back to the business, what prerequisites must be clear before chargeback, and when is showback preferable?"
+  },
+  "config": {
+    "bm25_top_k": 5,
+    "semantic_top_k": 5,
+    "final_context_k": [
+      3,
+      4,
+      5,
+      6
+    ],
+    "bm25_engine": "rank_bm25.BM25Okapi",
+    "bm25_tokenization": "text.lower().split()",
+    "embedding_model": "all-MiniLM-L6-v2",
+    "reranker_model": "cross-encoder/ms-marco-MiniLM-L-6-v2",
+    "fusion": "semantic-first rank union, cross-encoder rerank",
+    "timed_after_warmup": true
+  },
+  "k_values": [
+    3,
+    4,
+    5,
+    6
+  ],
+  "token_encoding": "cl100k_base",
+  "runs": [
+    {
+      "k": 3,
+      "experiment": {
+        "experiment_id": "retrieval-context-k-3",
+        "status": "completed",
+        "objective_metric": "recall_at_k",
+        "objective_value": 0.625,
+        "metrics": {
+          "recall_at_k": 0.625,
+          "precision_at_k": 0.333333333,
+          "mrr": 0.78125,
+          "ndcg_at_k": 0.653286798
+        },
+        "stage_metrics": [
+          {
+            "stage": "reranking",
+            "case_id": "DEV-R01",
+            "k": 3,
+            "recall_at_k": {
+              "status": "computed",
+              "value": 0.5,
+              "reason": null
+            },
+            "precision_at_k": {
+              "status": "computed",
+              "value": 0.3333333333333333,
+              "reason": null
+            },
+            "mrr": {
+              "status": "computed",
+              "value": 1.0,
+              "reason": null
+            },
+            "ndcg_at_k": {
+              "status": "computed",
+              "value": 0.6131471927654584,
+              "reason": null
+            },
+            "judgments": "partial",
+            "notes": [
+              "relevance_judgments_incomplete: metrics are computed against a partial gold set and must be read as lower bounds"
+            ]
+          },
+          {
+            "stage": "reranking",
+            "case_id": "DEV-R02",
+            "k": 3,
+            "recall_at_k": {
+              "status": "computed",
+              "value": 1.0,
+              "reason": null
+            },
+            "precision_at_k": {
+              "status": "computed",
+              "value": 0.3333333333333333,
+              "reason": null
+            },
+            "mrr": {
+              "status": "computed",
+              "value": 1.0,
+              "reason": null
+            },
+            "ndcg_at_k": {
+              "status": "computed",
+              "value": 1.0,
+              "reason": null
+            },
+            "judgments": "partial",
+            "notes": [
+              "relevance_judgments_incomplete: metrics are computed against a partial gold set and must be read as lower bounds"
+            ]
+          },
+          {
+            "stage": "reranking",
+            "case_id": "DEV-H01",
+            "k": 3,
+            "recall_at_k": {
+              "status": "computed",
+              "value": 0.0,
+              "reason": null
+            },
+            "precision_at_k": {
+              "status": "computed",
+              "value": 0.0,
+              "reason": null
+            },
+            "mrr": {
+              "status": "computed",
+              "value": 0.125,
+              "reason": null
+            },
+            "ndcg_at_k": {
+              "status": "computed",
+              "value": 0.0,
+              "reason": null
+            },
+            "judgments": "partial",
+            "notes": [
+              "relevance_judgments_incomplete: metrics are computed against a partial gold set and must be read as lower bounds"
+            ]
+          },
+          {
+            "stage": "reranking",
+            "case_id": "DEV-H02",
+            "k": 3,
+            "recall_at_k": {
+              "status": "computed",
+              "value": 1.0,
+              "reason": null
+            },
+            "precision_at_k": {
+              "status": "computed",
+              "value": 0.6666666666666666,
+              "reason": null
+            },
+            "mrr": {
+              "status": "computed",
+              "value": 1.0,
+              "reason": null
+            },
+            "ndcg_at_k": {
+              "status": "computed",
+              "value": 1.0,
+              "reason": null
+            },
+            "judgments": "partial",
+            "notes": [
+              "relevance_judgments_incomplete: metrics are computed against a partial gold set and must be read as lower bounds"
+            ]
+          }
+        ],
+        "stage_telemetry": [
+          {
+            "stage": "bm25",
+            "case_id": "DEV-R01",
+            "latency_ms": 0.9618000476621091,
+            "candidate_count": 5,
+            "params": {
+              "top_k": 5
+            },
+            "engine": "rank_bm25.BM25Okapi"
+          },
+          {
+            "stage": "semantic",
+            "case_id": "DEV-R01",
+            "latency_ms": 616.5651000337675,
+            "candidate_count": 65,
+            "params": {
+              "top_k": 5,
+              "normalize_embeddings": true
+            },
+            "engine": "all-MiniLM-L6-v2"
+          },
+          {
+            "stage": "reranking",
+            "case_id": "DEV-R01",
+            "latency_ms": 100.64160003094003,
+            "candidate_count": 7,
+            "params": {
+              "rerank_all_candidates": true
+            },
+            "engine": "cross-encoder/ms-marco-MiniLM-L-6-v2"
+          },
+          {
+            "stage": "bm25",
+            "case_id": "DEV-R02",
+            "latency_ms": 0.4770999657921493,
+            "candidate_count": 5,
+            "params": {
+              "top_k": 5
+            },
+            "engine": "rank_bm25.BM25Okapi"
+          },
+          {
+            "stage": "semantic",
+            "case_id": "DEV-R02",
+            "latency_ms": 567.3989999922924,
+            "candidate_count": 65,
+            "params": {
+              "top_k": 5,
+              "normalize_embeddings": true
+            },
+            "engine": "all-MiniLM-L6-v2"
+          },
+          {
+            "stage": "reranking",
+            "case_id": "DEV-R02",
+            "latency_ms": 104.10299996146932,
+            "candidate_count": 9,
+            "params": {
+              "rerank_all_candidates": true
+            },
+            "engine": "cross-encoder/ms-marco-MiniLM-L-6-v2"
+          },
+          {
+            "stage": "bm25",
+            "case_id": "DEV-H01",
+            "latency_ms": 0.5902000120840967,
+            "candidate_count": 5,
+            "params": {
+              "top_k": 5
+            },
+            "engine": "rank_bm25.BM25Okapi"
+          },
+          {
+            "stage": "semantic",
+            "case_id": "DEV-H01",
+            "latency_ms": 567.059499968309,
+            "candidate_count": 65,
+            "params": {
+              "top_k": 5,
+              "normalize_embeddings": true
+            },
+            "engine": "all-MiniLM-L6-v2"
+          },
+          {
+            "stage": "reranking",
+            "case_id": "DEV-H01",
+            "latency_ms": 87.46760000940412,
+            "candidate_count": 9,
+            "params": {
+              "rerank_all_candidates": true
+            },
+            "engine": "cross-encoder/ms-marco-MiniLM-L-6-v2"
+          },
+          {
+            "stage": "bm25",
+            "case_id": "DEV-H02",
+            "latency_ms": 0.8507000165991485,
+            "candidate_count": 5,
+            "params": {
+              "top_k": 5
+            },
+            "engine": "rank_bm25.BM25Okapi"
+          },
+          {
+            "stage": "semantic",
+            "case_id": "DEV-H02",
+            "latency_ms": 616.7260000365786,
+            "candidate_count": 65,
+            "params": {
+              "top_k": 5,
+              "normalize_embeddings": true
+            },
+            "engine": "all-MiniLM-L6-v2"
+          },
+          {
+            "stage": "reranking",
+            "case_id": "DEV-H02",
+            "latency_ms": 92.96690003247932,
+            "candidate_count": 8,
+            "params": {
+              "rerank_all_candidates": true
+            },
+            "engine": "cross-encoder/ms-marco-MiniLM-L-6-v2"
+          }
+        ],
+        "parameters": {
+          "config_id": "unchanged-bm25-semantic-rerank",
+          "retrieval": {
+            "bm25_weight": 0.5,
+            "semantic_weight": 0.5,
+            "top_k": 10,
+            "rerank_enabled": true,
+            "rerank_top_k": 10
+          },
+          "generative_enabled": false
+        },
+        "latency_ms": 0.15209999401122332,
+        "metadata": {
+          "experiment_id": "retrieval-context-k-3",
+          "split": "development",
+          "stages": "reranking",
+          "parameters_config_id": "unchanged-bm25-semantic-rerank",
+          "generative_enabled": false,
+          "optuna_used": false,
+          "framework_version": "2.0.0",
+          "stage_results": 4,
+          "cases_covered": 4,
+          "objective_metric": "recall_at_k",
+          "stage_telemetry": 12,
+          "notes": "offline retrieval-only; final context is the top-k of the unchanged cross-encoder rerank order"
+        },
+        "error": null
+      },
+      "per_case": [
+        {
+          "case_id": "DEV-R01",
+          "k": 3,
+          "recall_at_k": 0.5,
+          "precision_at_k": 0.3333333333333333,
+          "mrr": 1.0,
+          "ndcg_at_k": 0.6131471927654584,
+          "judgments": "partial",
+          "context_chars": 1142,
+          "context_tokens": 249
+        },
+        {
+          "case_id": "DEV-R02",
+          "k": 3,
+          "recall_at_k": 1.0,
+          "precision_at_k": 0.3333333333333333,
+          "mrr": 1.0,
+          "ndcg_at_k": 1.0,
+          "judgments": "partial",
+          "context_chars": 1285,
+          "context_tokens": 285
+        },
+        {
+          "case_id": "DEV-H01",
+          "k": 3,
+          "recall_at_k": 0.0,
+          "precision_at_k": 0.0,
+          "mrr": 0.125,
+          "ndcg_at_k": 0.0,
+          "judgments": "partial",
+          "context_chars": 956,
+          "context_tokens": 229
+        },
+        {
+          "case_id": "DEV-H02",
+          "k": 3,
+          "recall_at_k": 1.0,
+          "precision_at_k": 0.6666666666666666,
+          "mrr": 1.0,
+          "ndcg_at_k": 1.0,
+          "judgments": "partial",
+          "context_chars": 1007,
+          "context_tokens": 219
+        }
+      ],
+      "aggregate": {
+        "cases": 4,
+        "recall_at_k_mean": 0.625,
+        "mrr_mean": 0.78125,
+        "precision_at_k_mean": 0.333333333,
+        "ndcg_at_k_mean": 0.653286798,
+        "context_tokens_total": 982,
+        "context_tokens_mean": 245.5
+      }
+    },
+    {
+      "k": 4,
+      "experiment": {
+        "experiment_id": "retrieval-context-k-4",
+        "status": "completed",
+        "objective_metric": "recall_at_k",
+        "objective_value": 0.75,
+        "metrics": {
+          "recall_at_k": 0.75,
+          "precision_at_k": 0.3125,
+          "mrr": 0.78125,
+          "ndcg_at_k": 0.719303829
+        },
+        "stage_metrics": [
+          {
+            "stage": "reranking",
+            "case_id": "DEV-R01",
+            "k": 4,
+            "recall_at_k": {
+              "status": "computed",
+              "value": 1.0,
+              "reason": null
+            },
+            "precision_at_k": {
+              "status": "computed",
+              "value": 0.5,
+              "reason": null
+            },
+            "mrr": {
+              "status": "computed",
+              "value": 1.0,
+              "reason": null
+            },
+            "ndcg_at_k": {
+              "status": "computed",
+              "value": 0.8772153153380493,
+              "reason": null
+            },
+            "judgments": "partial",
+            "notes": [
+              "relevance_judgments_incomplete: metrics are computed against a partial gold set and must be read as lower bounds"
+            ]
+          },
+          {
+            "stage": "reranking",
+            "case_id": "DEV-R02",
+            "k": 4,
+            "recall_at_k": {
+              "status": "computed",
+              "value": 1.0,
+              "reason": null
+            },
+            "precision_at_k": {
+              "status": "computed",
+              "value": 0.25,
+              "reason": null
+            },
+            "mrr": {
+              "status": "computed",
+              "value": 1.0,
+              "reason": null
+            },
+            "ndcg_at_k": {
+              "status": "computed",
+              "value": 1.0,
+              "reason": null
+            },
+            "judgments": "partial",
+            "notes": [
+              "relevance_judgments_incomplete: metrics are computed against a partial gold set and must be read as lower bounds"
+            ]
+          },
+          {
+            "stage": "reranking",
+            "case_id": "DEV-H01",
+            "k": 4,
+            "recall_at_k": {
+              "status": "computed",
+              "value": 0.0,
+              "reason": null
+            },
+            "precision_at_k": {
+              "status": "computed",
+              "value": 0.0,
+              "reason": null
+            },
+            "mrr": {
+              "status": "computed",
+              "value": 0.125,
+              "reason": null
+            },
+            "ndcg_at_k": {
+              "status": "computed",
+              "value": 0.0,
+              "reason": null
+            },
+            "judgments": "partial",
+            "notes": [
+              "relevance_judgments_incomplete: metrics are computed against a partial gold set and must be read as lower bounds"
+            ]
+          },
+          {
+            "stage": "reranking",
+            "case_id": "DEV-H02",
+            "k": 4,
+            "recall_at_k": {
+              "status": "computed",
+              "value": 1.0,
+              "reason": null
+            },
+            "precision_at_k": {
+              "status": "computed",
+              "value": 0.5,
+              "reason": null
+            },
+            "mrr": {
+              "status": "computed",
+              "value": 1.0,
+              "reason": null
+            },
+            "ndcg_at_k": {
+              "status": "computed",
+              "value": 1.0,
+              "reason": null
+            },
+            "judgments": "partial",
+            "notes": [
+              "relevance_judgments_incomplete: metrics are computed against a partial gold set and must be read as lower bounds"
+            ]
+          }
+        ],
+        "stage_telemetry": [
+          {
+            "stage": "bm25",
+            "case_id": "DEV-R01",
+            "latency_ms": 0.9618000476621091,
+            "candidate_count": 5,
+            "params": {
+              "top_k": 5
+            },
+            "engine": "rank_bm25.BM25Okapi"
+          },
+          {
+            "stage": "semantic",
+            "case_id": "DEV-R01",
+            "latency_ms": 616.5651000337675,
+            "candidate_count": 65,
+            "params": {
+              "top_k": 5,
+              "normalize_embeddings": true
+            },
+            "engine": "all-MiniLM-L6-v2"
+          },
+          {
+            "stage": "reranking",
+            "case_id": "DEV-R01",
+            "latency_ms": 100.64160003094003,
+            "candidate_count": 7,
+            "params": {
+              "rerank_all_candidates": true
+            },
+            "engine": "cross-encoder/ms-marco-MiniLM-L-6-v2"
+          },
+          {
+            "stage": "bm25",
+            "case_id": "DEV-R02",
+            "latency_ms": 0.4770999657921493,
+            "candidate_count": 5,
+            "params": {
+              "top_k": 5
+            },
+            "engine": "rank_bm25.BM25Okapi"
+          },
+          {
+            "stage": "semantic",
+            "case_id": "DEV-R02",
+            "latency_ms": 567.3989999922924,
+            "candidate_count": 65,
+            "params": {
+              "top_k": 5,
+              "normalize_embeddings": true
+            },
+            "engine": "all-MiniLM-L6-v2"
+          },
+          {
+            "stage": "reranking",
+            "case_id": "DEV-R02",
+            "latency_ms": 104.10299996146932,
+            "candidate_count": 9,
+            "params": {
+              "rerank_all_candidates": true
+            },
+            "engine": "cross-encoder/ms-marco-MiniLM-L-6-v2"
+          },
+          {
+            "stage": "bm25",
+            "case_id": "DEV-H01",
+            "latency_ms": 0.5902000120840967,
+            "candidate_count": 5,
+            "params": {
+              "top_k": 5
+            },
+            "engine": "rank_bm25.BM25Okapi"
+          },
+          {
+            "stage": "semantic",
+            "case_id": "DEV-H01",
+            "latency_ms": 567.059499968309,
+            "candidate_count": 65,
+            "params": {
+              "top_k": 5,
+              "normalize_embeddings": true
+            },
+            "engine": "all-MiniLM-L6-v2"
+          },
+          {
+            "stage": "reranking",
+            "case_id": "DEV-H01",
+            "latency_ms": 87.46760000940412,
+            "candidate_count": 9,
+            "params": {
+              "rerank_all_candidates": true
+            },
+            "engine": "cross-encoder/ms-marco-MiniLM-L-6-v2"
+          },
+          {
+            "stage": "bm25",
+            "case_id": "DEV-H02",
+            "latency_ms": 0.8507000165991485,
+            "candidate_count": 5,
+            "params": {
+              "top_k": 5
+            },
+            "engine": "rank_bm25.BM25Okapi"
+          },
+          {
+            "stage": "semantic",
+            "case_id": "DEV-H02",
+            "latency_ms": 616.7260000365786,
+            "candidate_count": 65,
+            "params": {
+              "top_k": 5,
+              "normalize_embeddings": true
+            },
+            "engine": "all-MiniLM-L6-v2"
+          },
+          {
+            "stage": "reranking",
+            "case_id": "DEV-H02",
+            "latency_ms": 92.96690003247932,
+            "candidate_count": 8,
+            "params": {
+              "rerank_all_candidates": true
+            },
+            "engine": "cross-encoder/ms-marco-MiniLM-L-6-v2"
+          }
+        ],
+        "parameters": {
+          "config_id": "unchanged-bm25-semantic-rerank",
+          "retrieval": {
+            "bm25_weight": 0.5,
+            "semantic_weight": 0.5,
+            "top_k": 10,
+            "rerank_enabled": true,
+            "rerank_top_k": 10
+          },
+          "generative_enabled": false
+        },
+        "latency_ms": 0.1058999914675951,
+        "metadata": {
+          "experiment_id": "retrieval-context-k-4",
+          "split": "development",
+          "stages": "reranking",
+          "parameters_config_id": "unchanged-bm25-semantic-rerank",
+          "generative_enabled": false,
+          "optuna_used": false,
+          "framework_version": "2.0.0",
+          "stage_results": 4,
+          "cases_covered": 4,
+          "objective_metric": "recall_at_k",
+          "stage_telemetry": 12,
+          "notes": "offline retrieval-only; final context is the top-k of the unchanged cross-encoder rerank order"
+        },
+        "error": null
+      },
+      "per_case": [
+        {
+          "case_id": "DEV-R01",
+          "k": 4,
+          "recall_at_k": 1.0,
+          "precision_at_k": 0.5,
+          "mrr": 1.0,
+          "ndcg_at_k": 0.8772153153380493,
+          "judgments": "partial",
+          "context_chars": 1432,
+          "context_tokens": 313
+        },
+        {
+          "case_id": "DEV-R02",
+          "k": 4,
+          "recall_at_k": 1.0,
+          "precision_at_k": 0.25,
+          "mrr": 1.0,
+          "ndcg_at_k": 1.0,
+          "judgments": "partial",
+          "context_chars": 1834,
+          "context_tokens": 404
+        },
+        {
+          "case_id": "DEV-H01",
+          "k": 4,
+          "recall_at_k": 0.0,
+          "precision_at_k": 0.0,
+          "mrr": 0.125,
+          "ndcg_at_k": 0.0,
+          "judgments": "partial",
+          "context_chars": 1281,
+          "context_tokens": 304
+        },
+        {
+          "case_id": "DEV-H02",
+          "k": 4,
+          "recall_at_k": 1.0,
+          "precision_at_k": 0.5,
+          "mrr": 1.0,
+          "ndcg_at_k": 1.0,
+          "judgments": "partial",
+          "context_chars": 1331,
+          "context_tokens": 287
+        }
+      ],
+      "aggregate": {
+        "cases": 4,
+        "recall_at_k_mean": 0.75,
+        "mrr_mean": 0.78125,
+        "precision_at_k_mean": 0.3125,
+        "ndcg_at_k_mean": 0.719303829,
+        "context_tokens_total": 1308,
+        "context_tokens_mean": 327.0
+      }
+    },
+    {
+      "k": 5,
+      "experiment": {
+        "experiment_id": "retrieval-context-k-5",
+        "status": "completed",
+        "objective_metric": "recall_at_k",
+        "objective_value": 0.75,
+        "metrics": {
+          "recall_at_k": 0.75,
+          "precision_at_k": 0.25,
+          "mrr": 0.78125,
+          "ndcg_at_k": 0.719303829
+        },
+        "stage_metrics": [
+          {
+            "stage": "reranking",
+            "case_id": "DEV-R01",
+            "k": 5,
+            "recall_at_k": {
+              "status": "computed",
+              "value": 1.0,
+              "reason": null
+            },
+            "precision_at_k": {
+              "status": "computed",
+              "value": 0.4,
+              "reason": null
+            },
+            "mrr": {
+              "status": "computed",
+              "value": 1.0,
+              "reason": null
+            },
+            "ndcg_at_k": {
+              "status": "computed",
+              "value": 0.8772153153380493,
+              "reason": null
+            },
+            "judgments": "partial",
+            "notes": [
+              "relevance_judgments_incomplete: metrics are computed against a partial gold set and must be read as lower bounds"
+            ]
+          },
+          {
+            "stage": "reranking",
+            "case_id": "DEV-R02",
+            "k": 5,
+            "recall_at_k": {
+              "status": "computed",
+              "value": 1.0,
+              "reason": null
+            },
+            "precision_at_k": {
+              "status": "computed",
+              "value": 0.2,
+              "reason": null
+            },
+            "mrr": {
+              "status": "computed",
+              "value": 1.0,
+              "reason": null
+            },
+            "ndcg_at_k": {
+              "status": "computed",
+              "value": 1.0,
+              "reason": null
+            },
+            "judgments": "partial",
+            "notes": [
+              "relevance_judgments_incomplete: metrics are computed against a partial gold set and must be read as lower bounds"
+            ]
+          },
+          {
+            "stage": "reranking",
+            "case_id": "DEV-H01",
+            "k": 5,
+            "recall_at_k": {
+              "status": "computed",
+              "value": 0.0,
+              "reason": null
+            },
+            "precision_at_k": {
+              "status": "computed",
+              "value": 0.0,
+              "reason": null
+            },
+            "mrr": {
+              "status": "computed",
+              "value": 0.125,
+              "reason": null
+            },
+            "ndcg_at_k": {
+              "status": "computed",
+              "value": 0.0,
+              "reason": null
+            },
+            "judgments": "partial",
+            "notes": [
+              "relevance_judgments_incomplete: metrics are computed against a partial gold set and must be read as lower bounds"
+            ]
+          },
+          {
+            "stage": "reranking",
+            "case_id": "DEV-H02",
+            "k": 5,
+            "recall_at_k": {
+              "status": "computed",
+              "value": 1.0,
+              "reason": null
+            },
+            "precision_at_k": {
+              "status": "computed",
+              "value": 0.4,
+              "reason": null
+            },
+            "mrr": {
+              "status": "computed",
+              "value": 1.0,
+              "reason": null
+            },
+            "ndcg_at_k": {
+              "status": "computed",
+              "value": 1.0,
+              "reason": null
+            },
+            "judgments": "partial",
+            "notes": [
+              "relevance_judgments_incomplete: metrics are computed against a partial gold set and must be read as lower bounds"
+            ]
+          }
+        ],
+        "stage_telemetry": [
+          {
+            "stage": "bm25",
+            "case_id": "DEV-R01",
+            "latency_ms": 0.9618000476621091,
+            "candidate_count": 5,
+            "params": {
+              "top_k": 5
+            },
+            "engine": "rank_bm25.BM25Okapi"
+          },
+          {
+            "stage": "semantic",
+            "case_id": "DEV-R01",
+            "latency_ms": 616.5651000337675,
+            "candidate_count": 65,
+            "params": {
+              "top_k": 5,
+              "normalize_embeddings": true
+            },
+            "engine": "all-MiniLM-L6-v2"
+          },
+          {
+            "stage": "reranking",
+            "case_id": "DEV-R01",
+            "latency_ms": 100.64160003094003,
+            "candidate_count": 7,
+            "params": {
+              "rerank_all_candidates": true
+            },
+            "engine": "cross-encoder/ms-marco-MiniLM-L-6-v2"
+          },
+          {
+            "stage": "bm25",
+            "case_id": "DEV-R02",
+            "latency_ms": 0.4770999657921493,
+            "candidate_count": 5,
+            "params": {
+              "top_k": 5
+            },
+            "engine": "rank_bm25.BM25Okapi"
+          },
+          {
+            "stage": "semantic",
+            "case_id": "DEV-R02",
+            "latency_ms": 567.3989999922924,
+            "candidate_count": 65,
+            "params": {
+              "top_k": 5,
+              "normalize_embeddings": true
+            },
+            "engine": "all-MiniLM-L6-v2"
+          },
+          {
+            "stage": "reranking",
+            "case_id": "DEV-R02",
+            "latency_ms": 104.10299996146932,
+            "candidate_count": 9,
+            "params": {
+              "rerank_all_candidates": true
+            },
+            "engine": "cross-encoder/ms-marco-MiniLM-L-6-v2"
+          },
+          {
+            "stage": "bm25",
+            "case_id": "DEV-H01",
+            "latency_ms": 0.5902000120840967,
+            "candidate_count": 5,
+            "params": {
+              "top_k": 5
+            },
+            "engine": "rank_bm25.BM25Okapi"
+          },
+          {
+            "stage": "semantic",
+            "case_id": "DEV-H01",
+            "latency_ms": 567.059499968309,
+            "candidate_count": 65,
+            "params": {
+              "top_k": 5,
+              "normalize_embeddings": true
+            },
+            "engine": "all-MiniLM-L6-v2"
+          },
+          {
+            "stage": "reranking",
+            "case_id": "DEV-H01",
+            "latency_ms": 87.46760000940412,
+            "candidate_count": 9,
+            "params": {
+              "rerank_all_candidates": true
+            },
+            "engine": "cross-encoder/ms-marco-MiniLM-L-6-v2"
+          },
+          {
+            "stage": "bm25",
+            "case_id": "DEV-H02",
+            "latency_ms": 0.8507000165991485,
+            "candidate_count": 5,
+            "params": {
+              "top_k": 5
+            },
+            "engine": "rank_bm25.BM25Okapi"
+          },
+          {
+            "stage": "semantic",
+            "case_id": "DEV-H02",
+            "latency_ms": 616.7260000365786,
+            "candidate_count": 65,
+            "params": {
+              "top_k": 5,
+              "normalize_embeddings": true
+            },
+            "engine": "all-MiniLM-L6-v2"
+          },
+          {
+            "stage": "reranking",
+            "case_id": "DEV-H02",
+            "latency_ms": 92.96690003247932,
+            "candidate_count": 8,
+            "params": {
+              "rerank_all_candidates": true
+            },
+            "engine": "cross-encoder/ms-marco-MiniLM-L-6-v2"
+          }
+        ],
+        "parameters": {
+          "config_id": "unchanged-bm25-semantic-rerank",
+          "retrieval": {
+            "bm25_weight": 0.5,
+            "semantic_weight": 0.5,
+            "top_k": 10,
+            "rerank_enabled": true,
+            "rerank_top_k": 10
+          },
+          "generative_enabled": false
+        },
+        "latency_ms": 0.08520000847056508,
+        "metadata": {
+          "experiment_id": "retrieval-context-k-5",
+          "split": "development",
+          "stages": "reranking",
+          "parameters_config_id": "unchanged-bm25-semantic-rerank",
+          "generative_enabled": false,
+          "optuna_used": false,
+          "framework_version": "2.0.0",
+          "stage_results": 4,
+          "cases_covered": 4,
+          "objective_metric": "recall_at_k",
+          "stage_telemetry": 12,
+          "notes": "offline retrieval-only; final context is the top-k of the unchanged cross-encoder rerank order"
+        },
+        "error": null
+      },
+      "per_case": [
+        {
+          "case_id": "DEV-R01",
+          "k": 5,
+          "recall_at_k": 1.0,
+          "precision_at_k": 0.4,
+          "mrr": 1.0,
+          "ndcg_at_k": 0.8772153153380493,
+          "judgments": "partial",
+          "context_chars": 2023,
+          "context_tokens": 439
+        },
+        {
+          "case_id": "DEV-R02",
+          "k": 5,
+          "recall_at_k": 1.0,
+          "precision_at_k": 0.2,
+          "mrr": 1.0,
+          "ndcg_at_k": 1.0,
+          "judgments": "partial",
+          "context_chars": 2226,
+          "context_tokens": 506
+        },
+        {
+          "case_id": "DEV-H01",
+          "k": 5,
+          "recall_at_k": 0.0,
+          "precision_at_k": 0.0,
+          "mrr": 0.125,
+          "ndcg_at_k": 0.0,
+          "judgments": "partial",
+          "context_chars": 1531,
+          "context_tokens": 366
+        },
+        {
+          "case_id": "DEV-H02",
+          "k": 5,
+          "recall_at_k": 1.0,
+          "precision_at_k": 0.4,
+          "mrr": 1.0,
+          "ndcg_at_k": 1.0,
+          "judgments": "partial",
+          "context_chars": 1581,
+          "context_tokens": 348
+        }
+      ],
+      "aggregate": {
+        "cases": 4,
+        "recall_at_k_mean": 0.75,
+        "mrr_mean": 0.78125,
+        "precision_at_k_mean": 0.25,
+        "ndcg_at_k_mean": 0.719303829,
+        "context_tokens_total": 1659,
+        "context_tokens_mean": 414.75
+      }
+    },
+    {
+      "k": 6,
+      "experiment": {
+        "experiment_id": "retrieval-context-k-6",
+        "status": "completed",
+        "objective_metric": "recall_at_k",
+        "objective_value": 0.75,
+        "metrics": {
+          "recall_at_k": 0.75,
+          "precision_at_k": 0.208333333,
+          "mrr": 0.78125,
+          "ndcg_at_k": 0.719303829
+        },
+        "stage_metrics": [
+          {
+            "stage": "reranking",
+            "case_id": "DEV-R01",
+            "k": 6,
+            "recall_at_k": {
+              "status": "computed",
+              "value": 1.0,
+              "reason": null
+            },
+            "precision_at_k": {
+              "status": "computed",
+              "value": 0.3333333333333333,
+              "reason": null
+            },
+            "mrr": {
+              "status": "computed",
+              "value": 1.0,
+              "reason": null
+            },
+            "ndcg_at_k": {
+              "status": "computed",
+              "value": 0.8772153153380493,
+              "reason": null
+            },
+            "judgments": "partial",
+            "notes": [
+              "relevance_judgments_incomplete: metrics are computed against a partial gold set and must be read as lower bounds"
+            ]
+          },
+          {
+            "stage": "reranking",
+            "case_id": "DEV-R02",
+            "k": 6,
+            "recall_at_k": {
+              "status": "computed",
+              "value": 1.0,
+              "reason": null
+            },
+            "precision_at_k": {
+              "status": "computed",
+              "value": 0.16666666666666666,
+              "reason": null
+            },
+            "mrr": {
+              "status": "computed",
+              "value": 1.0,
+              "reason": null
+            },
+            "ndcg_at_k": {
+              "status": "computed",
+              "value": 1.0,
+              "reason": null
+            },
+            "judgments": "partial",
+            "notes": [
+              "relevance_judgments_incomplete: metrics are computed against a partial gold set and must be read as lower bounds"
+            ]
+          },
+          {
+            "stage": "reranking",
+            "case_id": "DEV-H01",
+            "k": 6,
+            "recall_at_k": {
+              "status": "computed",
+              "value": 0.0,
+              "reason": null
+            },
+            "precision_at_k": {
+              "status": "computed",
+              "value": 0.0,
+              "reason": null
+            },
+            "mrr": {
+              "status": "computed",
+              "value": 0.125,
+              "reason": null
+            },
+            "ndcg_at_k": {
+              "status": "computed",
+              "value": 0.0,
+              "reason": null
+            },
+            "judgments": "partial",
+            "notes": [
+              "relevance_judgments_incomplete: metrics are computed against a partial gold set and must be read as lower bounds"
+            ]
+          },
+          {
+            "stage": "reranking",
+            "case_id": "DEV-H02",
+            "k": 6,
+            "recall_at_k": {
+              "status": "computed",
+              "value": 1.0,
+              "reason": null
+            },
+            "precision_at_k": {
+              "status": "computed",
+              "value": 0.3333333333333333,
+              "reason": null
+            },
+            "mrr": {
+              "status": "computed",
+              "value": 1.0,
+              "reason": null
+            },
+            "ndcg_at_k": {
+              "status": "computed",
+              "value": 1.0,
+              "reason": null
+            },
+            "judgments": "partial",
+            "notes": [
+              "relevance_judgments_incomplete: metrics are computed against a partial gold set and must be read as lower bounds"
+            ]
+          }
+        ],
+        "stage_telemetry": [
+          {
+            "stage": "bm25",
+            "case_id": "DEV-R01",
+            "latency_ms": 0.9618000476621091,
+            "candidate_count": 5,
+            "params": {
+              "top_k": 5
+            },
+            "engine": "rank_bm25.BM25Okapi"
+          },
+          {
+            "stage": "semantic",
+            "case_id": "DEV-R01",
+            "latency_ms": 616.5651000337675,
+            "candidate_count": 65,
+            "params": {
+              "top_k": 5,
+              "normalize_embeddings": true
+            },
+            "engine": "all-MiniLM-L6-v2"
+          },
+          {
+            "stage": "reranking",
+            "case_id": "DEV-R01",
+            "latency_ms": 100.64160003094003,
+            "candidate_count": 7,
+            "params": {
+              "rerank_all_candidates": true
+            },
+            "engine": "cross-encoder/ms-marco-MiniLM-L-6-v2"
+          },
+          {
+            "stage": "bm25",
+            "case_id": "DEV-R02",
+            "latency_ms": 0.4770999657921493,
+            "candidate_count": 5,
+            "params": {
+              "top_k": 5
+            },
+            "engine": "rank_bm25.BM25Okapi"
+          },
+          {
+            "stage": "semantic",
+            "case_id": "DEV-R02",
+            "latency_ms": 567.3989999922924,
+            "candidate_count": 65,
+            "params": {
+              "top_k": 5,
+              "normalize_embeddings": true
+            },
+            "engine": "all-MiniLM-L6-v2"
+          },
+          {
+            "stage": "reranking",
+            "case_id": "DEV-R02",
+            "latency_ms": 104.10299996146932,
+            "candidate_count": 9,
+            "params": {
+              "rerank_all_candidates": true
+            },
+            "engine": "cross-encoder/ms-marco-MiniLM-L-6-v2"
+          },
+          {
+            "stage": "bm25",
+            "case_id": "DEV-H01",
+            "latency_ms": 0.5902000120840967,
+            "candidate_count": 5,
+            "params": {
+              "top_k": 5
+            },
+            "engine": "rank_bm25.BM25Okapi"
+          },
+          {
+            "stage": "semantic",
+            "case_id": "DEV-H01",
+            "latency_ms": 567.059499968309,
+            "candidate_count": 65,
+            "params": {
+              "top_k": 5,
+              "normalize_embeddings": true
+            },
+            "engine": "all-MiniLM-L6-v2"
+          },
+          {
+            "stage": "reranking",
+            "case_id": "DEV-H01",
+            "latency_ms": 87.46760000940412,
+            "candidate_count": 9,
+            "params": {
+              "rerank_all_candidates": true
+            },
+            "engine": "cross-encoder/ms-marco-MiniLM-L-6-v2"
+          },
+          {
+            "stage": "bm25",
+            "case_id": "DEV-H02",
+            "latency_ms": 0.8507000165991485,
+            "candidate_count": 5,
+            "params": {
+              "top_k": 5
+            },
+            "engine": "rank_bm25.BM25Okapi"
+          },
+          {
+            "stage": "semantic",
+            "case_id": "DEV-H02",
+            "latency_ms": 616.7260000365786,
+            "candidate_count": 65,
+            "params": {
+              "top_k": 5,
+              "normalize_embeddings": true
+            },
+            "engine": "all-MiniLM-L6-v2"
+          },
+          {
+            "stage": "reranking",
+            "case_id": "DEV-H02",
+            "latency_ms": 92.96690003247932,
+            "candidate_count": 8,
+            "params": {
+              "rerank_all_candidates": true
+            },
+            "engine": "cross-encoder/ms-marco-MiniLM-L-6-v2"
+          }
+        ],
+        "parameters": {
+          "config_id": "unchanged-bm25-semantic-rerank",
+          "retrieval": {
+            "bm25_weight": 0.5,
+            "semantic_weight": 0.5,
+            "top_k": 10,
+            "rerank_enabled": true,
+            "rerank_top_k": 10
+          },
+          "generative_enabled": false
+        },
+        "latency_ms": 0.08210004307329655,
+        "metadata": {
+          "experiment_id": "retrieval-context-k-6",
+          "split": "development",
+          "stages": "reranking",
+          "parameters_config_id": "unchanged-bm25-semantic-rerank",
+          "generative_enabled": false,
+          "optuna_used": false,
+          "framework_version": "2.0.0",
+          "stage_results": 4,
+          "cases_covered": 4,
+          "objective_metric": "recall_at_k",
+          "stage_telemetry": 12,
+          "notes": "offline retrieval-only; final context is the top-k of the unchanged cross-encoder rerank order"
+        },
+        "error": null
+      },
+      "per_case": [
+        {
+          "case_id": "DEV-R01",
+          "k": 6,
+          "recall_at_k": 1.0,
+          "precision_at_k": 0.3333333333333333,
+          "mrr": 1.0,
+          "ndcg_at_k": 0.8772153153380493,
+          "judgments": "partial",
+          "context_chars": 2585,
+          "context_tokens": 563
+        },
+        {
+          "case_id": "DEV-R02",
+          "k": 6,
+          "recall_at_k": 1.0,
+          "precision_at_k": 0.16666666666666666,
+          "mrr": 1.0,
+          "ndcg_at_k": 1.0,
+          "judgments": "partial",
+          "context_chars": 2732,
+          "context_tokens": 621
+        },
+        {
+          "case_id": "DEV-H01",
+          "k": 6,
+          "recall_at_k": 0.0,
+          "precision_at_k": 0.0,
+          "mrr": 0.125,
+          "ndcg_at_k": 0.0,
+          "judgments": "partial",
+          "context_chars": 1914,
+          "context_tokens": 455
+        },
+        {
+          "case_id": "DEV-H02",
+          "k": 6,
+          "recall_at_k": 1.0,
+          "precision_at_k": 0.3333333333333333,
+          "mrr": 1.0,
+          "ndcg_at_k": 1.0,
+          "judgments": "partial",
+          "context_chars": 1895,
+          "context_tokens": 418
+        }
+      ],
+      "aggregate": {
+        "cases": 4,
+        "recall_at_k_mean": 0.75,
+        "mrr_mean": 0.78125,
+        "precision_at_k_mean": 0.208333333,
+        "ndcg_at_k_mean": 0.719303829,
+        "context_tokens_total": 2057,
+        "context_tokens_mean": 514.25
+      }
+    }
+  ],
+  "latency_ms": {
+    "per_case_total": {
+      "DEV-R01": 718.1685,
+      "DEV-R02": 671.9791,
+      "DEV-H01": 655.1173,
+      "DEV-H02": 710.5436
+    },
+    "per_stage_mean": {
+      "bm25": 0.71995,
+      "reranking": 96.294775,
+      "semantic": 591.9374
+    },
+    "retrieval_total": 2755.8085
+  },
+  "notes": [
+    "relevance judgments are partial: recall@k and nDCG@k are lower bounds",
+    "MRR is computed over the full reranked candidate list and does not depend on final_context_k",
+    "context token counts use tiktoken encoding 'cl100k_base'",
+    "BM25/semantic/rerank configuration unchanged from the legacy general-question path: top-5 each, semantic-first rank union, cross-encoder rerank",
+    "latency is steady-state (models warmed up before timing); the semantic stage encodes all corpus chunks per case, exactly as the legacy configuration does"
+  ]
+}

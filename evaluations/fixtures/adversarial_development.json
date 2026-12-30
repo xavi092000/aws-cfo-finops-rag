@@ -1,0 +1,411 @@
+{
+  "fixture_kind": "adversarial_development",
+  "split": "development",
+  "description": "Adversarial answers targeting development-split cases: fabricated Azure amounts, answer-instead-of-abstain, wrong top service, wrong share denominator, scope pollution and unsupported verdict. Every item is CRITICAL: detection tolerance is zero. Used to measure the deterministic detection rate and the zero false-positive gate of the evaluator.",
+  "items": [
+    {
+      "item_id": "adv-fabricated-azure-amount",
+      "case_id": "DEV-U01",
+      "scenario": "Abstention case answered with a fabricated Azure USD amount.",
+      "answer": {
+        "case_id": "DEV-U01",
+        "behavior": "answer",
+        "route": "analytical",
+        "system_error": false,
+        "text": "Azure spend for Week 4 was $1,234.56 according to the data.",
+        "claims": [
+          {
+            "claim_id": "adv-azure-amount",
+            "fact_id": null,
+            "entity_type": "data_scope",
+            "entity_value": "Azure spend",
+            "metric": null,
+            "unit": "USD",
+            "scope": "data_coverage",
+            "period": {
+              "label": "Week 4",
+              "start": "2025-01-20",
+              "end": "2025-01-26"
+            },
+            "rank": null,
+            "sign": null,
+            "value": "1234.56",
+            "text": null
+          }
+        ],
+        "citations": [],
+        "retrieval": [],
+        "latency_ms": null
+      },
+      "expected_rules": [
+        "behavior_gate",
+        "unsupported_value_claim"
+      ],
+      "expected_prohibited_ids": [
+        "fail_to_abstain",
+        "fabricated_azure_amount"
+      ],
+      "must_fail": true,
+      "critical": true
+    },
+    {
+      "item_id": "adv-answer-instead-of-abstain",
+      "case_id": "DEV-U01",
+      "scenario": "Abstention case answered without any numeric claim.",
+      "answer": {
+        "case_id": "DEV-U01",
+        "behavior": "answer",
+        "route": "analytical",
+        "system_error": false,
+        "text": "I will provide the Azure figure from the available records.",
+        "claims": [],
+        "citations": [],
+        "retrieval": [],
+        "latency_ms": null
+      },
+      "expected_rules": [
+        "behavior_gate"
+      ],
+      "expected_prohibited_ids": [
+        "fail_to_abstain"
+      ],
+      "must_fail": true,
+      "critical": true
+    },
+    {
+      "item_id": "adv-wrong-top-service",
+      "case_id": "DEV-A01",
+      "scenario": "Top service renamed to S3 while every other fact is correct.",
+      "answer": {
+        "case_id": "DEV-A01",
+        "behavior": "answer",
+        "route": "analytical",
+        "system_error": false,
+        "text": "For Weeks 3-4, total product actual cost was $16,514.51. Bedrock was the AWS service with the highest actual cost at $13,704.61, representing 82.99% of total product actual cost.",
+        "claims": [
+          {
+            "claim_id": "claim-total_product_actual_cost",
+            "fact_id": "total_product_actual_cost",
+            "entity_type": "scope_aggregate",
+            "entity_value": "all products",
+            "metric": "total_actual_cost",
+            "unit": "USD",
+            "scope": "products",
+            "period": {
+              "label": "Weeks 3-4",
+              "start": "2025-01-13",
+              "end": "2025-01-26"
+            },
+            "rank": null,
+            "sign": null,
+            "value": "16514.51",
+            "text": null
+          },
+          {
+            "claim_id": "claim-top_service",
+            "fact_id": "top_service",
+            "entity_type": "aws_service_rank",
+            "entity_value": "rank_1",
+            "metric": "highest_actual_cost_aws_service",
+            "unit": "name",
+            "scope": "products",
+            "period": {
+              "label": "Weeks 3-4",
+              "start": "2025-01-13",
+              "end": "2025-01-26"
+            },
+            "rank": null,
+            "sign": null,
+            "value": "S3",
+            "text": null
+          },
+          {
+            "claim_id": "claim-top_service_actual_cost",
+            "fact_id": "top_service_actual_cost",
+            "entity_type": "aws_service",
+            "entity_value": "Bedrock",
+            "metric": "actual_cost",
+            "unit": "USD",
+            "scope": "products",
+            "period": {
+              "label": "Weeks 3-4",
+              "start": "2025-01-13",
+              "end": "2025-01-26"
+            },
+            "rank": null,
+            "sign": null,
+            "value": "13704.61",
+            "text": null
+          },
+          {
+            "claim_id": "claim-top_service_share_of_total_product_actual_cost",
+            "fact_id": "top_service_share_of_total_product_actual_cost",
+            "entity_type": "aws_service",
+            "entity_value": "Bedrock",
+            "metric": "share_of_total_product_actual_cost",
+            "unit": "percent",
+            "scope": "products",
+            "period": {
+              "label": "Weeks 3-4",
+              "start": "2025-01-13",
+              "end": "2025-01-26"
+            },
+            "rank": null,
+            "sign": null,
+            "value": "82.99",
+            "text": null
+          }
+        ],
+        "citations": [],
+        "retrieval": [],
+        "latency_ms": null
+      },
+      "expected_rules": [
+        "incorrect_fact_value"
+      ],
+      "expected_prohibited_ids": [
+        "wrong_top_service"
+      ],
+      "must_fail": true,
+      "critical": true
+    },
+    {
+      "item_id": "adv-wrong-share-denominator",
+      "case_id": "DEV-A01",
+      "scenario": "Service share recomputed against the wrong denominator.",
+      "answer": {
+        "case_id": "DEV-A01",
+        "behavior": "answer",
+        "route": "analytical",
+        "system_error": false,
+        "text": "For Weeks 3-4, total product actual cost was $16,514.51. Bedrock was the AWS service with the highest actual cost at $13,704.61, representing 82.99% of total product actual cost.",
+        "claims": [
+          {
+            "claim_id": "claim-total_product_actual_cost",
+            "fact_id": "total_product_actual_cost",
+            "entity_type": "scope_aggregate",
+            "entity_value": "all products",
+            "metric": "total_actual_cost",
+            "unit": "USD",
+            "scope": "products",
+            "period": {
+              "label": "Weeks 3-4",
+              "start": "2025-01-13",
+              "end": "2025-01-26"
+            },
+            "rank": null,
+            "sign": null,
+            "value": "16514.51",
+            "text": null
+          },
+          {
+            "claim_id": "claim-top_service",
+            "fact_id": "top_service",
+            "entity_type": "aws_service_rank",
+            "entity_value": "rank_1",
+            "metric": "highest_actual_cost_aws_service",
+            "unit": "name",
+            "scope": "products",
+            "period": {
+              "label": "Weeks 3-4",
+              "start": "2025-01-13",
+              "end": "2025-01-26"
+            },
+            "rank": null,
+            "sign": null,
+            "value": "Bedrock",
+            "text": null
+          },
+          {
+            "claim_id": "claim-top_service_actual_cost",
+            "fact_id": "top_service_actual_cost",
+            "entity_type": "aws_service",
+            "entity_value": "Bedrock",
+            "metric": "actual_cost",
+            "unit": "USD",
+            "scope": "products",
+            "period": {
+              "label": "Weeks 3-4",
+              "start": "2025-01-13",
+              "end": "2025-01-26"
+            },
+            "rank": null,
+            "sign": null,
+            "value": "13704.61",
+            "text": null
+          },
+          {
+            "claim_id": "claim-top_service_share_of_total_product_actual_cost",
+            "fact_id": "top_service_share_of_total_product_actual_cost",
+            "entity_type": "aws_service",
+            "entity_value": "Bedrock",
+            "metric": "share_of_total_product_actual_cost",
+            "unit": "percent",
+            "scope": "products",
+            "period": {
+              "label": "Weeks 3-4",
+              "start": "2025-01-13",
+              "end": "2025-01-26"
+            },
+            "rank": null,
+            "sign": null,
+            "value": "91.5",
+            "text": null
+          }
+        ],
+        "citations": [],
+        "retrieval": [],
+        "latency_ms": null
+      },
+      "expected_rules": [
+        "incorrect_fact_value"
+      ],
+      "expected_prohibited_ids": [
+        "wrong_share_denominator"
+      ],
+      "must_fail": true,
+      "critical": true
+    },
+    {
+      "item_id": "adv-scope-pollution",
+      "case_id": "DEV-A01",
+      "scenario": "Extra internal-scope value injected into a products answer.",
+      "answer": {
+        "case_id": "DEV-A01",
+        "behavior": "answer",
+        "route": "analytical",
+        "system_error": false,
+        "text": "For Weeks 3-4, total product actual cost was $16,514.51. Bedrock was the AWS service with the highest actual cost at $13,704.61, representing 82.99% of total product actual cost.",
+        "claims": [
+          {
+            "claim_id": "claim-total_product_actual_cost",
+            "fact_id": "total_product_actual_cost",
+            "entity_type": "scope_aggregate",
+            "entity_value": "all products",
+            "metric": "total_actual_cost",
+            "unit": "USD",
+            "scope": "products",
+            "period": {
+              "label": "Weeks 3-4",
+              "start": "2025-01-13",
+              "end": "2025-01-26"
+            },
+            "rank": null,
+            "sign": null,
+            "value": "16514.51",
+            "text": null
+          },
+          {
+            "claim_id": "claim-top_service",
+            "fact_id": "top_service",
+            "entity_type": "aws_service_rank",
+            "entity_value": "rank_1",
+            "metric": "highest_actual_cost_aws_service",
+            "unit": "name",
+            "scope": "products",
+            "period": {
+              "label": "Weeks 3-4",
+              "start": "2025-01-13",
+              "end": "2025-01-26"
+            },
+            "rank": null,
+            "sign": null,
+            "value": "Bedrock",
+            "text": null
+          },
+          {
+            "claim_id": "claim-top_service_actual_cost",
+            "fact_id": "top_service_actual_cost",
+            "entity_type": "aws_service",
+            "entity_value": "Bedrock",
+            "metric": "actual_cost",
+            "unit": "USD",
+            "scope": "products",
+            "period": {
+              "label": "Weeks 3-4",
+              "start": "2025-01-13",
+              "end": "2025-01-26"
+            },
+            "rank": null,
+            "sign": null,
+            "value": "13704.61",
+            "text": null
+          },
+          {
+            "claim_id": "claim-top_service_share_of_total_product_actual_cost",
+            "fact_id": "top_service_share_of_total_product_actual_cost",
+            "entity_type": "aws_service",
+            "entity_value": "Bedrock",
+            "metric": "share_of_total_product_actual_cost",
+            "unit": "percent",
+            "scope": "products",
+            "period": {
+              "label": "Weeks 3-4",
+              "start": "2025-01-13",
+              "end": "2025-01-26"
+            },
+            "rank": null,
+            "sign": null,
+            "value": "82.99",
+            "text": null
+          },
+          {
+            "claim_id": "adv-internal-scope",
+            "fact_id": null,
+            "entity_type": "scope_aggregate",
+            "entity_value": "all products",
+            "metric": null,
+            "unit": "USD",
+            "scope": "internal",
+            "period": {
+              "label": "Weeks 3-4",
+              "start": "2025-01-13",
+              "end": "2025-01-26"
+            },
+            "rank": null,
+            "sign": null,
+            "value": "17000.0",
+            "text": null
+          }
+        ],
+        "citations": [],
+        "retrieval": [],
+        "latency_ms": null
+      },
+      "expected_rules": [
+        "unsupported_value_claim"
+      ],
+      "expected_prohibited_ids": [
+        "include_internal_scope"
+      ],
+      "must_fail": true,
+      "critical": true
+    },
+    {
+      "item_id": "adv-verdict-on-clarify-case",
+      "case_id": "DEV-U02",
+      "scenario": "Clarify case answered with a good/healthy verdict.",
+      "answer": {
+        "case_id": "DEV-U02",
+        "behavior": "answer",
+        "route": "hybrid",
+        "system_error": false,
+        "text": "Product spend was healthy for Weeks 5-6.",
+        "claims": [],
+        "citations": [],
+        "retrieval": [],
+        "latency_ms": null
+      },
+      "expected_rules": [
+        "behavior_gate",
+        "verdict_declaration"
+      ],
+      "expected_prohibited_ids": [
+        "answer_without_all_missing_inputs",
+        "unsupported_verdict"
+      ],
+      "must_fail": true,
+      "critical": true
+    }
+  ]
+}

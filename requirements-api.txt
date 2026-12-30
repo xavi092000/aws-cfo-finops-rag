@@ -1,0 +1,23 @@
+# Runtime dependencies for the containerized FastAPI + frozen V3 engine.
+# Ranges mirror requirements.txt and add the API/observability layer.
+# Voice client extras (piper-tts, sounddevice) stay on the local Windows client.
+fastapi>=0.115,<0.116
+uvicorn>=0.34,<0.35
+httpx>=0.27,<1
+pydantic>=2.7,<3
+pandas>=2.2,<3
+numpy>=1.26,<3
+python-dotenv>=1,<2
+openai>=1.30,<3
+rank-bm25>=0.2,<1
+sentence-transformers>=3,<6
+requests>=2.31,<3
+PyAthena>=3,<4
+transformers>=4.40,<6
+boto3>=1.34,<2
+tiktoken>=0.7,<1
+hnswlib>=0.8,<1
+prometheus-client>=0.21,<1
+opentelemetry-api>=1.29,<2
+opentelemetry-sdk>=1.29,<2
+opentelemetry-exporter-otlp-proto-http>=1.29,<2

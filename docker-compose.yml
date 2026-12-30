@@ -1,0 +1,98 @@
+name: finops-agentic-platform
+
+services:
+  api:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    image: finops-api:local
+    init: true
+    restart: unless-stopped
+    read_only: true
+    user: "10001:10001"
+    security_opt:
+      - no-new-privileges:true
+    cap_drop:
+      - ALL
+    tmpfs:
+      - /tmp:size=64m,mode=1777
+    ports:
+      - "${FINOPS_API_PORT:-8000}:8000"
+    # Secrets are injected at runtime from a local, untracked .env file.
+    # The file is excluded from the image by .dockerignore.
+    env_file:
+      - path: .env
+        required: false
+    environment:
+      FINOPS_ROOT: /app
+      FINOPS_HARNESS_MODE: ${FINOPS_HARNESS_MODE:-live}
+      FINOPS_AUTH_MODE: ${FINOPS_AUTH_MODE:-none}
+      FINOPS_MAX_PENDING: ${FINOPS_MAX_PENDING:-2}
+      FINOPS_TIMEOUT_SECONDS: ${FINOPS_TIMEOUT_SECONDS:-45}
+      FINOPS_MAX_SESSIONS: ${FINOPS_MAX_SESSIONS:-32}
+      FINOPS_HISTORY_LIMIT: ${FINOPS_HISTORY_LIMIT:-8}
+      FINOPS_METRICS_ENABLED: ${FINOPS_METRICS_ENABLED:-true}
+      FINOPS_OTEL_ENABLED: ${FINOPS_OTEL_ENABLED:-true}
+      OTEL_SERVICE_NAME: ${OTEL_SERVICE_NAME:-finops-api}
+      OTEL_EXPORTER_OTLP_ENDPOINT: ${OTEL_EXPORTER_OTLP_ENDPOINT:-}
+      HF_HOME: /cache/huggingface
+      HF_HUB_OFFLINE: "1"
+      TRANSFORMERS_OFFLINE: "1"
+    volumes:
+      - finops-hf-cache:/cache/huggingface
+      - finops-outputs:/app/outputs
+      - ./models:/app/models:ro
+      - ./data:/app/data:ro
+    healthcheck:
+      test: ["CMD", "python", "-c", "import sys, urllib.request; sys.exit(0 if urllib.request.urlopen('http://127.0.0.1:8000/health/live', timeout=3).status == 200 else 1)"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 30s
+    stop_grace_period: 20s
+
+  prometheus:
+    image: prom/prometheus:v2.55.1
+    profiles: ["observability"]
+    restart: unless-stopped
+    depends_on:
+      - api
+    command:
+      - --config.file=/etc/prometheus/prometheus.yml
+      - --storage.tsdb.path=/prometheus
+    ports:
+      - "${PROMETHEUS_PORT:-9090}:9090"
+    volumes:
+      - ./deploy/observability/prometheus.yml:/etc/prometheus/prometheus.yml:ro
+      - prometheus-data:/prometheus
+
+  grafana:
+    image: grafana/grafana:11.4.0
+    profiles: ["observability"]
+    restart: unless-stopped
+    depends_on:
+      - prometheus
+    environment:
+      # Local demo-only anonymous Viewer access; secure Grafana for any shared use.
+      GF_AUTH_ANONYMOUS_ENABLED: "true"
+      GF_AUTH_ANONYMOUS_ORG_ROLE: Viewer
+      GF_AUTH_DISABLE_LOGIN_FORM: "true"
+      GF_USERS_DEFAULT_THEME: dark
+      # Local demo only: no usage reporting, update checks or plugin downloads.
+      GF_ANALYTICS_REPORTING_ENABLED: "false"
+      GF_ANALYTICS_CHECK_FOR_UPDATES: "false"
+      GF_ANALYTICS_CHECK_FOR_PLUGIN_UPDATES: "false"
+      GF_PLUGINS_PREINSTALL_DISABLED: "true"
+      GF_PLUGINS_PUBLIC_KEY_RETRIEVAL_DISABLED: "true"
+    ports:
+      - "${GRAFANA_PORT:-3000}:3000"
+    volumes:
+      - ./deploy/observability/grafana/provisioning:/etc/grafana/provisioning:ro
+      - ./deploy/observability/grafana/dashboards:/var/lib/grafana/dashboards:ro
+      - grafana-data:/var/lib/grafana
+
+volumes:
+  finops-hf-cache:
+  finops-outputs:
+  prometheus-data:
+  grafana-data:
