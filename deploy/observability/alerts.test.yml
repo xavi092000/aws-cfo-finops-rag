@@ -1,0 +1,215 @@
+rule_files:
+- alerts.yml
+evaluation_interval: 15s
+tests:
+- interval: 15s
+  input_series:
+  - series: up{job="finops-api",instance="api:8000"}
+    values: 0+0x20 1+0x40
+  alert_rule_test:
+  - eval_time: 15s
+    alertname: FinOpsScrapeDown
+    exp_alerts: []
+  - eval_time: 3m
+    alertname: FinOpsScrapeDown
+    exp_alerts:
+    - exp_labels:
+        job: finops-api
+        instance: api:8000
+        severity: critical
+      exp_annotations:
+        summary: FinOps metrics target unavailable
+  - eval_time: 10m
+    alertname: FinOpsScrapeDown
+    exp_alerts: []
+- interval: 15s
+  input_series:
+  - series: finops_harness_saturation_ratio{job="finops-api",instance="api:8000"}
+    values: 1+0x20 0+0x40
+  - series: finops_harness_capacity{job="finops-api",instance="api:8000"}
+    values: 3+0x61
+  alert_rule_test:
+  - eval_time: 15s
+    alertname: FinOpsHarnessSaturated
+    exp_alerts: []
+  - eval_time: 3m
+    alertname: FinOpsHarnessSaturated
+    exp_alerts:
+    - exp_labels:
+        job: finops-api
+        instance: api:8000
+        severity: warning
+      exp_annotations:
+        summary: FinOps harness sustained saturation
+  - eval_time: 10m
+    alertname: FinOpsHarnessSaturated
+    exp_alerts: []
+- interval: 15s
+  input_series:
+  - series: finops_ask_total{job="finops-api",instance="api:8000",status="overloaded"}
+    values: 0+4x40 160+0x40
+  - series: finops_ask_total{job="finops-api",instance="api:8000",status="released"}
+    values: 0+1x40 40+0x40
+  alert_rule_test:
+  - eval_time: 15s
+    alertname: FinOpsBackpressureHigh
+    exp_alerts: []
+  - eval_time: 5m
+    alertname: FinOpsBackpressureHigh
+    exp_alerts:
+    - exp_labels:
+        job: finops-api
+        instance: api:8000
+        severity: warning
+      exp_annotations:
+        summary: FinOps elevated backpressure
+  - eval_time: 15m
+    alertname: FinOpsBackpressureHigh
+    exp_alerts: []
+- interval: 15s
+  input_series:
+  - series: finops_ask_total{job="finops-api",instance="api:8000",status="error"}
+    values: 0+1x40 40+0x40
+  alert_rule_test:
+  - eval_time: 15s
+    alertname: FinOpsHarnessErrors
+    exp_alerts: []
+  - eval_time: 5m
+    alertname: FinOpsHarnessErrors
+    exp_alerts:
+    - exp_labels:
+        job: finops-api
+        instance: api:8000
+        severity: critical
+      exp_annotations:
+        summary: FinOps unexpected harness errors
+  - eval_time: 15m
+    alertname: FinOpsHarnessErrors
+    exp_alerts: []
+- interval: 15s
+  input_series:
+  - series: finops_ask_total{job="finops-api",instance="api:8000",status="timeout"}
+    values: 0+1x40 40+0x40
+  alert_rule_test:
+  - eval_time: 15s
+    alertname: FinOpsTimeouts
+    exp_alerts: []
+  - eval_time: 5m
+    alertname: FinOpsTimeouts
+    exp_alerts:
+    - exp_labels:
+        job: finops-api
+        instance: api:8000
+        severity: warning
+      exp_annotations:
+        summary: FinOps repeated request timeouts
+  - eval_time: 15m
+    alertname: FinOpsTimeouts
+    exp_alerts: []
+- interval: 15s
+  input_series:
+  - series: finops_ask_duration_seconds_bucket{job="finops-api",instance="api:8000",status="released",le="10"}
+    values: 0+0x80
+  - series: finops_ask_duration_seconds_bucket{job="finops-api",instance="api:8000",status="released",le="30"}
+    values: 0+4x40 160+0x40
+  - series: finops_ask_duration_seconds_bucket{job="finops-api",instance="api:8000",status="released",le="+Inf"}
+    values: 0+4x40 160+0x40
+  - series: finops_ask_duration_seconds_count{job="finops-api",instance="api:8000",status="released"}
+    values: 0+4x40 160+0x40
+  alert_rule_test:
+  - eval_time: 15s
+    alertname: FinOpsReleasedLatencyHigh
+    exp_alerts: []
+  - eval_time: 5m
+    alertname: FinOpsReleasedLatencyHigh
+    exp_alerts:
+    - exp_labels:
+        job: finops-api
+        instance: api:8000
+        severity: warning
+      exp_annotations:
+        summary: FinOps released-turn p95 above 15 seconds
+  - eval_time: 15m
+    alertname: FinOpsReleasedLatencyHigh
+    exp_alerts: []
+- interval: 15s
+  input_series:
+  - series: finops_ask_total{job="finops-api",instance="api:8000",status="blocked"}
+    values: 0+4x40 160+0x40
+  - series: finops_ask_total{job="finops-api",instance="api:8000",status="released"}
+    values: 0+1x40 40+0x40
+  alert_rule_test:
+  - eval_time: 15s
+    alertname: FinOpsValidationBlocksHigh
+    exp_alerts: []
+  - eval_time: 5m
+    alertname: FinOpsValidationBlocksHigh
+    exp_alerts:
+    - exp_labels:
+        job: finops-api
+        instance: api:8000
+        severity: warning
+      exp_annotations:
+        summary: FinOps elevated validation blocks
+  - eval_time: 15m
+    alertname: FinOpsValidationBlocksHigh
+    exp_alerts: []
+- interval: 15s
+  input_series:
+  - series: finops_llm_cost_usd_total{job="finops-api",instance="api:8000"}
+    values: 0+0.2x40 8+0x300
+  alert_rule_test:
+  - eval_time: 15s
+    alertname: FinOpsObservedCostHigh
+    exp_alerts: []
+  - eval_time: 10m
+    alertname: FinOpsObservedCostHigh
+    exp_alerts:
+    - exp_labels:
+        job: finops-api
+        instance: api:8000
+        severity: warning
+      exp_annotations:
+        summary: FinOps observed model cost above one USD per hour
+  - eval_time: 75m
+    alertname: FinOpsObservedCostHigh
+    exp_alerts: []
+- interval: 15s
+  input_series:
+  - series: up{job="finops-api",instance="api:8000"}
+    values: 1+0x40
+  - series: finops_harness_saturation_ratio{job="finops-api",instance="api:8000"}
+    values: 1+0x40
+  - series: finops_harness_capacity{job="finops-api",instance="api:8000"}
+    values: 0+0x40
+  - series: finops_ask_total{job="finops-api",instance="api:8000",status="overloaded"}
+    values: 0+0x40
+  - series: finops_ask_total{job="finops-api",instance="api:8000",status="released"}
+    values: 0+0x40
+  - series: finops_ask_total{job="finops-api",instance="api:8000",status="blocked"}
+    values: 0+0x40
+  alert_rule_test:
+  - eval_time: 10m
+    alertname: FinOpsScrapeDown
+    exp_alerts: []
+  - eval_time: 10m
+    alertname: FinOpsHarnessSaturated
+    exp_alerts: []
+  - eval_time: 10m
+    alertname: FinOpsBackpressureHigh
+    exp_alerts: []
+  - eval_time: 10m
+    alertname: FinOpsHarnessErrors
+    exp_alerts: []
+  - eval_time: 10m
+    alertname: FinOpsTimeouts
+    exp_alerts: []
+  - eval_time: 10m
+    alertname: FinOpsReleasedLatencyHigh
+    exp_alerts: []
+  - eval_time: 10m
+    alertname: FinOpsValidationBlocksHigh
+    exp_alerts: []
+  - eval_time: 10m
+    alertname: FinOpsObservedCostHigh
+    exp_alerts: []

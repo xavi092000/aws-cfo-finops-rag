@@ -272,3 +272,27 @@ The dated platform documentation records the pre-publication local validation pa
 - No production deployment, real customer data, realized savings, or formal overall semantic accuracy is claimed.
 
 *Personal portfolio project by Felix Brillant.*
+
+## V4 - Performance and Operational Resilience
+
+- Offline load testing with 1, 10, 50 and 100 synthetic concurrent users.
+- Bounded concurrency, controlled backpressure and latency measurement.
+- Eight Prometheus alert rules validated using promtool.
+- Nine fault-injection scenarios passed.
+- No external operation attempts during the final resilience test.
+- Frozen V3 analytical and validation engine preserved.
+
+| Users | Released | Backpressure | Released p95 (ms) |
+|---:|---:|---:|---:|
+| 1 | 5 | 0 | 104.05 |
+| 10 | 15 | 35 | 312.562 |
+| 50 | 15 | 235 | 374.43 |
+| 100 | 15 | 485 | 409.176 |
+
+Results are based on the real FastAPI application and harness with
+a synthetic worker and in-process ASGI transport. They do not establish
+production inference capacity or distributed failover.
+
+- [Load testing](docs/FINOPS_V4_LOAD_BASELINE.md)
+- [Operational alerts](docs/FINOPS_V4_ALERTING.md)
+- [Resilience testing](docs/FINOPS_V4_RESILIENCE.md)
