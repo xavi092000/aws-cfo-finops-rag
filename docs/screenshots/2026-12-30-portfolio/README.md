@@ -35,3 +35,10 @@ Captures Playwright réalisées le 2026-12-29 au soir (EST) / 2026-12-30 UTC, sa
 - Un message console 404 non bloquant (ressource navigateur, type favicon) a été observé sur l'application locale ; aucune erreur HTTP n'a été relevée sur les appels API suivis.
 - Aucun fichier HAR, trace ou journal réseau n'est enregistré dans ce dossier. Grafana était en accès anonyme local, lié à `127.0.0.1:3300` ; les conteneurs et le réseau de capture ont été supprimés après la capture.
 - Les captures 01 à 13 ne sont **pas** des preuves du déploiement Kubernetes ; la validation Kubernetes a été menée séparément (namespace/release de test supprimés après contrôle).
+
+
+### 15 - V4 synthetic operational load
+
+![Real Grafana capture](15-grafana-v4-synthetic-load.png)
+
+Actual API/harness metrics scraped by Prometheus under a synthetic worker workload. See [measured evidence](15-grafana-v4-synthetic-load.json). No live inference, AWS, Power BI or real billing was measured. Screenshot 14 remains historical.

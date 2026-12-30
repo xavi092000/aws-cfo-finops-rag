@@ -29,15 +29,15 @@ The user selects a day, week or month, reviews a local preview, follows an execu
 
 | Financial charts | CFO narration | Observability |
 |---|---|---|
-| [![Charts](docs/screenshots/2026-12-30-portfolio/09-charts-panel.png)](docs/screenshots/2026-12-30-portfolio/09-charts-panel.png) | [![Narration](docs/screenshots/2026-12-30-portfolio/10-narration-cfo.png)](docs/screenshots/2026-12-30-portfolio/11-narration-fulltext.png) | [![Grafana](docs/screenshots/2026-12-30-portfolio/14-grafana-dashboard.png)](docs/screenshots/2026-12-30-portfolio/14-grafana-dashboard.png) |
+| [![Charts](docs/screenshots/2026-12-30-portfolio/09-charts-panel.png)](docs/screenshots/2026-12-30-portfolio/09-charts-panel.png) | [![Narration](docs/screenshots/2026-12-30-portfolio/10-narration-cfo.png)](docs/screenshots/2026-12-30-portfolio/11-narration-fulltext.png) | [![Grafana](docs/screenshots/2026-12-30-portfolio/15-grafana-v4-synthetic-load.png)](docs/screenshots/2026-12-30-portfolio/15-grafana-v4-synthetic-load.png) |
 
 - [Welcome and guided workflow](docs/screenshots/2026-12-30-portfolio/01-welcome-guided.png)
 - Period selection: [days](docs/screenshots/2026-12-30-portfolio/02-period-days.png), [weeks](docs/screenshots/2026-12-30-portfolio/03-period-weeks.png), [months](docs/screenshots/2026-12-30-portfolio/04-period-months.png)
 - [Preview and apply](docs/screenshots/2026-12-30-portfolio/05-preview-apply.png), [complete dashboard](docs/screenshots/2026-12-30-portfolio/06-dashboard-overview.png)
 - [Athena/Power BI synchronization controls](docs/screenshots/2026-12-30-portfolio/12-sync-athena-powerbi.png), [voice conversation UI](docs/screenshots/2026-12-30-portfolio/13-voice-conversation.png)
-- [All 14 screenshots and their evidence boundaries](docs/screenshots/2026-12-30-portfolio/README.md)
+- [All 15 screenshots and their evidence boundaries](docs/screenshots/2026-12-30-portfolio/README.md)
 
-**Capture context:** screenshots 01–13 show the real local Windows UI with simulated CSV previews. They are not screenshots of Kubernetes or proof of live cloud synchronization, voice playback or LLM inference. Screenshot 14 shows real locally scraped HTTP metrics in Grafana; unused panels display no data.
+**Capture context:** screenshots 01–13 show the real local Windows UI with simulated CSV previews. They are not screenshots of Kubernetes or proof of live cloud synchronization, voice playback or LLM inference. Screenshot 15 shows real Prometheus metrics in Grafana during a synthetic V4 workload (not live LLM inference or production load). The original screenshot 14 is retained as historical evidence.
 
 ## Business use case
 
