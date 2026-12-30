@@ -1,0 +1,64 @@
+# Initial demo thresholds, not production SLOs. See docs/FINOPS_V4_ALERTING.md.
+groups:
+- name: finops-v4-operational-alerts
+  interval: 15s
+  rules:
+  - alert: FinOpsScrapeDown
+    expr: up{job="finops-api"} == 0
+    for: 1m
+    labels:
+      severity: critical
+    annotations:
+      summary: FinOps metrics target unavailable
+  - alert: FinOpsHarnessSaturated
+    expr: (finops_harness_saturation_ratio{job="finops-api"} >= 0.9) and on (job, instance) (finops_harness_capacity{job="finops-api"} > 0)
+    for: 2m
+    labels:
+      severity: warning
+    annotations:
+      summary: FinOps harness sustained saturation
+  - alert: FinOpsBackpressureHigh
+    expr: (sum by (job, instance) (increase(finops_ask_total{job="finops-api",status="overloaded"}[5m])) / clamp_min(sum by (job, instance) (increase(finops_ask_total{job="finops-api"}[5m])),
+      1) > 0.20) and on (job, instance) (sum by (job, instance) (increase(finops_ask_total{job="finops-api"}[5m])) >= 20)
+    for: 2m
+    labels:
+      severity: warning
+    annotations:
+      summary: FinOps elevated backpressure
+  - alert: FinOpsHarnessErrors
+    expr: sum by (job, instance) (increase(finops_ask_total{job="finops-api",status="error"}[5m])) >= 3
+    for: 2m
+    labels:
+      severity: critical
+    annotations:
+      summary: FinOps unexpected harness errors
+  - alert: FinOpsTimeouts
+    expr: sum by (job, instance) (increase(finops_ask_total{job="finops-api",status="timeout"}[5m])) >= 3
+    for: 2m
+    labels:
+      severity: warning
+    annotations:
+      summary: FinOps repeated request timeouts
+  - alert: FinOpsReleasedLatencyHigh
+    expr: (histogram_quantile(0.95, sum by (job, instance, le) (rate(finops_ask_duration_seconds_bucket{job="finops-api",status="released"}[5m]))) > 15) and on (job, instance) (sum by
+      (job, instance) (increase(finops_ask_duration_seconds_count{job="finops-api",status="released"}[5m])) >= 10)
+    for: 2m
+    labels:
+      severity: warning
+    annotations:
+      summary: FinOps released-turn p95 above 15 seconds
+  - alert: FinOpsValidationBlocksHigh
+    expr: (sum by (job, instance) (increase(finops_ask_total{job="finops-api",status="blocked"}[5m])) / clamp_min(sum by (job, instance) (increase(finops_ask_total{job="finops-api"}[5m])),
+      1) > 0.25) and on (job, instance) (sum by (job, instance) (increase(finops_ask_total{job="finops-api"}[5m])) >= 20)
+    for: 2m
+    labels:
+      severity: warning
+    annotations:
+      summary: FinOps elevated validation blocks
+  - alert: FinOpsObservedCostHigh
+    expr: sum by (job, instance) (increase(finops_llm_cost_usd_total{job="finops-api"}[1h])) > 1
+    for: 5m
+    labels:
+      severity: warning
+    annotations:
+      summary: FinOps observed model cost above one USD per hour
