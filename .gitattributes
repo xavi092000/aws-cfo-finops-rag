@@ -1,0 +1,7 @@
+# Frozen GEO2 benchmark datasets: exact bytes are pinned by file_sha256 in
+# evaluations/geo2_benchmark/manifest.json. Disable line-ending normalization
+# so checkouts and commits preserve the referenced bytes.
+evaluations/geo2_benchmark/development.json -text
+evaluations/geo2_benchmark/heldout_sealed.json -text
+/evaluations/geo2_benchmark/development.json -text
+/evaluations/geo2_benchmark/heldout_sealed.json -text
