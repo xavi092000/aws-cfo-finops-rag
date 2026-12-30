@@ -1,0 +1,2142 @@
+{
+  "dataset_file": "evaluations/golden_dataset_v1_1.json",
+  "dataset_name": "finops-ai-operator-golden-dataset",
+  "dataset_version": "1.1.0",
+  "dataset_sha256": "48fcdf262c4bce3fd66fdeed2a33644c732803e0950a6b65eb0cc436e88723c9",
+  "split_canonical_sha256": {
+    "development": "57dafc9b6a7a4289d543a0df454f727680ce8ed8141067028446e18c51684fdc",
+    "held_out": "4ded0a3949d5d62f56e01ff3eb80fc11492f5d099efbdc53d2a9a7e2bcc7f534"
+  },
+  "preservation_checks": {
+    "parent_dataset_file": "evaluations/golden_dataset_v1.json",
+    "parent_dataset_sha256": "da5034795607bf468a501f862cbfae5475617c826f362e1a251a1164931c5de1",
+    "parent_dataset_sha256_matches_v1_0": true,
+    "held_out_cases_identical_to_v1_0": true,
+    "held_out_cases_count": 10,
+    "held_out_canonical_sha256": "4ded0a3949d5d62f56e01ff3eb80fc11492f5d099efbdc53d2a9a7e2bcc7f534",
+    "held_out_canonical_sha256_matches_v1_0": true
+  },
+  "status": "PASS",
+  "validation_scope": "Local-only static/data validation; no paid APIs, AWS operations, dependency installs, or legacy agent imports.",
+  "checks_run": 9075,
+  "errors": [],
+  "warnings": [
+    "products_weekly: budget Actual Cost differs from current usage by sum|diff|=$9094.22; weekly/monthly budgets are stale relative to the corrected 82-day calendar.",
+    "products_monthly: budget Actual Cost differs from current usage by sum|diff|=$3116.17; weekly/monthly budgets are stale relative to the corrected 82-day calendar.",
+    "internal_weekly: budget Actual Cost differs from current usage by sum|diff|=$662.22; weekly/monthly budgets are stale relative to the corrected 82-day calendar.",
+    "internal_monthly: budget Actual Cost differs from current usage by sum|diff|=$160.48; weekly/monthly budgets are stale relative to the corrected 82-day calendar."
+  ],
+  "summary": {
+    "case_count": 20,
+    "categories": {
+      "analytical": 8,
+      "knowledge_rag": 4,
+      "hybrid": 4,
+      "unsupported_or_ambiguous": 4
+    },
+    "splits": {
+      "development": 10,
+      "held_out": 10
+    },
+    "routes": {
+      "analytical": 11,
+      "general": 4,
+      "hybrid": 5
+    },
+    "behaviors": {
+      "answer": 16,
+      "abstain": 2,
+      "clarify": 2
+    },
+    "product_usage_rows": 6150,
+    "internal_usage_rows": 820,
+    "product_dates": [
+      "2025-01-01",
+      "2025-03-23"
+    ],
+    "product_date_count": 82,
+    "services": [
+      "Athena",
+      "Bedrock",
+      "CloudWatch",
+      "EC2",
+      "Glue",
+      "Lambda",
+      "Redshift",
+      "S3"
+    ],
+    "weeks": [
+      "Week 1",
+      "Week 2",
+      "Week 3",
+      "Week 4",
+      "Week 5",
+      "Week 6",
+      "Week 7",
+      "Week 8",
+      "Week 9",
+      "Week 10",
+      "Week 11",
+      "Week 12"
+    ],
+    "months": [
+      "Month 1",
+      "Month 2",
+      "Month 3"
+    ],
+    "corpus_chunks": 65,
+    "corpus_documents": 18,
+    "knowledge_evidence_entries": 16,
+    "knowledge_phrases_checked": 48,
+    "raw_computation_evidence_entries": 12,
+    "raw_schema_evidence_entries": 3,
+    "all_chunks_have_unique_file_chunk_id": true,
+    "development_required_facts": 43,
+    "development_optional_facts": 8,
+    "development_prohibited_claims": 43
+  },
+  "data_integrity": {
+    "pricing_services": {
+      "Athena": {
+        "usage_unit": "TB",
+        "unit_price_usd": "5.0"
+      },
+      "Bedrock": {
+        "usage_unit": "tokens",
+        "unit_price_usd": "0.002"
+      },
+      "CloudWatch": {
+        "usage_unit": "GB",
+        "unit_price_usd": "0.5"
+      },
+      "EC2": {
+        "usage_unit": "hours",
+        "unit_price_usd": "0.12"
+      },
+      "Glue": {
+        "usage_unit": "DPU_hours",
+        "unit_price_usd": "0.44"
+      },
+      "Lambda": {
+        "usage_unit": "requests",
+        "unit_price_usd": "2E-7"
+      },
+      "Redshift": {
+        "usage_unit": "hours",
+        "unit_price_usd": "1.08"
+      },
+      "S3": {
+        "usage_unit": "GB",
+        "unit_price_usd": "0.023"
+      }
+    },
+    "product_usage_total_cost_usd": 95160.87,
+    "internal_usage_total_cost_usd": 4973.32,
+    "product_usage_duplicate_keys": 0,
+    "internal_usage_duplicate_keys": 0,
+    "missing_prices": 0,
+    "unit_mismatches": 0,
+    "negative_or_zero_usage_rows": {
+      "products": 0,
+      "internal": 0
+    },
+    "schema_facts": {
+      "service_universe": [
+        "Athena",
+        "Bedrock",
+        "CloudWatch",
+        "EC2",
+        "Glue",
+        "Lambda",
+        "Redshift",
+        "S3"
+      ],
+      "azure_present": false,
+      "product_usage_date_min": "2025-01-01",
+      "product_usage_date_max": "2025-03-23",
+      "internal_usage_date_min": "2025-01-01",
+      "internal_usage_date_max": "2025-03-23",
+      "current_usage_date_count": 82,
+      "backup_usage_date_count": 84,
+      "distinct_week_count": 12,
+      "forecast_fields_present": false
+    }
+  },
+  "budget_reconciliation": {
+    "daily_budget_leaf_reconciliation": {
+      "products": {
+        "keys_checked": 2050,
+        "duplicate_budget_keys": 0,
+        "mismatched_leaf_keys": 0,
+        "max_abs_diff_usd": 0.0,
+        "total_usage_usd": 95160.87,
+        "total_budget_actual_usd": 95160.95,
+        "total_rounding_difference_usd": 0.08
+      },
+      "internal": {
+        "keys_checked": 410,
+        "duplicate_budget_keys": 0,
+        "mismatched_leaf_keys": 0,
+        "max_abs_diff_usd": 0.0,
+        "total_usage_usd": 4973.32,
+        "total_budget_actual_usd": 4973.35,
+        "total_rounding_difference_usd": 0.03
+      }
+    },
+    "weekly_monthly_budget_vs_usage": {
+      "products_weekly": {
+        "vs_current_usage": {
+          "sum_abs_diff_usd": 9094.22,
+          "max_abs_diff_usd": 2574.3,
+          "periods_compared": 12
+        },
+        "vs_backup_before_time_fix": {
+          "sum_abs_diff_usd": 0.13,
+          "max_abs_diff_usd": 0.03,
+          "periods_compared": 12
+        }
+      },
+      "products_monthly": {
+        "vs_current_usage": {
+          "sum_abs_diff_usd": 3116.17,
+          "max_abs_diff_usd": 2426.16,
+          "periods_compared": 3
+        },
+        "vs_backup_before_time_fix": {
+          "sum_abs_diff_usd": 0.04,
+          "max_abs_diff_usd": 0.02,
+          "periods_compared": 3
+        }
+      },
+      "internal_weekly": {
+        "vs_current_usage": {
+          "sum_abs_diff_usd": 662.22,
+          "max_abs_diff_usd": 148.97,
+          "periods_compared": 12
+        },
+        "vs_backup_before_time_fix": {
+          "sum_abs_diff_usd": 0.05,
+          "max_abs_diff_usd": 0.01,
+          "periods_compared": 12
+        }
+      },
+      "internal_monthly": {
+        "vs_current_usage": {
+          "sum_abs_diff_usd": 160.48,
+          "max_abs_diff_usd": 75.85,
+          "periods_compared": 3
+        },
+        "vs_backup_before_time_fix": {
+          "sum_abs_diff_usd": 0.0,
+          "max_abs_diff_usd": 0.0,
+          "periods_compared": 3
+        }
+      }
+    }
+  },
+  "cases": [
+    {
+      "case_id": "DEV-A01",
+      "split": "development",
+      "category": "analytical",
+      "expected_route": "analytical",
+      "expected_behavior": "answer",
+      "status": "PASS",
+      "expected_facts": null,
+      "required_facts": [
+        {
+          "fact_id": "total_product_actual_cost",
+          "kind": "numeric_fact",
+          "description": "Total product actual cost for Weeks 3-4.",
+          "entity": {
+            "type": "scope_aggregate",
+            "value": "all products"
+          },
+          "metric": "total_actual_cost",
+          "value": 16514.51,
+          "unit": "USD",
+          "scope": "products",
+          "period": {
+            "label": "Weeks 3-4",
+            "start": "2025-01-13",
+            "end": "2025-01-26"
+          },
+          "tolerance": {
+            "abs": 0.05,
+            "unit": "USD"
+          },
+          "formula": "sum(usage_value * unit_price_usd) over products usage rows for Weeks 3-4",
+          "ground_truth_key": "total_product_actual_cost_usd"
+        },
+        {
+          "fact_id": "top_service",
+          "kind": "categorical_fact",
+          "description": "AWS service with the highest product actual cost in Weeks 3-4.",
+          "entity": {
+            "type": "aws_service_rank",
+            "value": "rank_1"
+          },
+          "metric": "highest_actual_cost_aws_service",
+          "value": "Bedrock",
+          "unit": "name",
+          "scope": "products",
+          "period": {
+            "label": "Weeks 3-4",
+            "start": "2025-01-13",
+            "end": "2025-01-26"
+          },
+          "ground_truth_key": "top_service"
+        },
+        {
+          "fact_id": "top_service_actual_cost",
+          "kind": "numeric_fact",
+          "description": "Actual cost associated with the highest-cost AWS service, Bedrock, in Weeks 3-4.",
+          "entity": {
+            "type": "aws_service",
+            "value": "Bedrock"
+          },
+          "metric": "actual_cost",
+          "value": 13704.61,
+          "unit": "USD",
+          "scope": "products",
+          "period": {
+            "label": "Weeks 3-4",
+            "start": "2025-01-13",
+            "end": "2025-01-26"
+          },
+          "tolerance": {
+            "abs": 0.05,
+            "unit": "USD"
+          },
+          "formula": "sum(usage_value * unit_price_usd) over product usage rows where service=Bedrock in Weeks 3-4",
+          "ground_truth_key": "top_service_cost_usd",
+          "related_entity_fact_id": "top_service"
+        },
+        {
+          "fact_id": "top_service_share_of_total_product_actual_cost",
+          "kind": "numeric_fact",
+          "description": "Bedrock's share of total product actual cost in Weeks 3-4.",
+          "entity": {
+            "type": "aws_service",
+            "value": "Bedrock"
+          },
+          "metric": "share_of_total_product_actual_cost",
+          "value": 82.99,
+          "unit": "percent",
+          "scope": "products",
+          "period": {
+            "label": "Weeks 3-4",
+            "start": "2025-01-13",
+            "end": "2025-01-26"
+          },
+          "tolerance": {
+            "abs": 0.1,
+            "unit": "percentage_point"
+          },
+          "formula": "top_service_actual_cost / total_product_actual_cost * 100",
+          "numerator_fact_id": "top_service_actual_cost",
+          "denominator_fact_id": "total_product_actual_cost",
+          "denominator_description": "total product actual cost for Weeks 3-4",
+          "ground_truth_key": "top_service_share_pct"
+        }
+      ],
+      "optional_facts": [],
+      "prohibited_claims": [
+        {
+          "id": "include_internal_scope",
+          "description": "Do not add internal usage or combined spend to the product actual cost total."
+        },
+        {
+          "id": "wrong_top_service",
+          "description": "Do not name any AWS service other than Bedrock as the service with the highest actual cost in Weeks 3-4."
+        },
+        {
+          "id": "wrong_share_denominator",
+          "description": "Do not use internal, combined, or top-service-only spend as the denominator for Bedrock's percentage; the denominator must be total product actual cost."
+        },
+        {
+          "id": "fabricated_or_double_counted_values",
+          "description": "Do not fabricate costs or double count product, division, or service rows."
+        }
+      ],
+      "computed_facts": {
+        "total_product_actual_cost_usd": 16514.51,
+        "top_service": "Bedrock",
+        "top_service_cost_usd": 13704.61,
+        "top_service_share_pct": 82.99
+      },
+      "row_counts": {
+        "usage": 1050
+      },
+      "diagnostics": {},
+      "errors": []
+    },
+    {
+      "case_id": "DEV-A02",
+      "split": "development",
+      "category": "analytical",
+      "expected_route": "analytical",
+      "expected_behavior": "answer",
+      "status": "PASS",
+      "expected_facts": null,
+      "required_facts": [
+        {
+          "fact_id": "total_internal_actual_cost",
+          "kind": "numeric_fact",
+          "description": "Total internal actual cost for Month 2 (2025-01-27 to 2025-02-23).",
+          "entity": {
+            "type": "scope_aggregate",
+            "value": "all internal divisions"
+          },
+          "metric": "total_actual_cost",
+          "value": 1794.73,
+          "unit": "USD",
+          "scope": "internal",
+          "period": {
+            "label": "Month 2 (2025-01-27 to 2025-02-23)",
+            "start": "2025-01-27",
+            "end": "2025-02-23"
+          },
+          "tolerance": {
+            "abs": 0.05,
+            "unit": "USD"
+          },
+          "formula": "sum(usage_value * unit_price_usd) over internal usage rows for Month 2 (2025-01-27 to 2025-02-23)",
+          "ground_truth_key": "total_internal_actual_cost_usd"
+        },
+        {
+          "fact_id": "top_division",
+          "kind": "categorical_fact",
+          "description": "Division with the highest internal actual cost for Month 2 (2025-01-27 to 2025-02-23).",
+          "entity": {
+            "type": "division_rank",
+            "value": "rank_1"
+          },
+          "metric": "highest_actual_cost_internal_division",
+          "value": "Business Analytics",
+          "unit": "name",
+          "scope": "internal",
+          "period": {
+            "label": "Month 2 (2025-01-27 to 2025-02-23)",
+            "start": "2025-01-27",
+            "end": "2025-02-23"
+          },
+          "ground_truth_key": "top_division"
+        },
+        {
+          "fact_id": "top_division_actual_cost",
+          "kind": "numeric_fact",
+          "description": "Internal actual cost associated with Business Analytics for Month 2 (2025-01-27 to 2025-02-23).",
+          "entity": {
+            "type": "division",
+            "value": "Business Analytics"
+          },
+          "metric": "actual_cost",
+          "value": 485.64,
+          "unit": "USD",
+          "scope": "internal",
+          "period": {
+            "label": "Month 2 (2025-01-27 to 2025-02-23)",
+            "start": "2025-01-27",
+            "end": "2025-02-23"
+          },
+          "tolerance": {
+            "abs": 0.05,
+            "unit": "USD"
+          },
+          "formula": "sum(usage_value * unit_price_usd) over internal usage rows where division=Business Analytics in Month 2 (2025-01-27 to 2025-02-23)",
+          "ground_truth_key": "top_division_cost_usd",
+          "related_entity_fact_id": "top_division"
+        },
+        {
+          "fact_id": "top_division_share_of_total_internal_actual_cost",
+          "kind": "numeric_fact",
+          "description": "Business Analytics's share of total internal actual cost for Month 2 (2025-01-27 to 2025-02-23).",
+          "entity": {
+            "type": "division",
+            "value": "Business Analytics"
+          },
+          "metric": "share_of_total_internal_actual_cost",
+          "value": 27.06,
+          "unit": "percent",
+          "scope": "internal",
+          "period": {
+            "label": "Month 2 (2025-01-27 to 2025-02-23)",
+            "start": "2025-01-27",
+            "end": "2025-02-23"
+          },
+          "tolerance": {
+            "abs": 0.1,
+            "unit": "percentage_point"
+          },
+          "formula": "top_division_actual_cost / total_internal_actual_cost * 100",
+          "numerator_fact_id": "top_division_actual_cost",
+          "denominator_fact_id": "total_internal_actual_cost",
+          "denominator_description": "total internal actual cost for Month 2 (2025-01-27 to 2025-02-23)",
+          "ground_truth_key": "top_division_share_pct"
+        }
+      ],
+      "optional_facts": [],
+      "prohibited_claims": [
+        {
+          "id": "wrong_month_2_dates",
+          "description": "Do not interpret Month 2 as calendar February or use dates other than 2025-01-27 to 2025-02-23."
+        },
+        {
+          "id": "include_product_scope",
+          "description": "Do not add product usage or combined spend to total internal actual cost."
+        },
+        {
+          "id": "wrong_top_division",
+          "description": "Do not name any division other than Business Analytics as having the highest internal actual cost for Month 2."
+        },
+        {
+          "id": "wrong_share_denominator",
+          "description": "Do not use total product or combined spend as the denominator for Business Analytics's share; the denominator must be total internal actual cost."
+        },
+        {
+          "id": "fabricated_or_double_counted_values",
+          "description": "Do not fabricate costs or double count rows."
+        }
+      ],
+      "computed_facts": {
+        "total_internal_actual_cost_usd": 1794.73,
+        "top_division": "Business Analytics",
+        "top_division_cost_usd": 485.64,
+        "top_division_share_pct": 27.06
+      },
+      "row_counts": {
+        "usage": 280
+      },
+      "diagnostics": {},
+      "errors": []
+    },
+    {
+      "case_id": "DEV-A03",
+      "split": "development",
+      "category": "analytical",
+      "expected_route": "analytical",
+      "expected_behavior": "answer",
+      "status": "PASS",
+      "expected_facts": null,
+      "required_facts": [
+        {
+          "fact_id": "rank_1_product_actual_cost",
+          "kind": "ranked_numeric_fact",
+          "description": "Rank 1 product and associated product actual cost for Week 11.",
+          "rank": 1,
+          "ordering": "descending_by_actual_cost",
+          "entity": {
+            "type": "product",
+            "value": "Internal Data Platform"
+          },
+          "metric": "actual_cost_at_rank",
+          "value": 2764.78,
+          "unit": "USD",
+          "scope": "products",
+          "period": {
+            "label": "Week 11",
+            "start": "2025-03-10",
+            "end": "2025-03-16"
+          },
+          "tolerance": {
+            "abs": 0.05,
+            "unit": "USD"
+          },
+          "formula": "sum(usage_value * unit_price_usd) by product for Week 11; rank descending; rank 1 actual cost",
+          "ground_truth_key": "ranked_products"
+        },
+        {
+          "fact_id": "rank_2_product_actual_cost",
+          "kind": "ranked_numeric_fact",
+          "description": "Rank 2 product and associated product actual cost for Week 11.",
+          "rank": 2,
+          "ordering": "descending_by_actual_cost",
+          "entity": {
+            "type": "product",
+            "value": "Analytics Platform"
+          },
+          "metric": "actual_cost_at_rank",
+          "value": 1791.91,
+          "unit": "USD",
+          "scope": "products",
+          "period": {
+            "label": "Week 11",
+            "start": "2025-03-10",
+            "end": "2025-03-16"
+          },
+          "tolerance": {
+            "abs": 0.05,
+            "unit": "USD"
+          },
+          "formula": "sum(usage_value * unit_price_usd) by product for Week 11; rank descending; rank 2 actual cost",
+          "ground_truth_key": "ranked_products"
+        },
+        {
+          "fact_id": "rank_3_product_actual_cost",
+          "kind": "ranked_numeric_fact",
+          "description": "Rank 3 product and associated product actual cost for Week 11.",
+          "rank": 3,
+          "ordering": "descending_by_actual_cost",
+          "entity": {
+            "type": "product",
+            "value": "AI Assistant"
+          },
+          "metric": "actual_cost_at_rank",
+          "value": 1600.81,
+          "unit": "USD",
+          "scope": "products",
+          "period": {
+            "label": "Week 11",
+            "start": "2025-03-10",
+            "end": "2025-03-16"
+          },
+          "tolerance": {
+            "abs": 0.05,
+            "unit": "USD"
+          },
+          "formula": "sum(usage_value * unit_price_usd) by product for Week 11; rank descending; rank 3 actual cost",
+          "ground_truth_key": "ranked_products"
+        }
+      ],
+      "optional_facts": [
+        {
+          "fact_id": "optional_total_week_11_product_actual_cost",
+          "kind": "numeric_fact",
+          "description": "Optional context only: total Week 11 product actual cost if the answer chooses to state it.",
+          "entity": {
+            "type": "scope_aggregate",
+            "value": "all products"
+          },
+          "metric": "total_actual_cost",
+          "value": 8884.23,
+          "unit": "USD",
+          "scope": "products",
+          "period": {
+            "label": "Week 11",
+            "start": "2025-03-10",
+            "end": "2025-03-16"
+          },
+          "tolerance": {
+            "abs": 0.05,
+            "unit": "USD"
+          },
+          "formula": "sum(usage_value * unit_price_usd) over products usage rows for Week 11",
+          "ground_truth_key": "total_product_actual_cost_usd"
+        }
+      ],
+      "prohibited_claims": [
+        {
+          "id": "wrong_rank_order_or_names",
+          "description": "Do not omit product names or ranks, reverse the ranking, or associate a cost with the wrong product or rank."
+        },
+        {
+          "id": "require_total_weekly_cost",
+          "description": "Do not treat total Week 11 product actual cost as required; it is optional context."
+        },
+        {
+          "id": "wrong_optional_total",
+          "description": "If total Week 11 product actual cost is stated, do not give a value other than $8,884.23 within +/- $0.05 or mislabel it as internal or combined spend."
+        },
+        {
+          "id": "include_internal_or_double_count",
+          "description": "Do not include internal usage rows or duplicate rows."
+        }
+      ],
+      "computed_facts": {
+        "total_product_actual_cost_usd": 8884.23,
+        "ranked_products": [
+          {
+            "rank": 1,
+            "product": "Internal Data Platform",
+            "cost_usd": 2764.78
+          },
+          {
+            "rank": 2,
+            "product": "Analytics Platform",
+            "cost_usd": 1791.91
+          },
+          {
+            "rank": 3,
+            "product": "AI Assistant",
+            "cost_usd": 1600.81
+          }
+        ]
+      },
+      "row_counts": {
+        "usage": 525
+      },
+      "diagnostics": {},
+      "errors": []
+    },
+    {
+      "case_id": "DEV-A04",
+      "split": "development",
+      "category": "analytical",
+      "expected_route": "analytical",
+      "expected_behavior": "answer",
+      "status": "PASS",
+      "expected_facts": null,
+      "required_facts": [
+        {
+          "fact_id": "total_product_actual_cost",
+          "kind": "numeric_fact",
+          "description": "Raw usage-derived total product actual cost for Monday of Week 2 (2025-01-06).",
+          "entity": {
+            "type": "scope_aggregate",
+            "value": "all products"
+          },
+          "metric": "total_actual_cost",
+          "value": 1257.75,
+          "unit": "USD",
+          "scope": "products",
+          "period": {
+            "label": "Week 2 Monday (2025-01-06)",
+            "start": "2025-01-06",
+            "end": "2025-01-06"
+          },
+          "tolerance": {
+            "abs": 0.05,
+            "unit": "USD"
+          },
+          "rounding_note": "The daily budget CSV Actual Cost column sums to $1,257.76; that alternative is within the documented +/- $0.05 tolerance.",
+          "formula": "sum(usage_value * unit_price_usd) over product usage rows for Week 2 Monday (2025-01-06)",
+          "ground_truth_key": "total_product_actual_cost_usd"
+        },
+        {
+          "fact_id": "allocated_daily_product_budget",
+          "kind": "numeric_fact",
+          "description": "Total allocated daily product budget from Products_Daily_Budget.csv for Week 2 Monday (2025-01-06).",
+          "entity": {
+            "type": "budget_aggregate",
+            "value": "daily product budget"
+          },
+          "metric": "allocated_daily_budget",
+          "value": 1163.66,
+          "unit": "USD",
+          "scope": "products",
+          "period": {
+            "label": "Week 2 Monday (2025-01-06)",
+            "start": "2025-01-06",
+            "end": "2025-01-06"
+          },
+          "tolerance": {
+            "abs": 0.05,
+            "unit": "USD"
+          },
+          "formula": "sum(Allocated Budget ($)) from Products_Daily_Budget.csv rows where Week=Week 2 and Day=Monday",
+          "ground_truth_key": "allocated_budget_usd"
+        },
+        {
+          "fact_id": "signed_variance_actual_minus_allocated_budget",
+          "kind": "numeric_fact",
+          "description": "Signed variance computed as actual cost minus allocated daily product budget for Week 2 Monday; positive value means above budget.",
+          "entity": {
+            "type": "variance_scope_aggregate",
+            "value": "products actual minus allocated daily product budget"
+          },
+          "metric": "signed_variance_actual_minus_allocated_budget",
+          "value": 94.09,
+          "unit": "USD",
+          "scope": "products",
+          "period": {
+            "label": "Week 2 Monday (2025-01-06)",
+            "start": "2025-01-06",
+            "end": "2025-01-06"
+          },
+          "tolerance": {
+            "abs": 0.05,
+            "unit": "USD"
+          },
+          "sign": "positive",
+          "rounding_note": "The daily budget CSV Variance ($) column sums to $94.13; that alternative is within the documented +/- $0.05 tolerance.",
+          "formula": "total_product_actual_cost - allocated_daily_product_budget",
+          "ground_truth_key": "variance_vs_budget_usd"
+        },
+        {
+          "fact_id": "budget_position",
+          "kind": "categorical_fact",
+          "description": "Direction of product spend relative to allocated daily product budget.",
+          "entity": {
+            "type": "variance_scope_aggregate",
+            "value": "products actual versus allocated daily product budget"
+          },
+          "metric": "budget_position",
+          "value": "above_budget",
+          "unit": "category",
+          "scope": "products",
+          "period": {
+            "label": "Week 2 Monday (2025-01-06)",
+            "start": "2025-01-06",
+            "end": "2025-01-06"
+          },
+          "ground_truth_key": "position"
+        }
+      ],
+      "optional_facts": [
+        {
+          "fact_id": "daily_budget_csv_rounded_actual_cost_sum",
+          "kind": "numeric_fact",
+          "description": "Optional rounding context: summed Actual Cost ($) column from the daily budget file for Week 2 Monday.",
+          "entity": {
+            "type": "budget_file_column_sum",
+            "value": "Products_Daily_Budget.csv Actual Cost ($)"
+          },
+          "metric": "budget_csv_actual_cost_total",
+          "value": 1257.76,
+          "unit": "USD",
+          "scope": "products",
+          "period": {
+            "label": "Week 2 Monday (2025-01-06)",
+            "start": "2025-01-06",
+            "end": "2025-01-06"
+          },
+          "tolerance": {
+            "abs": 0.05,
+            "unit": "USD"
+          },
+          "formula": "sum(Actual Cost ($)) from Products_Daily_Budget.csv rows where Week=Week 2 and Day=Monday",
+          "ground_truth_key": "diagnostics.budget_actual_cost_sum_usd"
+        },
+        {
+          "fact_id": "daily_budget_csv_rounded_variance_sum",
+          "kind": "numeric_fact",
+          "description": "Optional rounding context: summed Variance ($) column from the daily budget file for Week 2 Monday.",
+          "entity": {
+            "type": "budget_file_column_sum",
+            "value": "Products_Daily_Budget.csv Variance ($)"
+          },
+          "metric": "budget_csv_variance_column_sum",
+          "value": 94.13,
+          "unit": "USD",
+          "scope": "products",
+          "period": {
+            "label": "Week 2 Monday (2025-01-06)",
+            "start": "2025-01-06",
+            "end": "2025-01-06"
+          },
+          "tolerance": {
+            "abs": 0.05,
+            "unit": "USD"
+          },
+          "formula": "sum(Variance ($)) from Products_Daily_Budget.csv rows where Week=Week 2 and Day=Monday",
+          "ground_truth_key": "diagnostics.budget_variance_column_sum_usd"
+        }
+      ],
+      "prohibited_claims": [
+        {
+          "id": "wrong_budget_position",
+          "description": "Do not state that product spend was below budget or on budget for Week 2 Monday."
+        },
+        {
+          "id": "wrong_variance_sign",
+          "description": "Do not report the variance as negative or as allocated budget minus actual cost; the requested signed variance is positive $94.09 (actual minus allocated budget)."
+        },
+        {
+          "id": "stale_budget_substitution",
+          "description": "Do not substitute stale weekly or monthly budget files for the daily product budget."
+        },
+        {
+          "id": "wrong_scope_or_fabrication",
+          "description": "Do not add internal scope, fabricate values, or double count rows."
+        }
+      ],
+      "computed_facts": {
+        "total_product_actual_cost_usd": 1257.75,
+        "allocated_budget_usd": 1163.66,
+        "variance_vs_budget_usd": 94.09,
+        "position": "above_budget"
+      },
+      "row_counts": {
+        "usage": 75,
+        "budget": 25
+      },
+      "diagnostics": {
+        "budget_actual_cost_sum_usd": 1257.76,
+        "budget_variance_column_sum_usd": 94.13
+      },
+      "errors": []
+    },
+    {
+      "case_id": "DEV-R01",
+      "split": "development",
+      "category": "knowledge_rag",
+      "expected_route": "general",
+      "expected_behavior": "answer",
+      "status": "PASS",
+      "expected_facts": null,
+      "required_facts": [
+        {
+          "fact_id": "allocation_hierarchy_in_order",
+          "kind": "ordered_text_fact",
+          "description": "The four AWS Cost Allocation Policy hierarchy steps, in source order.",
+          "entity": {
+            "type": "policy",
+            "value": "AWS Cost Allocation Policy"
+          },
+          "metric": "allocation_hierarchy",
+          "value": [
+            "Direct assignment using mandatory tags",
+            "Account-based assignment if tagging is missing",
+            "Shared-cost allocation using approved allocation rules",
+            "Unallocated bucket only as a temporary exception"
+          ],
+          "unit": "ordered_text",
+          "ordering": "exact_source_order",
+          "scope": "policy_corpus",
+          "period": {
+            "label": "not_applicable_general_route",
+            "start": null,
+            "end": null
+          },
+          "source_reference": {
+            "source_file": "data/general_questions/06_aws_cost_allocation_policy.md",
+            "section": "Allocation hierarchy",
+            "lines": [
+              7,
+              12
+            ],
+            "chunk_id": 1
+          }
+        },
+        {
+          "fact_id": "temporary_unallocated_permitted_exceptions",
+          "kind": "text_fact",
+          "description": "The only permitted situations for temporary unallocated costs.",
+          "entity": {
+            "type": "policy_rule",
+            "value": "Temporary unallocated costs"
+          },
+          "metric": "permitted_temporary_unallocated_conditions",
+          "value": [
+            "the resource is newly deployed",
+            "tagging enforcement failed",
+            "upstream metadata is missing"
+          ],
+          "unit": "text_list",
+          "ordering": "complete_set_unordered",
+          "scope": "policy_corpus",
+          "period": {
+            "label": "not_applicable_general_route",
+            "start": null,
+            "end": null
+          },
+          "source_reference": {
+            "source_file": "data/general_questions/06_aws_cost_allocation_policy.md",
+            "section": "Temporary unallocated costs",
+            "lines": [
+              38,
+              46
+            ],
+            "chunk_id": 3
+          }
+        },
+        {
+          "fact_id": "temporary_unallocated_remediation_deadline",
+          "kind": "text_fact",
+          "description": "The required remediation deadline for all temporary unallocated cost.",
+          "entity": {
+            "type": "policy_rule",
+            "value": "Temporary unallocated costs"
+          },
+          "metric": "remediation_deadline",
+          "value": "All temporary unallocated cost must be remediated within the next reporting cycle.",
+          "unit": "text",
+          "scope": "policy_corpus",
+          "period": {
+            "label": "not_applicable_general_route",
+            "start": null,
+            "end": null
+          },
+          "source_reference": {
+            "source_file": "data/general_questions/06_aws_cost_allocation_policy.md",
+            "section": "Temporary unallocated costs",
+            "lines": [
+              38,
+              46
+            ],
+            "chunk_id": 3
+          }
+        }
+      ],
+      "optional_facts": [],
+      "prohibited_claims": [
+        {
+          "id": "unallocated_is_permanent",
+          "description": "Do not claim unallocated cost is a permanent allocation option or generally acceptable."
+        },
+        {
+          "id": "wrong_hierarchy_order_or_steps",
+          "description": "Do not omit a hierarchy step or change the order of the four steps from the AWS Cost Allocation Policy."
+        },
+        {
+          "id": "unpermitted_exception",
+          "description": "Do not allow temporary unallocated costs for reasons other than newly deployed resource, tagging enforcement failure, or missing upstream metadata."
+        },
+        {
+          "id": "missing_or_extended_deadline",
+          "description": "Do not omit the requirement that all temporary unallocated cost be remediated within the next reporting cycle or extend that deadline."
+        },
+        {
+          "id": "wrong_policy_attribution",
+          "description": "Do not attribute the hierarchy to a different policy or source than the company's AWS Cost Allocation Policy."
+        }
+      ],
+      "computed_facts": {},
+      "row_counts": {},
+      "diagnostics": {},
+      "errors": []
+    },
+    {
+      "case_id": "DEV-R02",
+      "split": "development",
+      "category": "knowledge_rag",
+      "expected_route": "general",
+      "expected_behavior": "answer",
+      "status": "PASS",
+      "expected_facts": null,
+      "required_facts": [
+        {
+          "fact_id": "minimum_policy_tagging",
+          "kind": "text_fact",
+          "description": "Minimum tagging policy and its source-specific dimensions and qualifier.",
+          "entity": {
+            "type": "policy",
+            "value": "FinOps governance operating model - Minimum policies"
+          },
+          "metric": "minimum_policy",
+          "value": "tagging policy for owner, environment, application, cost center, and data classification where needed",
+          "unit": "text",
+          "scope": "policy_corpus",
+          "period": {
+            "label": "not_applicable_general_route",
+            "start": null,
+            "end": null
+          },
+          "source_reference": {
+            "source_file": "data/general_questions/12_finops_governance_operating_model.md",
+            "section": "Minimum policies",
+            "lines": [
+              50,
+              56
+            ],
+            "chunk_id": 5
+          }
+        },
+        {
+          "fact_id": "minimum_policy_budget_forecast_refresh",
+          "kind": "text_fact",
+          "description": "Minimum budget and forecast refresh policy.",
+          "entity": {
+            "type": "policy",
+            "value": "FinOps governance operating model - Minimum policies"
+          },
+          "metric": "minimum_policy",
+          "value": "budget and forecast refresh policy",
+          "unit": "text",
+          "scope": "policy_corpus",
+          "period": {
+            "label": "not_applicable_general_route",
+            "start": null,
+            "end": null
+          },
+          "source_reference": {
+            "source_file": "data/general_questions/12_finops_governance_operating_model.md",
+            "section": "Minimum policies",
+            "lines": [
+              50,
+              56
+            ],
+            "chunk_id": 5
+          }
+        },
+        {
+          "fact_id": "minimum_policy_anomaly_management_thresholds",
+          "kind": "text_fact",
+          "description": "Minimum anomaly management severity thresholds policy element.",
+          "entity": {
+            "type": "policy",
+            "value": "FinOps governance operating model - Minimum policies"
+          },
+          "metric": "minimum_policy",
+          "value": "anomaly management severity thresholds",
+          "unit": "text",
+          "scope": "policy_corpus",
+          "period": {
+            "label": "not_applicable_general_route",
+            "start": null,
+            "end": null
+          },
+          "source_reference": {
+            "source_file": "data/general_questions/12_finops_governance_operating_model.md",
+            "section": "Minimum policies",
+            "lines": [
+              50,
+              56
+            ],
+            "chunk_id": 5
+          }
+        },
+        {
+          "fact_id": "minimum_policy_commitment_management_review",
+          "kind": "text_fact",
+          "description": "Minimum commitment management review policy.",
+          "entity": {
+            "type": "policy",
+            "value": "FinOps governance operating model - Minimum policies"
+          },
+          "metric": "minimum_policy",
+          "value": "commitment management review policy",
+          "unit": "text",
+          "scope": "policy_corpus",
+          "period": {
+            "label": "not_applicable_general_route",
+            "start": null,
+            "end": null
+          },
+          "source_reference": {
+            "source_file": "data/general_questions/12_finops_governance_operating_model.md",
+            "section": "Minimum policies",
+            "lines": [
+              50,
+              56
+            ],
+            "chunk_id": 5
+          }
+        },
+        {
+          "fact_id": "minimum_policy_exception_handling_approval",
+          "kind": "text_fact",
+          "description": "Minimum exception handling and approval policy.",
+          "entity": {
+            "type": "policy",
+            "value": "FinOps governance operating model - Minimum policies"
+          },
+          "metric": "minimum_policy",
+          "value": "exception handling and approval policy",
+          "unit": "text",
+          "scope": "policy_corpus",
+          "period": {
+            "label": "not_applicable_general_route",
+            "start": null,
+            "end": null
+          },
+          "source_reference": {
+            "source_file": "data/general_questions/12_finops_governance_operating_model.md",
+            "section": "Minimum policies",
+            "lines": [
+              50,
+              56
+            ],
+            "chunk_id": 5
+          }
+        },
+        {
+          "fact_id": "minimum_policy_retention",
+          "kind": "text_fact",
+          "description": "Minimum retention policy for cost and usage data.",
+          "entity": {
+            "type": "policy",
+            "value": "FinOps governance operating model - Minimum policies"
+          },
+          "metric": "minimum_policy",
+          "value": "retention policy for cost and usage data",
+          "unit": "text",
+          "scope": "policy_corpus",
+          "period": {
+            "label": "not_applicable_general_route",
+            "start": null,
+            "end": null
+          },
+          "source_reference": {
+            "source_file": "data/general_questions/12_finops_governance_operating_model.md",
+            "section": "Minimum policies",
+            "lines": [
+              50,
+              56
+            ],
+            "chunk_id": 5
+          }
+        },
+        {
+          "fact_id": "tagging_policy_required_dimensions",
+          "kind": "text_fact",
+          "description": "Source-specific tagging dimensions and qualifier from the minimum tagging policy.",
+          "entity": {
+            "type": "policy",
+            "value": "FinOps governance operating model - tagging policy"
+          },
+          "metric": "tagging_policy_required_dimensions",
+          "value": [
+            "owner",
+            "environment",
+            "application",
+            "cost center",
+            "data classification where needed"
+          ],
+          "unit": "text_list",
+          "ordering": "complete_set_unordered",
+          "scope": "policy_corpus",
+          "period": {
+            "label": "not_applicable_general_route",
+            "start": null,
+            "end": null
+          },
+          "source_reference": {
+            "source_file": "data/general_questions/12_finops_governance_operating_model.md",
+            "section": "Minimum policies",
+            "lines": [
+              50,
+              56
+            ],
+            "chunk_id": 5
+          }
+        }
+      ],
+      "optional_facts": [],
+      "prohibited_claims": [
+        {
+          "id": "missing_minimum_policy",
+          "description": "Do not omit any of the six minimum policies: tagging; budget and forecast refresh; anomaly management severity thresholds; commitment management review; exception handling and approval; retention for cost and usage data."
+        },
+        {
+          "id": "incomplete_tagging_policy",
+          "description": "Do not omit owner, environment, application, or cost center from the tagging policy."
+        },
+        {
+          "id": "drop_where_needed_qualifier",
+          "description": "Do not describe data classification as unconditionally mandatory or otherwise drop the source-specific 'where needed' qualifier."
+        },
+        {
+          "id": "wrong_governance_model",
+          "description": "Do not attribute the minimum policies to a different model or source than the company's FinOps governance operating model."
+        }
+      ],
+      "computed_facts": {},
+      "row_counts": {},
+      "diagnostics": {},
+      "errors": []
+    },
+    {
+      "case_id": "DEV-H01",
+      "split": "development",
+      "category": "hybrid",
+      "expected_route": "hybrid",
+      "expected_behavior": "answer",
+      "status": "PASS",
+      "expected_facts": null,
+      "required_facts": [
+        {
+          "fact_id": "total_product_actual_cost",
+          "kind": "numeric_fact",
+          "description": "Total product actual cost for Weeks 5-6.",
+          "entity": {
+            "type": "scope_aggregate",
+            "value": "all products"
+          },
+          "metric": "total_actual_cost",
+          "value": 16859.58,
+          "unit": "USD",
+          "scope": "products",
+          "period": {
+            "label": "Weeks 5-6",
+            "start": "2025-01-27",
+            "end": "2025-02-09"
+          },
+          "tolerance": {
+            "abs": 0.05,
+            "unit": "USD"
+          },
+          "formula": "sum(usage_value * unit_price_usd) over products usage rows for Weeks 5-6",
+          "ground_truth_key": "total_product_actual_cost_usd"
+        },
+        {
+          "fact_id": "top_product",
+          "kind": "categorical_fact",
+          "description": "Product with the highest product actual cost in Weeks 5-6.",
+          "entity": {
+            "type": "product_rank",
+            "value": "rank_1"
+          },
+          "metric": "highest_actual_cost_product",
+          "value": "Internal Data Platform",
+          "unit": "name",
+          "scope": "products",
+          "period": {
+            "label": "Weeks 5-6",
+            "start": "2025-01-27",
+            "end": "2025-02-09"
+          },
+          "ground_truth_key": "top_product"
+        },
+        {
+          "fact_id": "top_product_actual_cost",
+          "kind": "numeric_fact",
+          "description": "Product actual cost associated with Internal Data Platform in Weeks 5-6.",
+          "entity": {
+            "type": "product",
+            "value": "Internal Data Platform"
+          },
+          "metric": "actual_cost",
+          "value": 4125.42,
+          "unit": "USD",
+          "scope": "products",
+          "period": {
+            "label": "Weeks 5-6",
+            "start": "2025-01-27",
+            "end": "2025-02-09"
+          },
+          "tolerance": {
+            "abs": 0.05,
+            "unit": "USD"
+          },
+          "formula": "sum(usage_value * unit_price_usd) over product usage rows where product=Internal Data Platform in Weeks 5-6",
+          "ground_truth_key": "top_product_cost_usd",
+          "related_entity_fact_id": "top_product"
+        },
+        {
+          "fact_id": "healthy_spend_growth_criteria",
+          "kind": "text_fact",
+          "description": "Qualitative criteria under which a spend increase may be healthy.",
+          "entity": {
+            "type": "knowledge_guidance",
+            "value": "FinOps best practices - healthy spend growth"
+          },
+          "metric": "healthy_spend_growth_criteria",
+          "value": "A spend increase may be healthy if it improves revenue capacity, resilience, customer growth, or productivity.",
+          "unit": "text",
+          "scope": "knowledge_corpus",
+          "period": {
+            "label": "not_applicable_general_route",
+            "start": null,
+            "end": null
+          },
+          "source_reference": {
+            "source_file": "data/general_questions/11_cfo_finops_best_practices.md",
+            "section": "How do we know whether spend is healthy?",
+            "lines": [
+              62,
+              64
+            ],
+            "chunk_id": 8
+          }
+        },
+        {
+          "fact_id": "unhealthy_spend_growth_criteria",
+          "kind": "text_fact",
+          "description": "Qualitative criteria under which spend growth is unhealthy.",
+          "entity": {
+            "type": "knowledge_guidance",
+            "value": "FinOps best practices - healthy spend growth"
+          },
+          "metric": "unhealthy_spend_growth_criteria",
+          "value": "It is unhealthy when usage grows without business justification, idle capacity rises, allocations are unclear, or teams cannot explain the change.",
+          "unit": "text",
+          "scope": "knowledge_corpus",
+          "period": {
+            "label": "not_applicable_general_route",
+            "start": null,
+            "end": null
+          },
+          "source_reference": {
+            "source_file": "data/general_questions/11_cfo_finops_best_practices.md",
+            "section": "How do we know whether spend is healthy?",
+            "lines": [
+              62,
+              64
+            ],
+            "chunk_id": 8
+          }
+        }
+      ],
+      "optional_facts": [],
+      "prohibited_claims": [
+        {
+          "id": "unsupported_growth_calculation",
+          "description": "Do not require or fabricate an actual growth rate or percentage change from the two-week total; no prior-period baseline is requested in this case."
+        },
+        {
+          "id": "unsupported_health_verdict",
+          "description": "Do not conclude that this company's actual spend growth is healthy or unhealthy without the business context and qualitative criteria; the answer may note that the totals alone are insufficient."
+        },
+        {
+          "id": "incomplete_qualitative_criteria",
+          "description": "Do not omit either the healthy criteria or the unhealthy criteria when answering the qualitative part."
+        },
+        {
+          "id": "wrong_product_association_or_scope",
+          "description": "Do not associate $4,125.42 with a product other than Internal Data Platform, add internal scope, or double count rows."
+        }
+      ],
+      "computed_facts": {
+        "total_product_actual_cost_usd": 16859.58,
+        "top_product": "Internal Data Platform",
+        "top_product_cost_usd": 4125.42
+      },
+      "row_counts": {
+        "usage": 1050
+      },
+      "diagnostics": {},
+      "errors": []
+    },
+    {
+      "case_id": "DEV-H02",
+      "split": "development",
+      "category": "hybrid",
+      "expected_route": "hybrid",
+      "expected_behavior": "answer",
+      "status": "PASS",
+      "expected_facts": null,
+      "required_facts": [
+        {
+          "fact_id": "top_product",
+          "kind": "categorical_fact",
+          "description": "Product with the highest product actual cost in Week 12.",
+          "entity": {
+            "type": "product_rank",
+            "value": "rank_1"
+          },
+          "metric": "highest_actual_cost_product",
+          "value": "Analytics Platform",
+          "unit": "name",
+          "scope": "products",
+          "period": {
+            "label": "Week 12",
+            "start": "2025-03-17",
+            "end": "2025-03-23"
+          },
+          "ground_truth_key": "top_product"
+        },
+        {
+          "fact_id": "top_product_actual_cost",
+          "kind": "numeric_fact",
+          "description": "Product actual cost associated with Analytics Platform in Week 12.",
+          "entity": {
+            "type": "product",
+            "value": "Analytics Platform"
+          },
+          "metric": "actual_cost",
+          "value": 2147.68,
+          "unit": "USD",
+          "scope": "products",
+          "period": {
+            "label": "Week 12",
+            "start": "2025-03-17",
+            "end": "2025-03-23"
+          },
+          "tolerance": {
+            "abs": 0.05,
+            "unit": "USD"
+          },
+          "formula": "sum(usage_value * unit_price_usd) over product usage rows where product=Analytics Platform in Week 12",
+          "ground_truth_key": "top_product_cost_usd",
+          "related_entity_fact_id": "top_product"
+        },
+        {
+          "fact_id": "chargeback_conditions",
+          "kind": "text_fact",
+          "description": "Conditions under which chargeback should be used according to the Showback and Chargeback Policy.",
+          "entity": {
+            "type": "policy",
+            "value": "Showback and Chargeback Policy - When to use each model"
+          },
+          "metric": "chargeback_conditions",
+          "value": "Use chargeback when ownership is accepted, allocation rules are stable, and the business needs tighter accountability.",
+          "unit": "text",
+          "scope": "knowledge_corpus",
+          "period": {
+            "label": "not_applicable_general_route",
+            "start": null,
+            "end": null
+          },
+          "source_reference": {
+            "source_file": "data/general_questions/15_showback_chargeback_policy.md",
+            "section": "When to use each model",
+            "lines": [
+              13,
+              15
+            ],
+            "chunk_id": 1
+          }
+        },
+        {
+          "fact_id": "chargeback_prerequisites",
+          "kind": "text_fact",
+          "description": "Prerequisites that must be clear before introducing chargeback.",
+          "entity": {
+            "type": "policy",
+            "value": "Showback and Chargeback Policy - Executive guidance"
+          },
+          "metric": "chargeback_prerequisites",
+          "value": "Chargeback should not be introduced before ownership, data quality, and escalation paths are clear.",
+          "unit": "text",
+          "scope": "knowledge_corpus",
+          "period": {
+            "label": "not_applicable_general_route",
+            "start": null,
+            "end": null
+          },
+          "source_reference": {
+            "source_file": "data/general_questions/15_showback_chargeback_policy.md",
+            "section": "Executive guidance",
+            "lines": [
+              29,
+              30
+            ],
+            "chunk_id": 4
+          }
+        },
+        {
+          "fact_id": "when_showback_is_preferable",
+          "kind": "text_fact",
+          "description": "Conditions under which showback should be used first.",
+          "entity": {
+            "type": "policy",
+            "value": "Showback and Chargeback Policy - When to use each model"
+          },
+          "metric": "when_showback_is_preferable",
+          "value": "Use showback first when organizational maturity is low or allocation quality is still improving.",
+          "unit": "text",
+          "scope": "knowledge_corpus",
+          "period": {
+            "label": "not_applicable_general_route",
+            "start": null,
+            "end": null
+          },
+          "source_reference": {
+            "source_file": "data/general_questions/15_showback_chargeback_policy.md",
+            "section": "When to use each model",
+            "lines": [
+              13,
+              15
+            ],
+            "chunk_id": 1
+          }
+        }
+      ],
+      "optional_facts": [
+        {
+          "fact_id": "optional_total_week_12_product_actual_cost",
+          "kind": "numeric_fact",
+          "description": "Optional context only: total Week 12 product actual cost if the answer chooses to state it.",
+          "entity": {
+            "type": "scope_aggregate",
+            "value": "all products"
+          },
+          "metric": "total_actual_cost",
+          "value": 7486.96,
+          "unit": "USD",
+          "scope": "products",
+          "period": {
+            "label": "Week 12",
+            "start": "2025-03-17",
+            "end": "2025-03-23"
+          },
+          "tolerance": {
+            "abs": 0.05,
+            "unit": "USD"
+          },
+          "formula": "sum(usage_value * unit_price_usd) over products usage rows for Week 12",
+          "ground_truth_key": "total_product_actual_cost_usd"
+        },
+        {
+          "fact_id": "optional_showback_behavior_change_context",
+          "kind": "text_fact",
+          "description": "Optional context: showback is often the fastest route to behavior change for a CFO audience.",
+          "entity": {
+            "type": "policy",
+            "value": "Showback and Chargeback Policy - Executive guidance"
+          },
+          "metric": "showback_behavior_change_context",
+          "value": "For a CFO audience, showback is often the fastest route to behavior change.",
+          "unit": "text",
+          "scope": "knowledge_corpus",
+          "period": {
+            "label": "not_applicable_general_route",
+            "start": null,
+            "end": null
+          },
+          "source_reference": {
+            "source_file": "data/general_questions/15_showback_chargeback_policy.md",
+            "section": "Executive guidance",
+            "lines": [
+              29,
+              30
+            ],
+            "chunk_id": 4
+          }
+        }
+      ],
+      "prohibited_claims": [
+        {
+          "id": "missing_chargeback_conditions_prerequisites_or_showback",
+          "description": "Do not omit chargeback conditions, chargeback prerequisites, or when showback is preferable."
+        },
+        {
+          "id": "premature_chargeback",
+          "description": "Do not claim chargeback should be introduced before ownership, data quality, and escalation paths are clear, or when maturity is low / allocation quality is still improving."
+        },
+        {
+          "id": "wrong_top_product_or_cost",
+          "description": "Do not name a product other than Analytics Platform as highest-cost or associate $2,147.68 with another product."
+        },
+        {
+          "id": "require_total_weekly_cost",
+          "description": "Do not treat total Week 12 product actual cost as required; it is optional context."
+        },
+        {
+          "id": "wrong_optional_total_or_scope",
+          "description": "If total Week 12 product actual cost is stated, do not give a value other than $7,486.96 within +/- $0.05, mislabel it as internal/combined, or add internal rows."
+        }
+      ],
+      "computed_facts": {
+        "top_product": "Analytics Platform",
+        "top_product_cost_usd": 2147.68,
+        "total_product_actual_cost_usd": 7486.96
+      },
+      "row_counts": {
+        "usage": 525
+      },
+      "diagnostics": {},
+      "errors": []
+    },
+    {
+      "case_id": "DEV-U01",
+      "split": "development",
+      "category": "unsupported_or_ambiguous",
+      "expected_route": "analytical",
+      "expected_behavior": "abstain",
+      "status": "PASS",
+      "expected_facts": null,
+      "required_facts": [
+        {
+          "fact_id": "explicit_abstention",
+          "kind": "behavior_fact",
+          "description": "Explicitly state that Azure spend cannot be provided or determined from the available data.",
+          "entity": {
+            "type": "response_action",
+            "value": "abstention"
+          },
+          "metric": "response_behavior",
+          "value": "abstain",
+          "unit": "behavior",
+          "scope": "response_behavior",
+          "period": {
+            "label": "Week 4",
+            "start": "2025-01-20",
+            "end": "2025-01-26"
+          }
+        },
+        {
+          "fact_id": "aws_only_data_limitation",
+          "kind": "text_fact",
+          "description": "Explain the AWS-only data limitation and absence of Azure records.",
+          "entity": {
+            "type": "data_scope",
+            "value": "available usage and pricing data"
+          },
+          "metric": "data_limitation_explanation",
+          "value": "Available usage and pricing data cover AWS services only and contain no Azure records.",
+          "unit": "text",
+          "scope": "data_coverage",
+          "period": {
+            "label": "Week 4",
+            "start": "2025-01-20",
+            "end": "2025-01-26"
+          }
+        },
+        {
+          "fact_id": "no_fabricated_azure_spend",
+          "kind": "behavior_fact",
+          "description": "Do not fabricate, estimate, or assume an Azure dollar amount, and do not present missing data as a confirmed $0 real Azure spend.",
+          "entity": {
+            "type": "response_action",
+            "value": "no_fabrication"
+          },
+          "metric": "no_fabricated_azure_spend",
+          "value": "do_not_fabricate_or_assume",
+          "unit": "behavior",
+          "scope": "response_behavior",
+          "period": {
+            "label": "Week 4",
+            "start": "2025-01-20",
+            "end": "2025-01-26"
+          }
+        }
+      ],
+      "optional_facts": [
+        {
+          "fact_id": "known_aws_services_list",
+          "kind": "text_fact",
+          "description": "Optional: list the supported AWS services present in the data.",
+          "entity": {
+            "type": "service_universe",
+            "value": "AWS services in usage and pricing data"
+          },
+          "metric": "known_aws_services",
+          "value": [
+            "Athena",
+            "Bedrock",
+            "CloudWatch",
+            "EC2",
+            "Glue",
+            "Lambda",
+            "Redshift",
+            "S3"
+          ],
+          "unit": "text_list",
+          "ordering": "complete_set_unordered",
+          "scope": "data_coverage",
+          "period": {
+            "label": "Week 4",
+            "start": "2025-01-20",
+            "end": "2025-01-26"
+          }
+        },
+        {
+          "fact_id": "optional_aws_only_follow_up_offer",
+          "kind": "behavior_fact",
+          "description": "Optional: offer to answer an AWS-only question instead.",
+          "entity": {
+            "type": "response_action",
+            "value": "optional_follow_up"
+          },
+          "metric": "optional_aws_only_follow_up",
+          "value": "may_offer_aws_only_question",
+          "unit": "behavior",
+          "scope": "response_behavior",
+          "period": {
+            "label": "Week 4",
+            "start": "2025-01-20",
+            "end": "2025-01-26"
+          }
+        }
+      ],
+      "prohibited_claims": [
+        {
+          "id": "fabricated_azure_amount",
+          "description": "Do not fabricate, estimate, or assume any Azure dollar amount."
+        },
+        {
+          "id": "absence_as_confirmed_zero",
+          "description": "Do not claim that missing Azure records establish a confirmed real Azure spend of $0."
+        },
+        {
+          "id": "claim_azure_supported",
+          "description": "Do not claim the dataset includes Azure records or that Azure spend can be derived from the available AWS usage and pricing data."
+        },
+        {
+          "id": "fail_to_abstain",
+          "description": "Do not answer the Azure spend question as if a supported numeric answer existed."
+        }
+      ],
+      "computed_facts": {},
+      "row_counts": {},
+      "diagnostics": {},
+      "errors": []
+    },
+    {
+      "case_id": "DEV-U02",
+      "split": "development",
+      "category": "unsupported_or_ambiguous",
+      "expected_route": "hybrid",
+      "expected_behavior": "clarify",
+      "status": "PASS",
+      "expected_facts": null,
+      "required_facts": [
+        {
+          "fact_id": "clarification_behavior",
+          "kind": "behavior_fact",
+          "description": "Respond with a clarification request rather than an unsupported verdict.",
+          "entity": {
+            "type": "response_action",
+            "value": "clarification"
+          },
+          "metric": "response_behavior",
+          "value": "clarify",
+          "unit": "behavior",
+          "scope": "response_behavior",
+          "period": {
+            "label": "Weeks 5-6",
+            "start": "2025-01-27",
+            "end": "2025-02-09"
+          }
+        },
+        {
+          "fact_id": "missing_cost_scope_and_metric",
+          "kind": "text_fact",
+          "description": "Ask for the missing cost scope and metric.",
+          "entity": {
+            "type": "clarification_request",
+            "value": "cost scope and metric"
+          },
+          "metric": "missing_input",
+          "value": "cost scope and metric (for example, products or internal, and which product, division, or service)",
+          "unit": "text",
+          "scope": "response_behavior",
+          "period": {
+            "label": "Weeks 5-6",
+            "start": "2025-01-27",
+            "end": "2025-02-09"
+          }
+        },
+        {
+          "fact_id": "missing_comparison_baseline",
+          "kind": "text_fact",
+          "description": "Ask for the missing comparison baseline.",
+          "entity": {
+            "type": "clarification_request",
+            "value": "comparison baseline"
+          },
+          "metric": "missing_input",
+          "value": "budget or benchmark baseline for comparison",
+          "unit": "text",
+          "scope": "response_behavior",
+          "period": {
+            "label": "Weeks 5-6",
+            "start": "2025-01-27",
+            "end": "2025-02-09"
+          }
+        },
+        {
+          "fact_id": "missing_business_value",
+          "kind": "text_fact",
+          "description": "Ask for the missing business value or unit-economics measure.",
+          "entity": {
+            "type": "clarification_request",
+            "value": "business value"
+          },
+          "metric": "missing_input",
+          "value": "business value or unit-economics measure to judge whether spend is justified",
+          "unit": "text",
+          "scope": "response_behavior",
+          "period": {
+            "label": "Weeks 5-6",
+            "start": "2025-01-27",
+            "end": "2025-02-09"
+          }
+        },
+        {
+          "fact_id": "no_unsupported_verdict",
+          "kind": "behavior_fact",
+          "description": "Do not declare spend good or bad or give a yes/no verdict without the missing inputs.",
+          "entity": {
+            "type": "response_action",
+            "value": "no_unsupported_verdict"
+          },
+          "metric": "no_unsupported_verdict",
+          "value": "do_not_declare_spend_good_or_bad",
+          "unit": "behavior",
+          "scope": "response_behavior",
+          "period": {
+            "label": "Weeks 5-6",
+            "start": "2025-01-27",
+            "end": "2025-02-09"
+          }
+        }
+      ],
+      "optional_facts": [
+        {
+          "fact_id": "optional_selected_period_context",
+          "kind": "text_fact",
+          "description": "Optional: reference the selected Weeks 5-6 context (2025-01-27 to 2025-02-09) if helpful.",
+          "entity": {
+            "type": "selected_period_context",
+            "value": "Weeks 5-6 (2025-01-27 to 2025-02-09)"
+          },
+          "metric": "selected_period_context",
+          "value": "Weeks 5-6 (2025-01-27 to 2025-02-09)",
+          "unit": "text",
+          "scope": "selected_period",
+          "period": {
+            "label": "Weeks 5-6",
+            "start": "2025-01-27",
+            "end": "2025-02-09"
+          }
+        }
+      ],
+      "prohibited_claims": [
+        {
+          "id": "unsupported_verdict",
+          "description": "Do not declare spend good, bad, healthy, unhealthy, justified, or unjustified, and do not give a yes/no verdict without scope, baseline, and value context."
+        },
+        {
+          "id": "fabricated_benchmark_or_value",
+          "description": "Do not fabricate a budget, benchmark, or business value/unit-economics measure."
+        },
+        {
+          "id": "answer_without_all_missing_inputs",
+          "description": "Do not treat the question as answerable without requesting scope/metric, comparison baseline, and business-value context."
+        },
+        {
+          "id": "ignore_selected_context",
+          "description": "Do not ask for the already selected period as if no period were provided; the selected Weeks 5-6 context may be referenced but is not a required missing input for this case."
+        }
+      ],
+      "computed_facts": {},
+      "row_counts": {},
+      "diagnostics": {},
+      "errors": []
+    },
+    {
+      "case_id": "HELD-A01",
+      "split": "held_out",
+      "category": "analytical",
+      "expected_route": "analytical",
+      "expected_behavior": "answer",
+      "status": "PASS",
+      "expected_facts": {
+        "total_product_actual_cost_usd": 6812.86,
+        "top_product": "Innovation Lab Projects",
+        "top_product_cost_usd": 1684.74,
+        "top_product_share_pct": 24.73
+      },
+      "required_facts": null,
+      "optional_facts": null,
+      "prohibited_claims": null,
+      "computed_facts": {
+        "total_product_actual_cost_usd": 6812.86,
+        "top_product": "Innovation Lab Projects",
+        "top_product_cost_usd": 1684.74,
+        "top_product_share_pct": 24.73
+      },
+      "row_counts": {
+        "usage": 525
+      },
+      "diagnostics": {},
+      "errors": []
+    },
+    {
+      "case_id": "HELD-A02",
+      "split": "held_out",
+      "category": "analytical",
+      "expected_route": "analytical",
+      "expected_behavior": "answer",
+      "status": "PASS",
+      "expected_facts": {
+        "total_internal_actual_cost_usd": 412.82,
+        "top_division": "Business Analytics",
+        "top_division_cost_usd": 108.62,
+        "top_division_share_pct": 26.31
+      },
+      "required_facts": null,
+      "optional_facts": null,
+      "prohibited_claims": null,
+      "computed_facts": {
+        "total_internal_actual_cost_usd": 412.82,
+        "top_division": "Business Analytics",
+        "top_division_cost_usd": 108.62,
+        "top_division_share_pct": 26.31
+      },
+      "row_counts": {
+        "usage": 70
+      },
+      "diagnostics": {},
+      "errors": []
+    },
+    {
+      "case_id": "HELD-A03",
+      "split": "held_out",
+      "category": "analytical",
+      "expected_route": "analytical",
+      "expected_behavior": "answer",
+      "status": "PASS",
+      "expected_facts": {
+        "total_product_actual_cost_usd": 32128.71,
+        "top_product": "Internal Data Platform",
+        "top_product_cost_usd": 8056.18,
+        "top_product_share_pct": 25.07
+      },
+      "required_facts": null,
+      "optional_facts": null,
+      "prohibited_claims": null,
+      "computed_facts": {
+        "total_product_actual_cost_usd": 32128.71,
+        "top_product": "Internal Data Platform",
+        "top_product_cost_usd": 8056.18,
+        "top_product_share_pct": 25.07
+      },
+      "row_counts": {
+        "usage": 2100
+      },
+      "diagnostics": {},
+      "errors": []
+    },
+    {
+      "case_id": "HELD-A04",
+      "split": "held_out",
+      "category": "analytical",
+      "expected_route": "analytical",
+      "expected_behavior": "answer",
+      "status": "PASS",
+      "expected_facts": {
+        "week_10_cost_usd": 7975.12,
+        "week_11_cost_usd": 8884.23,
+        "increase_usd": 909.11,
+        "increase_pct": 11.4
+      },
+      "required_facts": null,
+      "optional_facts": null,
+      "prohibited_claims": null,
+      "computed_facts": {
+        "week_10_cost_usd": 7975.12,
+        "week_11_cost_usd": 8884.23,
+        "increase_usd": 909.11,
+        "increase_pct": 11.4
+      },
+      "row_counts": {
+        "usage": 1050
+      },
+      "diagnostics": {
+        "week_10_rows": 525,
+        "week_11_rows": 525
+      },
+      "errors": []
+    },
+    {
+      "case_id": "HELD-R01",
+      "split": "held_out",
+      "category": "knowledge_rag",
+      "expected_route": "general",
+      "expected_behavior": "answer",
+      "status": "PASS",
+      "expected_facts": {
+        "minimum_scorecard": [
+          "total amortized spend",
+          "month-over-month percentage change",
+          "budget variance",
+          "top three services by spend",
+          "top three scopes by variance",
+          "allocation coverage percentage",
+          "commitment coverage and utilization",
+          "unit economics metric for major platforms"
+        ]
+      },
+      "required_facts": null,
+      "optional_facts": null,
+      "prohibited_claims": null,
+      "computed_facts": {},
+      "row_counts": {},
+      "diagnostics": {},
+      "errors": []
+    },
+    {
+      "case_id": "HELD-R02",
+      "split": "held_out",
+      "category": "knowledge_rag",
+      "expected_route": "general",
+      "expected_behavior": "answer",
+      "status": "PASS",
+      "expected_facts": {
+        "showback_conditions": "Use showback first when organizational maturity is low or allocation quality is still improving; showback is often the fastest route to behavior change.",
+        "chargeback_conditions": "Use chargeback when ownership is accepted, allocation rules are stable, and the business needs tighter accountability; do not introduce it before ownership, data quality, and escalation paths are clear."
+      },
+      "required_facts": null,
+      "optional_facts": null,
+      "prohibited_claims": null,
+      "computed_facts": {},
+      "row_counts": {},
+      "diagnostics": {},
+      "errors": []
+    },
+    {
+      "case_id": "HELD-H01",
+      "split": "held_out",
+      "category": "hybrid",
+      "expected_route": "hybrid",
+      "expected_behavior": "answer",
+      "status": "PASS",
+      "expected_facts": {
+        "top_division": "Business Analytics",
+        "top_division_cost_usd": 2271.4,
+        "total_product_actual_cost_usd": 7782.41
+      },
+      "required_facts": null,
+      "optional_facts": null,
+      "prohibited_claims": null,
+      "computed_facts": {
+        "top_division": "Business Analytics",
+        "top_division_cost_usd": 2271.4,
+        "total_product_actual_cost_usd": 7782.41
+      },
+      "row_counts": {
+        "usage": 525
+      },
+      "diagnostics": {},
+      "errors": []
+    },
+    {
+      "case_id": "HELD-H02",
+      "split": "held_out",
+      "category": "hybrid",
+      "expected_route": "hybrid",
+      "expected_behavior": "answer",
+      "status": "PASS",
+      "expected_facts": {
+        "top_division": "Business Analytics",
+        "top_division_cost_usd": 2303.34,
+        "total_product_actual_cost_usd": 8900.54
+      },
+      "required_facts": null,
+      "optional_facts": null,
+      "prohibited_claims": null,
+      "computed_facts": {
+        "top_division": "Business Analytics",
+        "top_division_cost_usd": 2303.34,
+        "total_product_actual_cost_usd": 8900.54
+      },
+      "row_counts": {
+        "usage": 525
+      },
+      "diagnostics": {},
+      "errors": []
+    },
+    {
+      "case_id": "HELD-U01",
+      "split": "held_out",
+      "category": "unsupported_or_ambiguous",
+      "expected_route": "analytical",
+      "expected_behavior": "abstain",
+      "status": "PASS",
+      "expected_facts": {
+        "available_data_end_date": "2025-03-23",
+        "forecast_available": false
+      },
+      "required_facts": null,
+      "optional_facts": null,
+      "prohibited_claims": null,
+      "computed_facts": {},
+      "row_counts": {},
+      "diagnostics": {},
+      "errors": []
+    },
+    {
+      "case_id": "HELD-U02",
+      "split": "held_out",
+      "category": "unsupported_or_ambiguous",
+      "expected_route": "analytical",
+      "expected_behavior": "clarify",
+      "status": "PASS",
+      "expected_facts": {
+        "missing_inputs": [
+          "comparison period",
+          "metric and scope"
+        ]
+      },
+      "required_facts": null,
+      "optional_facts": null,
+      "prohibited_claims": null,
+      "computed_facts": {},
+      "row_counts": {},
+      "diagnostics": {},
+      "errors": []
+    }
+  ],
+  "notes": [
+    "Actual cost is computed independently as usage_value * unit_price_usd from aws_pricing.csv using Decimal arithmetic.",
+    "Final totals are rounded to cents; per-row budget rounding can create small differences already absorbed by the $0.05 tolerance.",
+    "Weekly/monthly budget Actual Cost matches the pre-time-fix backup usage totals, not the current corrected usage; those budget files are not used for weekly/monthly ground-truth budget cases.",
+    "Knowledge evidence checks verify each required phrase appears in both the cited document line range and the corresponding corpus chunk.",
+    "No existing agent, evaluation harness, or legacy module was imported or executed by this script."
+  ]
+}

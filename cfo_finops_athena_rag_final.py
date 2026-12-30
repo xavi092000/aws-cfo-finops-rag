@@ -807,12 +807,27 @@ def normalize_text(text: str) -> str:
 
 
 
-def detect_metric(question: str) -> str:
-    q = question.lower()
+def has_budget_variance_context(question: str) -> bool:
+    q = normalize_text(question)
+    return any(term in q for term in (
+        "variance",
+        "over budget",
+        "under budget",
+        "overage",
+        "overspend",
+        "underspend",
+    ))
 
-    if "variance %" in q or "variance percent" in q or "percentage" in q or "percent" in q:
-        return "Variance %"
-    if "variance" in q or "over budget" in q or "under budget" in q:
+
+def detect_metric(question: str) -> str:
+    q = normalize_text(question)
+
+    percentage_requested = any(
+        term in q for term in ("percentage", "percent", "%")
+    )
+    if has_budget_variance_context(question):
+        if percentage_requested:
+            return "Variance %"
         return "Variance"
     if "budget" in q and "actual" not in q and "cost" not in q and "spend" not in q:
         return "Allocated Budget"
@@ -1004,6 +1019,41 @@ def detect_dimension(question: str) -> str:
         return "Month"
 
     return "Dataset"
+
+
+def parse_analytical_intent(question: str) -> Dict[str, Any]:
+    """Separate financial scope, metric, grouping dimension and operations."""
+    q = normalize_text(question)
+    metric = detect_metric(question)
+    dimension = detect_dimension(question).lower()
+    scope = get_requested_scope(question)
+
+    share_requested = (
+        not has_budget_variance_context(question)
+        and metric == "Actual Cost"
+        and any(term in q for term in (
+            "percentage", "percent", "%", "share", "proportion", "fraction"
+        ))
+        and any(term in q for term in (
+            " of ", "share", "proportion", "fraction", "represent", "account", "%"
+        ))
+    )
+    total_requested = bool(
+        re.search(r"\b(total|overall|aggregate|aggregated)\b", q)
+    )
+    ranking_requested = any(term in q for term in (
+        "highest", "lowest", "most", "least", "top", "bottom",
+        "largest", "smallest", "biggest", "greatest",
+    ))
+
+    return {
+        "scope": scope,
+        "metric": metric,
+        "dimension": dimension,
+        "share": share_requested,
+        "total": total_requested,
+        "ranking": ranking_requested,
+    }
 
 
 def filter_question_scope(df: pd.DataFrame, question: str) -> pd.DataFrame:
@@ -1337,7 +1387,15 @@ def answer_top_bottom_question(
 
 
 
-def get_base_dataset(dimension, product_df, division_df):
+def get_base_dataset(dimension, product_df, division_df, scope=None):
+    dimension = str(dimension).lower()
+
+    if scope == "products" and dimension in {"service", "product", "division"}:
+        return product_df.copy()
+
+    if scope == "division" and dimension in {"service", "product", "division"}:
+        return division_df.copy()
+
     if dimension == "service":
         return division_df.copy()
 
@@ -1348,6 +1406,12 @@ def get_base_dataset(dimension, product_df, division_df):
         return division_df.copy()
     
     return combine_filtered_data(product_df, division_df)
+
+
+def get_scope_dataset(scope, product_df, division_df):
+    if scope == "division":
+        return division_df.copy()
+    return product_df.copy()
 
 
 def standardize_columns(df):
@@ -1370,6 +1434,95 @@ def standardize_columns(df):
     return df
 
 
+def answer_share_of_total_question(
+    df: pd.DataFrame,
+    question: str,
+    metric: str,
+    dimension: str,
+    scope: str,
+    include_total: bool,
+) -> Optional[str]:
+    dim_col_map = {
+        "service": "Service",
+        "product": "Product",
+        "division": "Division",
+    }
+    dim_col = dim_col_map.get(dimension)
+    if dim_col is None or metric != "Actual Cost":
+        return None
+
+    working = standardize_columns(df)
+    if dim_col not in working.columns:
+        return (
+            f"I found the requested analytical scope, but the dimension '{dim_col}' "
+            f"is not available in the current dataset."
+        )
+
+    working = working[
+        working[dim_col].astype(str) != "DATA_NOT_AVAILABLE"
+    ].copy()
+    if working.empty:
+        return (
+            f"I found the requested analytical scope, but no valid '{dim_col}' "
+            f"data is available for the selected period."
+        )
+
+    total = float(working[metric].sum())
+    if total == 0:
+        return "Cannot compute cost share because the total actual cost is zero."
+
+    q = normalize_text(question)
+    ascending = (
+        any(term in q for term in ("lowest", "bottom", "least", "smallest"))
+        and not any(term in q for term in ("highest", "top", "most", "largest"))
+    )
+    grouped = working.groupby(dim_col, as_index=False)[metric].sum()
+    ranked = grouped.sort_values(metric, ascending=ascending).head(
+        extract_top_n(question, default=1)
+    )
+    if ranked.empty:
+        return f"No valid '{dim_col}' values are available for the selected period."
+
+    total_label = {
+        "products": "total product actual cost",
+        "division": "total internal actual cost",
+    }.get(scope, "total actual cost")
+    dimension_label = {
+        "service": "service",
+        "product": "product",
+        "division": "division",
+    }[dimension]
+    order_label = "lowest-cost" if ascending else "highest-cost"
+    lines = []
+    if include_total:
+        lines.append(
+            f"During the selected period, {total_label} was "
+            f"{format_currency(total)}."
+        )
+
+    if len(ranked) == 1:
+        row = ranked.iloc[0]
+        share = float(row[metric]) / total * 100.0
+        lines.append(
+            f"The {order_label} {dimension_label} during the selected period "
+            f"was {row[dim_col]} at {format_currency(float(row[metric]))}, "
+            f"representing {format_percent(share)} of {total_label}."
+        )
+    else:
+        lines.append(
+            f"The top {len(ranked)} {order_label} {dimension_label}s during "
+            f"the selected period were:"
+        )
+        for _, row in ranked.iterrows():
+            share = float(row[metric]) / total * 100.0
+            lines.append(
+                f"- {row[dim_col]}: {format_currency(float(row[metric]))} "
+                f"({format_percent(share)} of {total_label})"
+            )
+
+    return "\n".join(lines)
+
+
 def answer_analytical_question(
     question: str,
     product_filtered: pd.DataFrame,
@@ -1378,9 +1531,16 @@ def answer_analytical_question(
     division_daily_spend: Optional[pd.DataFrame] = None,
 ) -> str:
     q = question.lower()
-    metric = detect_metric(question)
-    dimension = detect_dimension(question).lower()
-    base_df = get_base_dataset(dimension, product_filtered, division_filtered)
+    intent = parse_analytical_intent(question)
+    scope = intent["scope"]
+    metric = intent["metric"]
+    dimension = intent["dimension"]
+    base_df = get_base_dataset(
+        dimension,
+        product_filtered,
+        division_filtered,
+        scope=scope,
+    )
 
     if base_df is None or base_df.empty:
         return "No data available for the selected period."
@@ -1403,10 +1563,37 @@ def answer_analytical_question(
             f"resulting in a variance of {format_currency(variance, force_sign=True)}."
     )
 
-    total_scope = standardize_columns(product_filtered.copy())
+    total_scope = standardize_columns(
+        get_scope_dataset(scope, product_filtered, division_filtered)
+    )
 
     if "Variance" not in total_scope.columns and "Actual Cost" in total_scope.columns and "Allocated Budget" in total_scope.columns:
         total_scope["Variance"] = total_scope["Actual Cost"] - total_scope["Allocated Budget"]
+
+    if intent["share"]:
+        share_answer = answer_share_of_total_question(
+            base_df,
+            question,
+            metric,
+            dimension,
+            scope,
+            include_total=intent["total"],
+        )
+        if share_answer is not None:
+            return share_answer
+
+    if (
+        intent["total"]
+        and not intent["ranking"]
+        and metric == "Actual Cost"
+        and scope == "products"
+        and dimension != "dataset"
+    ):
+        total_actual = float(total_scope["Actual Cost"].sum())
+        return (
+            f"During the selected period, total product actual cost was "
+            f"{format_currency(total_actual)}."
+        )
 
     if "most important numerical insight" in q:
         actual = float(total_scope["Actual Cost"].sum())

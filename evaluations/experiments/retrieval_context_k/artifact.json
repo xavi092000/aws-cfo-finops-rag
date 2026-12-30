@@ -1,0 +1,805 @@
+{
+  "artifact_kind": "retrieval_context_k",
+  "generated_at": "2026-12-23T03:05:46+00:00",
+  "dataset_file": "evaluations\\golden_dataset_v1_1.json",
+  "dataset_sha256": "48fcdf262c4bce3fd66fdeed2a33644c732803e0950a6b65eb0cc436e88723c9",
+  "chunks_file": "data\\chunks_general_questions.json",
+  "chunks_sha256": "2fdf1a7f924c872df923041869d8c71456d3ffb28a8aaa4dc4fc2d9efc3b214c",
+  "config": {
+    "bm25_top_k": 5,
+    "semantic_top_k": 5,
+    "final_context_k": [
+      3,
+      4,
+      5,
+      6
+    ],
+    "bm25_engine": "rank_bm25.BM25Okapi",
+    "bm25_tokenization": "text.lower().split()",
+    "embedding_model": "all-MiniLM-L6-v2",
+    "reranker_model": "cross-encoder/ms-marco-MiniLM-L-6-v2",
+    "fusion": "semantic-first rank union, cross-encoder rerank",
+    "timed_after_warmup": true
+  },
+  "cases": [
+    {
+      "case_id": "DEV-R01",
+      "query": "According to the company's AWS Cost Allocation Policy, what allocation hierarchy should be used for cloud costs, which situations are permitted exceptions for temporary unallocated costs, and by when must temporary unallocated costs be remediated?",
+      "candidate_count": 7,
+      "reranked_count": 7
+    },
+    {
+      "case_id": "DEV-R02",
+      "query": "Under the company's FinOps governance operating model, what are the six minimum policies that should be defined, and what tagging requirements does the tagging policy specify?",
+      "candidate_count": 9,
+      "reranked_count": 9
+    },
+    {
+      "case_id": "DEV-H01",
+      "query": "For Weeks 5 and 6, what was total product actual cost, and which product had the highest product actual cost with its cost? Separately, what qualitative criteria indicate whether spend growth is healthy or unhealthy?",
+      "candidate_count": 9,
+      "reranked_count": 9
+    },
+    {
+      "case_id": "DEV-H02",
+      "query": "In Week 12, which product had the highest product actual cost and what was its cost? Under the company's Showback and Chargeback Policy, what conditions must be met before charging that product's costs back to the business, what prerequisites must be clear before chargeback, and when is showback preferable?",
+      "candidate_count": 8,
+      "reranked_count": 8
+    }
+  ],
+  "stage_results": [
+    {
+      "stage": "bm25",
+      "case_id": "DEV-R01",
+      "items": [
+        {
+          "doc_id": "10",
+          "rank": 1,
+          "score": 29.94735962951204,
+          "corpus_index": 10,
+          "chunk_id": 3
+        },
+        {
+          "doc_id": "44",
+          "rank": 2,
+          "score": 27.14579689071038,
+          "corpus_index": 44,
+          "chunk_id": 2
+        },
+        {
+          "doc_id": "8",
+          "rank": 3,
+          "score": 20.949464196212112,
+          "corpus_index": 8,
+          "chunk_id": 1
+        },
+        {
+          "doc_id": "6",
+          "rank": 4,
+          "score": 15.148801115046881,
+          "corpus_index": 6,
+          "chunk_id": 1
+        },
+        {
+          "doc_id": "2",
+          "rank": 5,
+          "score": 14.987233087390262,
+          "corpus_index": 2,
+          "chunk_id": 3
+        }
+      ],
+      "params": {
+        "top_k": 5
+      }
+    },
+    {
+      "stage": "semantic",
+      "case_id": "DEV-R01",
+      "items": [
+        {
+          "doc_id": "8",
+          "rank": 1,
+          "score": 0.6452875137329102,
+          "corpus_index": 8,
+          "chunk_id": 1
+        },
+        {
+          "doc_id": "12",
+          "rank": 2,
+          "score": 0.6260871887207031,
+          "corpus_index": 12,
+          "chunk_id": 5
+        },
+        {
+          "doc_id": "44",
+          "rank": 3,
+          "score": 0.5588811635971069,
+          "corpus_index": 44,
+          "chunk_id": 2
+        },
+        {
+          "doc_id": "26",
+          "rank": 4,
+          "score": 0.5309525728225708,
+          "corpus_index": 26,
+          "chunk_id": 13
+        },
+        {
+          "doc_id": "2",
+          "rank": 5,
+          "score": 0.4793566167354584,
+          "corpus_index": 2,
+          "chunk_id": 3
+        }
+      ],
+      "params": {
+        "top_k": 5,
+        "normalize_embeddings": true
+      }
+    },
+    {
+      "stage": "reranking",
+      "case_id": "DEV-R01",
+      "items": [
+        {
+          "doc_id": "8",
+          "rank": 1,
+          "score": 1.3781485557556152,
+          "corpus_index": 8,
+          "chunk_id": 1
+        },
+        {
+          "doc_id": "12",
+          "rank": 2,
+          "score": 1.0641164779663086,
+          "corpus_index": 12,
+          "chunk_id": 5
+        },
+        {
+          "doc_id": "44",
+          "rank": 3,
+          "score": -0.31295710802078247,
+          "corpus_index": 44,
+          "chunk_id": 2
+        },
+        {
+          "doc_id": "10",
+          "rank": 4,
+          "score": -2.8332135677337646,
+          "corpus_index": 10,
+          "chunk_id": 3
+        },
+        {
+          "doc_id": "2",
+          "rank": 5,
+          "score": -4.6753997802734375,
+          "corpus_index": 2,
+          "chunk_id": 3
+        },
+        {
+          "doc_id": "26",
+          "rank": 6,
+          "score": -5.569581985473633,
+          "corpus_index": 26,
+          "chunk_id": 13
+        },
+        {
+          "doc_id": "6",
+          "rank": 7,
+          "score": -8.548137664794922,
+          "corpus_index": 6,
+          "chunk_id": 1
+        }
+      ],
+      "params": {
+        "candidates": 7,
+        "fusion": "semantic_first_rank_union"
+      }
+    },
+    {
+      "stage": "bm25",
+      "case_id": "DEV-R02",
+      "items": [
+        {
+          "doc_id": "6",
+          "rank": 1,
+          "score": 17.42925712790656,
+          "corpus_index": 6,
+          "chunk_id": 1
+        },
+        {
+          "doc_id": "31",
+          "rank": 2,
+          "score": 14.985018148445107,
+          "corpus_index": 31,
+          "chunk_id": 5
+        },
+        {
+          "doc_id": "14",
+          "rank": 3,
+          "score": 13.222184987069925,
+          "corpus_index": 14,
+          "chunk_id": 1
+        },
+        {
+          "doc_id": "48",
+          "rank": 4,
+          "score": 12.8893800330245,
+          "corpus_index": 48,
+          "chunk_id": 2
+        },
+        {
+          "doc_id": "32",
+          "rank": 5,
+          "score": 12.228764822713188,
+          "corpus_index": 32,
+          "chunk_id": 6
+        }
+      ],
+      "params": {
+        "top_k": 5
+      }
+    },
+    {
+      "stage": "semantic",
+      "case_id": "DEV-R02",
+      "items": [
+        {
+          "doc_id": "31",
+          "rank": 1,
+          "score": 0.6798033118247986,
+          "corpus_index": 31,
+          "chunk_id": 5
+        },
+        {
+          "doc_id": "54",
+          "rank": 2,
+          "score": 0.6255378127098083,
+          "corpus_index": 54,
+          "chunk_id": 4
+        },
+        {
+          "doc_id": "25",
+          "rank": 3,
+          "score": 0.6079822778701782,
+          "corpus_index": 25,
+          "chunk_id": 12
+        },
+        {
+          "doc_id": "5",
+          "rank": 4,
+          "score": 0.5908510684967041,
+          "corpus_index": 5,
+          "chunk_id": 1
+        },
+        {
+          "doc_id": "2",
+          "rank": 5,
+          "score": 0.5849964618682861,
+          "corpus_index": 2,
+          "chunk_id": 3
+        }
+      ],
+      "params": {
+        "top_k": 5,
+        "normalize_embeddings": true
+      }
+    },
+    {
+      "stage": "reranking",
+      "case_id": "DEV-R02",
+      "items": [
+        {
+          "doc_id": "31",
+          "rank": 1,
+          "score": -0.3330443203449249,
+          "corpus_index": 31,
+          "chunk_id": 5
+        },
+        {
+          "doc_id": "2",
+          "rank": 2,
+          "score": -2.7292816638946533,
+          "corpus_index": 2,
+          "chunk_id": 3
+        },
+        {
+          "doc_id": "5",
+          "rank": 3,
+          "score": -5.124656677246094,
+          "corpus_index": 5,
+          "chunk_id": 1
+        },
+        {
+          "doc_id": "14",
+          "rank": 4,
+          "score": -5.943174362182617,
+          "corpus_index": 14,
+          "chunk_id": 1
+        },
+        {
+          "doc_id": "25",
+          "rank": 5,
+          "score": -5.969918251037598,
+          "corpus_index": 25,
+          "chunk_id": 12
+        },
+        {
+          "doc_id": "54",
+          "rank": 6,
+          "score": -6.2649736404418945,
+          "corpus_index": 54,
+          "chunk_id": 4
+        },
+        {
+          "doc_id": "6",
+          "rank": 7,
+          "score": -8.730093002319336,
+          "corpus_index": 6,
+          "chunk_id": 1
+        },
+        {
+          "doc_id": "48",
+          "rank": 8,
+          "score": -10.146769523620605,
+          "corpus_index": 48,
+          "chunk_id": 2
+        },
+        {
+          "doc_id": "32",
+          "rank": 9,
+          "score": -10.196523666381836,
+          "corpus_index": 32,
+          "chunk_id": 6
+        }
+      ],
+      "params": {
+        "candidates": 9,
+        "fusion": "semantic_first_rank_union"
+      }
+    },
+    {
+      "stage": "bm25",
+      "case_id": "DEV-H01",
+      "items": [
+        {
+          "doc_id": "35",
+          "rank": 1,
+          "score": 16.251265123031622,
+          "corpus_index": 35,
+          "chunk_id": 2
+        },
+        {
+          "doc_id": "6",
+          "rank": 2,
+          "score": 14.796722556101553,
+          "corpus_index": 6,
+          "chunk_id": 1
+        },
+        {
+          "doc_id": "16",
+          "rank": 3,
+          "score": 13.329518730836755,
+          "corpus_index": 16,
+          "chunk_id": 3
+        },
+        {
+          "doc_id": "29",
+          "rank": 4,
+          "score": 12.040609713355192,
+          "corpus_index": 29,
+          "chunk_id": 3
+        },
+        {
+          "doc_id": "20",
+          "rank": 5,
+          "score": 11.348301833278661,
+          "corpus_index": 20,
+          "chunk_id": 7
+        }
+      ],
+      "params": {
+        "top_k": 5
+      }
+    },
+    {
+      "stage": "semantic",
+      "case_id": "DEV-H01",
+      "items": [
+        {
+          "doc_id": "21",
+          "rank": 1,
+          "score": 0.5139402151107788,
+          "corpus_index": 21,
+          "chunk_id": 8
+        },
+        {
+          "doc_id": "40",
+          "rank": 2,
+          "score": 0.4857594966888428,
+          "corpus_index": 40,
+          "chunk_id": 4
+        },
+        {
+          "doc_id": "35",
+          "rank": 3,
+          "score": 0.4649001359939575,
+          "corpus_index": 35,
+          "chunk_id": 2
+        },
+        {
+          "doc_id": "3",
+          "rank": 4,
+          "score": 0.44138461351394653,
+          "corpus_index": 3,
+          "chunk_id": 1
+        },
+        {
+          "doc_id": "60",
+          "rank": 5,
+          "score": 0.42713427543640137,
+          "corpus_index": 60,
+          "chunk_id": 2
+        }
+      ],
+      "params": {
+        "top_k": 5,
+        "normalize_embeddings": true
+      }
+    },
+    {
+      "stage": "reranking",
+      "case_id": "DEV-H01",
+      "items": [
+        {
+          "doc_id": "20",
+          "rank": 1,
+          "score": -8.500873565673828,
+          "corpus_index": 20,
+          "chunk_id": 7
+        },
+        {
+          "doc_id": "40",
+          "rank": 2,
+          "score": -9.24322509765625,
+          "corpus_index": 40,
+          "chunk_id": 4
+        },
+        {
+          "doc_id": "60",
+          "rank": 3,
+          "score": -9.894771575927734,
+          "corpus_index": 60,
+          "chunk_id": 2
+        },
+        {
+          "doc_id": "29",
+          "rank": 4,
+          "score": -9.912069320678711,
+          "corpus_index": 29,
+          "chunk_id": 3
+        },
+        {
+          "doc_id": "3",
+          "rank": 5,
+          "score": -9.914872169494629,
+          "corpus_index": 3,
+          "chunk_id": 1
+        },
+        {
+          "doc_id": "35",
+          "rank": 6,
+          "score": -10.330236434936523,
+          "corpus_index": 35,
+          "chunk_id": 2
+        },
+        {
+          "doc_id": "6",
+          "rank": 7,
+          "score": -10.45078182220459,
+          "corpus_index": 6,
+          "chunk_id": 1
+        },
+        {
+          "doc_id": "21",
+          "rank": 8,
+          "score": -10.468517303466797,
+          "corpus_index": 21,
+          "chunk_id": 8
+        },
+        {
+          "doc_id": "16",
+          "rank": 9,
+          "score": -10.567419052124023,
+          "corpus_index": 16,
+          "chunk_id": 3
+        }
+      ],
+      "params": {
+        "candidates": 9,
+        "fusion": "semantic_first_rank_union"
+      }
+    },
+    {
+      "stage": "bm25",
+      "case_id": "DEV-H02",
+      "items": [
+        {
+          "doc_id": "6",
+          "rank": 1,
+          "score": 27.815553875687623,
+          "corpus_index": 6,
+          "chunk_id": 1
+        },
+        {
+          "doc_id": "46",
+          "rank": 2,
+          "score": 27.606136238616433,
+          "corpus_index": 46,
+          "chunk_id": 4
+        },
+        {
+          "doc_id": "44",
+          "rank": 3,
+          "score": 23.36327235161561,
+          "corpus_index": 44,
+          "chunk_id": 2
+        },
+        {
+          "doc_id": "32",
+          "rank": 4,
+          "score": 23.27086520387571,
+          "corpus_index": 32,
+          "chunk_id": 6
+        },
+        {
+          "doc_id": "35",
+          "rank": 5,
+          "score": 19.738682195403246,
+          "corpus_index": 35,
+          "chunk_id": 2
+        }
+      ],
+      "params": {
+        "top_k": 5
+      }
+    },
+    {
+      "stage": "semantic",
+      "case_id": "DEV-H02",
+      "items": [
+        {
+          "doc_id": "43",
+          "rank": 1,
+          "score": 0.5273751020431519,
+          "corpus_index": 43,
+          "chunk_id": 1
+        },
+        {
+          "doc_id": "46",
+          "rank": 2,
+          "score": 0.4850081205368042,
+          "corpus_index": 46,
+          "chunk_id": 4
+        },
+        {
+          "doc_id": "19",
+          "rank": 3,
+          "score": 0.4348544180393219,
+          "corpus_index": 19,
+          "chunk_id": 6
+        },
+        {
+          "doc_id": "3",
+          "rank": 4,
+          "score": 0.4165903329849243,
+          "corpus_index": 3,
+          "chunk_id": 1
+        },
+        {
+          "doc_id": "35",
+          "rank": 5,
+          "score": 0.4163764715194702,
+          "corpus_index": 35,
+          "chunk_id": 2
+        }
+      ],
+      "params": {
+        "top_k": 5,
+        "normalize_embeddings": true
+      }
+    },
+    {
+      "stage": "reranking",
+      "case_id": "DEV-H02",
+      "items": [
+        {
+          "doc_id": "46",
+          "rank": 1,
+          "score": -4.813521385192871,
+          "corpus_index": 46,
+          "chunk_id": 4
+        },
+        {
+          "doc_id": "43",
+          "rank": 2,
+          "score": -5.665252208709717,
+          "corpus_index": 43,
+          "chunk_id": 1
+        },
+        {
+          "doc_id": "19",
+          "rank": 3,
+          "score": -7.5189104080200195,
+          "corpus_index": 19,
+          "chunk_id": 6
+        },
+        {
+          "doc_id": "44",
+          "rank": 4,
+          "score": -7.799493789672852,
+          "corpus_index": 44,
+          "chunk_id": 2
+        },
+        {
+          "doc_id": "3",
+          "rank": 5,
+          "score": -8.215511322021484,
+          "corpus_index": 3,
+          "chunk_id": 1
+        },
+        {
+          "doc_id": "32",
+          "rank": 6,
+          "score": -8.336755752563477,
+          "corpus_index": 32,
+          "chunk_id": 6
+        },
+        {
+          "doc_id": "35",
+          "rank": 7,
+          "score": -8.465656280517578,
+          "corpus_index": 35,
+          "chunk_id": 2
+        },
+        {
+          "doc_id": "6",
+          "rank": 8,
+          "score": -8.489188194274902,
+          "corpus_index": 6,
+          "chunk_id": 1
+        }
+      ],
+      "params": {
+        "candidates": 8,
+        "fusion": "semantic_first_rank_union"
+      }
+    }
+  ],
+  "telemetry": [
+    {
+      "stage": "bm25",
+      "case_id": "DEV-R01",
+      "latency_ms": 0.9618000476621091,
+      "candidate_count": 5,
+      "params": {
+        "top_k": 5
+      },
+      "engine": "rank_bm25.BM25Okapi"
+    },
+    {
+      "stage": "semantic",
+      "case_id": "DEV-R01",
+      "latency_ms": 616.5651000337675,
+      "candidate_count": 65,
+      "params": {
+        "top_k": 5,
+        "normalize_embeddings": true
+      },
+      "engine": "all-MiniLM-L6-v2"
+    },
+    {
+      "stage": "reranking",
+      "case_id": "DEV-R01",
+      "latency_ms": 100.64160003094003,
+      "candidate_count": 7,
+      "params": {
+        "rerank_all_candidates": true
+      },
+      "engine": "cross-encoder/ms-marco-MiniLM-L-6-v2"
+    },
+    {
+      "stage": "bm25",
+      "case_id": "DEV-R02",
+      "latency_ms": 0.4770999657921493,
+      "candidate_count": 5,
+      "params": {
+        "top_k": 5
+      },
+      "engine": "rank_bm25.BM25Okapi"
+    },
+    {
+      "stage": "semantic",
+      "case_id": "DEV-R02",
+      "latency_ms": 567.3989999922924,
+      "candidate_count": 65,
+      "params": {
+        "top_k": 5,
+        "normalize_embeddings": true
+      },
+      "engine": "all-MiniLM-L6-v2"
+    },
+    {
+      "stage": "reranking",
+      "case_id": "DEV-R02",
+      "latency_ms": 104.10299996146932,
+      "candidate_count": 9,
+      "params": {
+        "rerank_all_candidates": true
+      },
+      "engine": "cross-encoder/ms-marco-MiniLM-L-6-v2"
+    },
+    {
+      "stage": "bm25",
+      "case_id": "DEV-H01",
+      "latency_ms": 0.5902000120840967,
+      "candidate_count": 5,
+      "params": {
+        "top_k": 5
+      },
+      "engine": "rank_bm25.BM25Okapi"
+    },
+    {
+      "stage": "semantic",
+      "case_id": "DEV-H01",
+      "latency_ms": 567.059499968309,
+      "candidate_count": 65,
+      "params": {
+        "top_k": 5,
+        "normalize_embeddings": true
+      },
+      "engine": "all-MiniLM-L6-v2"
+    },
+    {
+      "stage": "reranking",
+      "case_id": "DEV-H01",
+      "latency_ms": 87.46760000940412,
+      "candidate_count": 9,
+      "params": {
+        "rerank_all_candidates": true
+      },
+      "engine": "cross-encoder/ms-marco-MiniLM-L-6-v2"
+    },
+    {
+      "stage": "bm25",
+      "case_id": "DEV-H02",
+      "latency_ms": 0.8507000165991485,
+      "candidate_count": 5,
+      "params": {
+        "top_k": 5
+      },
+      "engine": "rank_bm25.BM25Okapi"
+    },
+    {
+      "stage": "semantic",
+      "case_id": "DEV-H02",
+      "latency_ms": 616.7260000365786,
+      "candidate_count": 65,
+      "params": {
+        "top_k": 5,
+        "normalize_embeddings": true
+      },
+      "engine": "all-MiniLM-L6-v2"
+    },
+    {
+      "stage": "reranking",
+      "case_id": "DEV-H02",
+      "latency_ms": 92.96690003247932,
+      "candidate_count": 8,
+      "params": {
+        "rerank_all_candidates": true
+      },
+      "engine": "cross-encoder/ms-marco-MiniLM-L-6-v2"
+    }
+  ]
+}

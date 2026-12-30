@@ -1,0 +1,77 @@
+{
+  "fixture_kind": "judge_validation",
+  "split": "development",
+  "description": "PLACEHOLDER one-shot judge validation on reserved development items, disjoint from the calibration fixture and entirely separate from the final agent held-out benchmark. Run this once after calibration; never tune the judge on these results. Labels are placeholders pending human raters.",
+  "one_shot": true,
+  "labels_are_placeholders": true,
+  "items": [
+    {
+      "item_id": "val-dev-a02",
+      "case_id": "DEV-A02",
+      "human": {
+        "correctness": 5,
+        "completeness": 5,
+        "faithfulness": 5,
+        "rater": "placeholder"
+      },
+      "judge": {
+        "judge_id": "placeholder-judge",
+        "correctness": 4,
+        "completeness": 5,
+        "faithfulness": 5,
+        "rationale": "PLACEHOLDER label set"
+      }
+    },
+    {
+      "item_id": "val-dev-a04",
+      "case_id": "DEV-A04",
+      "human": {
+        "correctness": 5,
+        "completeness": 5,
+        "faithfulness": 5,
+        "rater": "placeholder"
+      },
+      "judge": {
+        "judge_id": "placeholder-judge",
+        "correctness": 5,
+        "completeness": 5,
+        "faithfulness": 5,
+        "rationale": "PLACEHOLDER label set"
+      }
+    },
+    {
+      "item_id": "val-dev-r02",
+      "case_id": "DEV-R02",
+      "human": {
+        "correctness": 5,
+        "completeness": 5,
+        "faithfulness": 5,
+        "rater": "placeholder"
+      },
+      "judge": {
+        "judge_id": "placeholder-judge",
+        "correctness": 5,
+        "completeness": 5,
+        "faithfulness": 5,
+        "rationale": "PLACEHOLDER label set"
+      }
+    },
+    {
+      "item_id": "val-dev-u02",
+      "case_id": "DEV-U02",
+      "human": {
+        "correctness": 5,
+        "completeness": 5,
+        "faithfulness": 5,
+        "rater": "placeholder"
+      },
+      "judge": {
+        "judge_id": "placeholder-judge",
+        "correctness": 5,
+        "completeness": 5,
+        "faithfulness": 5,
+        "rationale": "PLACEHOLDER label set"
+      }
+    }
+  ]
+}

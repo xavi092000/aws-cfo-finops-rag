@@ -1,0 +1,5 @@
+# Automated verbatim query extraction
+Additive targeted pilot; recorded V4 gate stays unchanged. General route: keep original request verbatim. Hybrid route: generator quotes original documentary spans, deterministic exact substring/unique/nonoverlapping/ordered checks, second LLM checks semantic coverage, then existing local retrieval. Block on invalid or rejected spans, no fallback and no retry. No reference sent to LLM. Original V4 plan preserved in report; derived query replaces documentary tasks only. No final-answer generation. Future integration into the single Query Understanding stage could eliminate extra calls.
+Check: python -m evaluations.knowledge_span_pilot --check --input outputs/query_understanding/geo2-v4-regression/results.json
+Live (explicit paid opt-in, max 8 requests, no SDK retries): python -m evaluations.knowledge_span_pilot --live --input outputs/query_understanding/geo2-v4-regression/results.json --output outputs/knowledge_retrieval/span-pilot-v1.json
+Model and token-use audit recorded. Tests mocked; no paid calls in builder. No held-out or dataset changes.

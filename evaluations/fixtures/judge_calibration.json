@@ -1,0 +1,110 @@
+{
+  "fixture_kind": "judge_calibration",
+  "split": "development",
+  "description": "PLACEHOLDER judge calibration pairs on development cases (disjoint from the validation fixture). The labels are placeholders shipped with the framework: replace them with real human rubric ratings before treating any calibration result as meaningful — placeholder labels or a low MAE alone never constitute calibration. Minimum sample size and per-dimension MAE thresholds are enforced by calibrate_judge.",
+  "labels_are_placeholders": true,
+  "items": [
+    {
+      "item_id": "cal-dev-a01",
+      "case_id": "DEV-A01",
+      "human": {
+        "correctness": 5,
+        "completeness": 5,
+        "faithfulness": 5,
+        "rater": "placeholder"
+      },
+      "judge": {
+        "judge_id": "placeholder-judge",
+        "correctness": 4,
+        "completeness": 4,
+        "faithfulness": 4,
+        "rationale": "PLACEHOLDER label set"
+      }
+    },
+    {
+      "item_id": "cal-dev-a03",
+      "case_id": "DEV-A03",
+      "human": {
+        "correctness": 5,
+        "completeness": 5,
+        "faithfulness": 5,
+        "rater": "placeholder"
+      },
+      "judge": {
+        "judge_id": "placeholder-judge",
+        "correctness": 4,
+        "completeness": 4,
+        "faithfulness": 4,
+        "rationale": "PLACEHOLDER label set"
+      }
+    },
+    {
+      "item_id": "cal-dev-u01",
+      "case_id": "DEV-U01",
+      "human": {
+        "correctness": 5,
+        "completeness": 5,
+        "faithfulness": 5,
+        "rater": "placeholder"
+      },
+      "judge": {
+        "judge_id": "placeholder-judge",
+        "correctness": 5,
+        "completeness": 5,
+        "faithfulness": 5,
+        "rationale": "PLACEHOLDER label set"
+      }
+    },
+    {
+      "item_id": "cal-dev-r01",
+      "case_id": "DEV-R01",
+      "human": {
+        "correctness": 4,
+        "completeness": 5,
+        "faithfulness": 5,
+        "rater": "placeholder"
+      },
+      "judge": {
+        "judge_id": "placeholder-judge",
+        "correctness": 4,
+        "completeness": 5,
+        "faithfulness": 5,
+        "rationale": "PLACEHOLDER label set"
+      }
+    },
+    {
+      "item_id": "cal-dev-h01",
+      "case_id": "DEV-H01",
+      "human": {
+        "correctness": 5,
+        "completeness": 4,
+        "faithfulness": 5,
+        "rater": "placeholder"
+      },
+      "judge": {
+        "judge_id": "placeholder-judge",
+        "correctness": 4,
+        "completeness": 4,
+        "faithfulness": 5,
+        "rationale": "PLACEHOLDER label set"
+      }
+    },
+    {
+      "item_id": "cal-dev-h02",
+      "case_id": "DEV-H02",
+      "human": {
+        "correctness": 5,
+        "completeness": 5,
+        "faithfulness": 4,
+        "rater": "placeholder"
+      },
+      "judge": {
+        "judge_id": "placeholder-judge",
+        "correctness": 5,
+        "completeness": 4,
+        "faithfulness": 4,
+        "rationale": "PLACEHOLDER label set"
+      }
+    }
+  ]
+}

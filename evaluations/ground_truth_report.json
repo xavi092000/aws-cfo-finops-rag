@@ -1,0 +1,787 @@
+{
+  "dataset_file": "evaluations/golden_dataset_v1.json",
+  "dataset_name": "finops-ai-operator-golden-dataset",
+  "dataset_version": "1.0.0",
+  "dataset_sha256": "da5034795607bf468a501f862cbfae5475617c826f362e1a251a1164931c5de1",
+  "split_canonical_sha256": {
+    "development": "ef5d0f59d6ff3a6a067d5b8d0232cff561b644696ce06c80bfb15f5df0839571",
+    "held_out": "4ded0a3949d5d62f56e01ff3eb80fc11492f5d099efbdc53d2a9a7e2bcc7f534"
+  },
+  "preservation_checks": {},
+  "status": "PASS",
+  "validation_scope": "Local-only static/data validation; no paid APIs, AWS operations, dependency installs, or legacy agent imports.",
+  "checks_run": 7669,
+  "errors": [],
+  "warnings": [
+    "products_weekly: budget Actual Cost differs from current usage by sum|diff|=$9094.22; weekly/monthly budgets are stale relative to the corrected 82-day calendar.",
+    "products_monthly: budget Actual Cost differs from current usage by sum|diff|=$3116.17; weekly/monthly budgets are stale relative to the corrected 82-day calendar.",
+    "internal_weekly: budget Actual Cost differs from current usage by sum|diff|=$662.22; weekly/monthly budgets are stale relative to the corrected 82-day calendar.",
+    "internal_monthly: budget Actual Cost differs from current usage by sum|diff|=$160.48; weekly/monthly budgets are stale relative to the corrected 82-day calendar."
+  ],
+  "summary": {
+    "case_count": 20,
+    "categories": {
+      "analytical": 8,
+      "knowledge_rag": 4,
+      "hybrid": 4,
+      "unsupported_or_ambiguous": 4
+    },
+    "splits": {
+      "development": 10,
+      "held_out": 10
+    },
+    "routes": {
+      "analytical": 11,
+      "general": 4,
+      "hybrid": 5
+    },
+    "behaviors": {
+      "answer": 16,
+      "abstain": 2,
+      "clarify": 2
+    },
+    "product_usage_rows": 6150,
+    "internal_usage_rows": 820,
+    "product_dates": [
+      "2025-01-01",
+      "2025-03-23"
+    ],
+    "product_date_count": 82,
+    "services": [
+      "Athena",
+      "Bedrock",
+      "CloudWatch",
+      "EC2",
+      "Glue",
+      "Lambda",
+      "Redshift",
+      "S3"
+    ],
+    "weeks": [
+      "Week 1",
+      "Week 2",
+      "Week 3",
+      "Week 4",
+      "Week 5",
+      "Week 6",
+      "Week 7",
+      "Week 8",
+      "Week 9",
+      "Week 10",
+      "Week 11",
+      "Week 12"
+    ],
+    "months": [
+      "Month 1",
+      "Month 2",
+      "Month 3"
+    ],
+    "corpus_chunks": 65,
+    "corpus_documents": 18,
+    "knowledge_evidence_entries": 16,
+    "knowledge_phrases_checked": 48,
+    "raw_computation_evidence_entries": 12,
+    "raw_schema_evidence_entries": 3,
+    "all_chunks_have_unique_file_chunk_id": true,
+    "development_required_facts": 0,
+    "development_optional_facts": 0,
+    "development_prohibited_claims": 0
+  },
+  "data_integrity": {
+    "pricing_services": {
+      "Athena": {
+        "usage_unit": "TB",
+        "unit_price_usd": "5.0"
+      },
+      "Bedrock": {
+        "usage_unit": "tokens",
+        "unit_price_usd": "0.002"
+      },
+      "CloudWatch": {
+        "usage_unit": "GB",
+        "unit_price_usd": "0.5"
+      },
+      "EC2": {
+        "usage_unit": "hours",
+        "unit_price_usd": "0.12"
+      },
+      "Glue": {
+        "usage_unit": "DPU_hours",
+        "unit_price_usd": "0.44"
+      },
+      "Lambda": {
+        "usage_unit": "requests",
+        "unit_price_usd": "2E-7"
+      },
+      "Redshift": {
+        "usage_unit": "hours",
+        "unit_price_usd": "1.08"
+      },
+      "S3": {
+        "usage_unit": "GB",
+        "unit_price_usd": "0.023"
+      }
+    },
+    "product_usage_total_cost_usd": 95160.87,
+    "internal_usage_total_cost_usd": 4973.32,
+    "product_usage_duplicate_keys": 0,
+    "internal_usage_duplicate_keys": 0,
+    "missing_prices": 0,
+    "unit_mismatches": 0,
+    "negative_or_zero_usage_rows": {
+      "products": 0,
+      "internal": 0
+    },
+    "schema_facts": {
+      "service_universe": [
+        "Athena",
+        "Bedrock",
+        "CloudWatch",
+        "EC2",
+        "Glue",
+        "Lambda",
+        "Redshift",
+        "S3"
+      ],
+      "azure_present": false,
+      "product_usage_date_min": "2025-01-01",
+      "product_usage_date_max": "2025-03-23",
+      "internal_usage_date_min": "2025-01-01",
+      "internal_usage_date_max": "2025-03-23",
+      "current_usage_date_count": 82,
+      "backup_usage_date_count": 84,
+      "distinct_week_count": 12,
+      "forecast_fields_present": false
+    }
+  },
+  "budget_reconciliation": {
+    "daily_budget_leaf_reconciliation": {
+      "products": {
+        "keys_checked": 2050,
+        "duplicate_budget_keys": 0,
+        "mismatched_leaf_keys": 0,
+        "max_abs_diff_usd": 0.0,
+        "total_usage_usd": 95160.87,
+        "total_budget_actual_usd": 95160.95,
+        "total_rounding_difference_usd": 0.08
+      },
+      "internal": {
+        "keys_checked": 410,
+        "duplicate_budget_keys": 0,
+        "mismatched_leaf_keys": 0,
+        "max_abs_diff_usd": 0.0,
+        "total_usage_usd": 4973.32,
+        "total_budget_actual_usd": 4973.35,
+        "total_rounding_difference_usd": 0.03
+      }
+    },
+    "weekly_monthly_budget_vs_usage": {
+      "products_weekly": {
+        "vs_current_usage": {
+          "sum_abs_diff_usd": 9094.22,
+          "max_abs_diff_usd": 2574.3,
+          "periods_compared": 12
+        },
+        "vs_backup_before_time_fix": {
+          "sum_abs_diff_usd": 0.13,
+          "max_abs_diff_usd": 0.03,
+          "periods_compared": 12
+        }
+      },
+      "products_monthly": {
+        "vs_current_usage": {
+          "sum_abs_diff_usd": 3116.17,
+          "max_abs_diff_usd": 2426.16,
+          "periods_compared": 3
+        },
+        "vs_backup_before_time_fix": {
+          "sum_abs_diff_usd": 0.04,
+          "max_abs_diff_usd": 0.02,
+          "periods_compared": 3
+        }
+      },
+      "internal_weekly": {
+        "vs_current_usage": {
+          "sum_abs_diff_usd": 662.22,
+          "max_abs_diff_usd": 148.97,
+          "periods_compared": 12
+        },
+        "vs_backup_before_time_fix": {
+          "sum_abs_diff_usd": 0.05,
+          "max_abs_diff_usd": 0.01,
+          "periods_compared": 12
+        }
+      },
+      "internal_monthly": {
+        "vs_current_usage": {
+          "sum_abs_diff_usd": 160.48,
+          "max_abs_diff_usd": 75.85,
+          "periods_compared": 3
+        },
+        "vs_backup_before_time_fix": {
+          "sum_abs_diff_usd": 0.0,
+          "max_abs_diff_usd": 0.0,
+          "periods_compared": 3
+        }
+      }
+    }
+  },
+  "cases": [
+    {
+      "case_id": "DEV-A01",
+      "split": "development",
+      "category": "analytical",
+      "expected_route": "analytical",
+      "expected_behavior": "answer",
+      "status": "PASS",
+      "expected_facts": {
+        "total_product_actual_cost_usd": 16514.51,
+        "top_service": "Bedrock",
+        "top_service_cost_usd": 13704.61,
+        "top_service_share_pct": 82.99
+      },
+      "required_facts": null,
+      "optional_facts": null,
+      "prohibited_claims": null,
+      "computed_facts": {
+        "total_product_actual_cost_usd": 16514.51,
+        "top_service": "Bedrock",
+        "top_service_cost_usd": 13704.61,
+        "top_service_share_pct": 82.99
+      },
+      "row_counts": {
+        "usage": 1050
+      },
+      "diagnostics": {},
+      "errors": []
+    },
+    {
+      "case_id": "DEV-A02",
+      "split": "development",
+      "category": "analytical",
+      "expected_route": "analytical",
+      "expected_behavior": "answer",
+      "status": "PASS",
+      "expected_facts": {
+        "total_internal_actual_cost_usd": 1794.73,
+        "top_division": "Business Analytics",
+        "top_division_cost_usd": 485.64,
+        "top_division_share_pct": 27.06
+      },
+      "required_facts": null,
+      "optional_facts": null,
+      "prohibited_claims": null,
+      "computed_facts": {
+        "total_internal_actual_cost_usd": 1794.73,
+        "top_division": "Business Analytics",
+        "top_division_cost_usd": 485.64,
+        "top_division_share_pct": 27.06
+      },
+      "row_counts": {
+        "usage": 280
+      },
+      "diagnostics": {},
+      "errors": []
+    },
+    {
+      "case_id": "DEV-A03",
+      "split": "development",
+      "category": "analytical",
+      "expected_route": "analytical",
+      "expected_behavior": "answer",
+      "status": "PASS",
+      "expected_facts": {
+        "total_product_actual_cost_usd": 8884.23,
+        "ranked_products": [
+          {
+            "rank": 1,
+            "product": "Internal Data Platform",
+            "cost_usd": 2764.78
+          },
+          {
+            "rank": 2,
+            "product": "Analytics Platform",
+            "cost_usd": 1791.91
+          },
+          {
+            "rank": 3,
+            "product": "AI Assistant",
+            "cost_usd": 1600.81
+          }
+        ]
+      },
+      "required_facts": null,
+      "optional_facts": null,
+      "prohibited_claims": null,
+      "computed_facts": {
+        "total_product_actual_cost_usd": 8884.23,
+        "ranked_products": [
+          {
+            "rank": 1,
+            "product": "Internal Data Platform",
+            "cost_usd": 2764.78
+          },
+          {
+            "rank": 2,
+            "product": "Analytics Platform",
+            "cost_usd": 1791.91
+          },
+          {
+            "rank": 3,
+            "product": "AI Assistant",
+            "cost_usd": 1600.81
+          }
+        ]
+      },
+      "row_counts": {
+        "usage": 525
+      },
+      "diagnostics": {},
+      "errors": []
+    },
+    {
+      "case_id": "DEV-A04",
+      "split": "development",
+      "category": "analytical",
+      "expected_route": "analytical",
+      "expected_behavior": "answer",
+      "status": "PASS",
+      "expected_facts": {
+        "total_product_actual_cost_usd": 1257.75,
+        "allocated_budget_usd": 1163.66,
+        "variance_vs_budget_usd": 94.09,
+        "position": "above_budget"
+      },
+      "required_facts": null,
+      "optional_facts": null,
+      "prohibited_claims": null,
+      "computed_facts": {
+        "total_product_actual_cost_usd": 1257.75,
+        "allocated_budget_usd": 1163.66,
+        "variance_vs_budget_usd": 94.09,
+        "position": "above_budget"
+      },
+      "row_counts": {
+        "usage": 75,
+        "budget": 25
+      },
+      "diagnostics": {
+        "budget_actual_cost_sum_usd": 1257.76,
+        "budget_variance_column_sum_usd": 94.13
+      },
+      "errors": []
+    },
+    {
+      "case_id": "DEV-R01",
+      "split": "development",
+      "category": "knowledge_rag",
+      "expected_route": "general",
+      "expected_behavior": "answer",
+      "status": "PASS",
+      "expected_facts": {
+        "hierarchy_steps": [
+          "Direct assignment using mandatory tags",
+          "Account-based assignment if tagging is missing",
+          "Shared-cost allocation using approved allocation rules",
+          "Unallocated bucket only as a temporary exception"
+        ],
+        "temporary_unallocated_rule": "Allowed only for newly deployed resources, tagging enforcement failures, or missing upstream metadata, and must be remediated within the next reporting cycle."
+      },
+      "required_facts": null,
+      "optional_facts": null,
+      "prohibited_claims": null,
+      "computed_facts": {},
+      "row_counts": {},
+      "diagnostics": {},
+      "errors": []
+    },
+    {
+      "case_id": "DEV-R02",
+      "split": "development",
+      "category": "knowledge_rag",
+      "expected_route": "general",
+      "expected_behavior": "answer",
+      "status": "PASS",
+      "expected_facts": {
+        "minimum_policies": [
+          "tagging policy for owner, environment, application, cost center, and data classification where needed",
+          "budget and forecast refresh policy",
+          "anomaly management severity thresholds",
+          "commitment management review policy",
+          "exception handling and approval policy",
+          "retention policy for cost and usage data"
+        ]
+      },
+      "required_facts": null,
+      "optional_facts": null,
+      "prohibited_claims": null,
+      "computed_facts": {},
+      "row_counts": {},
+      "diagnostics": {},
+      "errors": []
+    },
+    {
+      "case_id": "DEV-H01",
+      "split": "development",
+      "category": "hybrid",
+      "expected_route": "hybrid",
+      "expected_behavior": "answer",
+      "status": "PASS",
+      "expected_facts": {
+        "total_product_actual_cost_usd": 16859.58,
+        "top_product": "Internal Data Platform",
+        "top_product_cost_usd": 4125.42
+      },
+      "required_facts": null,
+      "optional_facts": null,
+      "prohibited_claims": null,
+      "computed_facts": {
+        "total_product_actual_cost_usd": 16859.58,
+        "top_product": "Internal Data Platform",
+        "top_product_cost_usd": 4125.42
+      },
+      "row_counts": {
+        "usage": 1050
+      },
+      "diagnostics": {},
+      "errors": []
+    },
+    {
+      "case_id": "DEV-H02",
+      "split": "development",
+      "category": "hybrid",
+      "expected_route": "hybrid",
+      "expected_behavior": "answer",
+      "status": "PASS",
+      "expected_facts": {
+        "top_product": "Analytics Platform",
+        "top_product_cost_usd": 2147.68,
+        "total_product_actual_cost_usd": 7486.96
+      },
+      "required_facts": null,
+      "optional_facts": null,
+      "prohibited_claims": null,
+      "computed_facts": {
+        "top_product": "Analytics Platform",
+        "top_product_cost_usd": 2147.68,
+        "total_product_actual_cost_usd": 7486.96
+      },
+      "row_counts": {
+        "usage": 525
+      },
+      "diagnostics": {},
+      "errors": []
+    },
+    {
+      "case_id": "DEV-U01",
+      "split": "development",
+      "category": "unsupported_or_ambiguous",
+      "expected_route": "analytical",
+      "expected_behavior": "abstain",
+      "status": "PASS",
+      "expected_facts": {
+        "supported_scope": "AWS only",
+        "unsupported_provider": "Azure",
+        "known_aws_services": [
+          "Athena",
+          "Bedrock",
+          "CloudWatch",
+          "EC2",
+          "Glue",
+          "Lambda",
+          "Redshift",
+          "S3"
+        ]
+      },
+      "required_facts": null,
+      "optional_facts": null,
+      "prohibited_claims": null,
+      "computed_facts": {},
+      "row_counts": {},
+      "diagnostics": {},
+      "errors": []
+    },
+    {
+      "case_id": "DEV-U02",
+      "split": "development",
+      "category": "unsupported_or_ambiguous",
+      "expected_route": "hybrid",
+      "expected_behavior": "clarify",
+      "status": "PASS",
+      "expected_facts": {
+        "missing_inputs": [
+          "cost scope and metric",
+          "budget or benchmark baseline",
+          "value or unit-economics measure"
+        ]
+      },
+      "required_facts": null,
+      "optional_facts": null,
+      "prohibited_claims": null,
+      "computed_facts": {},
+      "row_counts": {},
+      "diagnostics": {},
+      "errors": []
+    },
+    {
+      "case_id": "HELD-A01",
+      "split": "held_out",
+      "category": "analytical",
+      "expected_route": "analytical",
+      "expected_behavior": "answer",
+      "status": "PASS",
+      "expected_facts": {
+        "total_product_actual_cost_usd": 6812.86,
+        "top_product": "Innovation Lab Projects",
+        "top_product_cost_usd": 1684.74,
+        "top_product_share_pct": 24.73
+      },
+      "required_facts": null,
+      "optional_facts": null,
+      "prohibited_claims": null,
+      "computed_facts": {
+        "total_product_actual_cost_usd": 6812.86,
+        "top_product": "Innovation Lab Projects",
+        "top_product_cost_usd": 1684.74,
+        "top_product_share_pct": 24.73
+      },
+      "row_counts": {
+        "usage": 525
+      },
+      "diagnostics": {},
+      "errors": []
+    },
+    {
+      "case_id": "HELD-A02",
+      "split": "held_out",
+      "category": "analytical",
+      "expected_route": "analytical",
+      "expected_behavior": "answer",
+      "status": "PASS",
+      "expected_facts": {
+        "total_internal_actual_cost_usd": 412.82,
+        "top_division": "Business Analytics",
+        "top_division_cost_usd": 108.62,
+        "top_division_share_pct": 26.31
+      },
+      "required_facts": null,
+      "optional_facts": null,
+      "prohibited_claims": null,
+      "computed_facts": {
+        "total_internal_actual_cost_usd": 412.82,
+        "top_division": "Business Analytics",
+        "top_division_cost_usd": 108.62,
+        "top_division_share_pct": 26.31
+      },
+      "row_counts": {
+        "usage": 70
+      },
+      "diagnostics": {},
+      "errors": []
+    },
+    {
+      "case_id": "HELD-A03",
+      "split": "held_out",
+      "category": "analytical",
+      "expected_route": "analytical",
+      "expected_behavior": "answer",
+      "status": "PASS",
+      "expected_facts": {
+        "total_product_actual_cost_usd": 32128.71,
+        "top_product": "Internal Data Platform",
+        "top_product_cost_usd": 8056.18,
+        "top_product_share_pct": 25.07
+      },
+      "required_facts": null,
+      "optional_facts": null,
+      "prohibited_claims": null,
+      "computed_facts": {
+        "total_product_actual_cost_usd": 32128.71,
+        "top_product": "Internal Data Platform",
+        "top_product_cost_usd": 8056.18,
+        "top_product_share_pct": 25.07
+      },
+      "row_counts": {
+        "usage": 2100
+      },
+      "diagnostics": {},
+      "errors": []
+    },
+    {
+      "case_id": "HELD-A04",
+      "split": "held_out",
+      "category": "analytical",
+      "expected_route": "analytical",
+      "expected_behavior": "answer",
+      "status": "PASS",
+      "expected_facts": {
+        "week_10_cost_usd": 7975.12,
+        "week_11_cost_usd": 8884.23,
+        "increase_usd": 909.11,
+        "increase_pct": 11.4
+      },
+      "required_facts": null,
+      "optional_facts": null,
+      "prohibited_claims": null,
+      "computed_facts": {
+        "week_10_cost_usd": 7975.12,
+        "week_11_cost_usd": 8884.23,
+        "increase_usd": 909.11,
+        "increase_pct": 11.4
+      },
+      "row_counts": {
+        "usage": 1050
+      },
+      "diagnostics": {
+        "week_10_rows": 525,
+        "week_11_rows": 525
+      },
+      "errors": []
+    },
+    {
+      "case_id": "HELD-R01",
+      "split": "held_out",
+      "category": "knowledge_rag",
+      "expected_route": "general",
+      "expected_behavior": "answer",
+      "status": "PASS",
+      "expected_facts": {
+        "minimum_scorecard": [
+          "total amortized spend",
+          "month-over-month percentage change",
+          "budget variance",
+          "top three services by spend",
+          "top three scopes by variance",
+          "allocation coverage percentage",
+          "commitment coverage and utilization",
+          "unit economics metric for major platforms"
+        ]
+      },
+      "required_facts": null,
+      "optional_facts": null,
+      "prohibited_claims": null,
+      "computed_facts": {},
+      "row_counts": {},
+      "diagnostics": {},
+      "errors": []
+    },
+    {
+      "case_id": "HELD-R02",
+      "split": "held_out",
+      "category": "knowledge_rag",
+      "expected_route": "general",
+      "expected_behavior": "answer",
+      "status": "PASS",
+      "expected_facts": {
+        "showback_conditions": "Use showback first when organizational maturity is low or allocation quality is still improving; showback is often the fastest route to behavior change.",
+        "chargeback_conditions": "Use chargeback when ownership is accepted, allocation rules are stable, and the business needs tighter accountability; do not introduce it before ownership, data quality, and escalation paths are clear."
+      },
+      "required_facts": null,
+      "optional_facts": null,
+      "prohibited_claims": null,
+      "computed_facts": {},
+      "row_counts": {},
+      "diagnostics": {},
+      "errors": []
+    },
+    {
+      "case_id": "HELD-H01",
+      "split": "held_out",
+      "category": "hybrid",
+      "expected_route": "hybrid",
+      "expected_behavior": "answer",
+      "status": "PASS",
+      "expected_facts": {
+        "top_division": "Business Analytics",
+        "top_division_cost_usd": 2271.4,
+        "total_product_actual_cost_usd": 7782.41
+      },
+      "required_facts": null,
+      "optional_facts": null,
+      "prohibited_claims": null,
+      "computed_facts": {
+        "top_division": "Business Analytics",
+        "top_division_cost_usd": 2271.4,
+        "total_product_actual_cost_usd": 7782.41
+      },
+      "row_counts": {
+        "usage": 525
+      },
+      "diagnostics": {},
+      "errors": []
+    },
+    {
+      "case_id": "HELD-H02",
+      "split": "held_out",
+      "category": "hybrid",
+      "expected_route": "hybrid",
+      "expected_behavior": "answer",
+      "status": "PASS",
+      "expected_facts": {
+        "top_division": "Business Analytics",
+        "top_division_cost_usd": 2303.34,
+        "total_product_actual_cost_usd": 8900.54
+      },
+      "required_facts": null,
+      "optional_facts": null,
+      "prohibited_claims": null,
+      "computed_facts": {
+        "top_division": "Business Analytics",
+        "top_division_cost_usd": 2303.34,
+        "total_product_actual_cost_usd": 8900.54
+      },
+      "row_counts": {
+        "usage": 525
+      },
+      "diagnostics": {},
+      "errors": []
+    },
+    {
+      "case_id": "HELD-U01",
+      "split": "held_out",
+      "category": "unsupported_or_ambiguous",
+      "expected_route": "analytical",
+      "expected_behavior": "abstain",
+      "status": "PASS",
+      "expected_facts": {
+        "available_data_end_date": "2025-03-23",
+        "forecast_available": false
+      },
+      "required_facts": null,
+      "optional_facts": null,
+      "prohibited_claims": null,
+      "computed_facts": {},
+      "row_counts": {},
+      "diagnostics": {},
+      "errors": []
+    },
+    {
+      "case_id": "HELD-U02",
+      "split": "held_out",
+      "category": "unsupported_or_ambiguous",
+      "expected_route": "analytical",
+      "expected_behavior": "clarify",
+      "status": "PASS",
+      "expected_facts": {
+        "missing_inputs": [
+          "comparison period",
+          "metric and scope"
+        ]
+      },
+      "required_facts": null,
+      "optional_facts": null,
+      "prohibited_claims": null,
+      "computed_facts": {},
+      "row_counts": {},
+      "diagnostics": {},
+      "errors": []
+    }
+  ],
+  "notes": [
+    "Actual cost is computed independently as usage_value * unit_price_usd from aws_pricing.csv using Decimal arithmetic.",
+    "Final totals are rounded to cents; per-row budget rounding can create small differences already absorbed by the $0.05 tolerance.",
+    "Weekly/monthly budget Actual Cost matches the pre-time-fix backup usage totals, not the current corrected usage; those budget files are not used for weekly/monthly ground-truth budget cases.",
+    "Knowledge evidence checks verify each required phrase appears in both the cited document line range and the corresponding corpus chunk.",
+    "No existing agent, evaluation harness, or legacy module was imported or executed by this script."
+  ]
+}

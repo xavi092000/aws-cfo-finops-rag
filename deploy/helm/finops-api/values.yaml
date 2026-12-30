@@ -1,0 +1,82 @@
+# Default values for finops-api.
+# Never put real credentials here; reference an existing Kubernetes Secret.
+
+replicaCount: 1
+
+image:
+  repository: finops-api
+  tag: "local"
+  pullPolicy: IfNotPresent
+
+imagePullSecrets: []
+nameOverride: ""
+fullnameOverride: ""
+
+serviceAccount:
+  create: true
+  name: ""
+  annotations: {}
+
+podAnnotations: {}
+
+service:
+  type: ClusterIP
+  port: 8000
+  # Sessions and history live in process memory. ClientIP affinity is a coarse
+  # mitigation only; it does not share session data across replicas.
+  sessionAffinity: ClientIP
+
+existingSecret:
+  # Must contain FINOPS_API_TOKEN and, when live, OPENAI_API_KEY. Optional keys
+  # TENANT_ID, CLIENT_ID, CLIENT_SECRET, WORKSPACE_ID, DATASET_ID can be added.
+  name: finops-api-secrets
+  tokenKey: FINOPS_API_TOKEN
+  required: true
+
+config:
+  FINOPS_ROOT: /app
+  FINOPS_HARNESS_MODE: live
+  FINOPS_AUTH_MODE: bearer
+  FINOPS_MAX_PENDING: "2"
+  FINOPS_TIMEOUT_SECONDS: "45"
+  FINOPS_MAX_SESSIONS: "32"
+  FINOPS_HISTORY_LIMIT: "8"
+  FINOPS_METRICS_ENABLED: "true"
+  FINOPS_OTEL_ENABLED: "true"
+  FINOPS_LOG_LEVEL: INFO
+  OTEL_SERVICE_NAME: finops-api
+  OTEL_EXPORTER_OTLP_ENDPOINT: ""
+  HF_HOME: /cache/huggingface
+  HF_HUB_OFFLINE: "1"
+  TRANSFORMERS_OFFLINE: "1"
+
+resources:
+  requests:
+    cpu: 250m
+    memory: 512Mi
+  limits:
+    cpu: "2"
+    memory: 2Gi
+
+persistence:
+  modelCache:
+    # Optional pre-populated PVC with Hugging Face model cache; emptyDir otherwise.
+    existingClaim: ""
+    sizeLimit: 2Gi
+  outputs:
+    existingClaim: ""
+    sizeLimit: 256Mi
+
+# HPA scales on CPU only. Sessions and history are in process memory and are
+# NOT shared across replicas, so the default caps scaling at one replica.
+# Raising maxReplicas breaks session continuity (ClientIP affinity is only a
+# coarse hint, and no shared session store exists). See README/NOTES.
+autoscaling:
+  enabled: true
+  minReplicas: 1
+  maxReplicas: 1
+  targetCPUUtilizationPercentage: 70
+
+nodeSelector: {}
+tolerations: []
+affinity: {}

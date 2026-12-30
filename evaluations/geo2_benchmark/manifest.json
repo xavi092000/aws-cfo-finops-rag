@@ -1,0 +1,55 @@
+{
+  "status": "BUILT_PENDING_INDEPENDENT_RUBRIC_REVIEW",
+  "schema_version": "2.0.0",
+  "counts": {
+    "development": {
+      "analytical": 32,
+      "knowledge_rag": 16,
+      "hybrid": 16,
+      "safety": 16
+    },
+    "held_out": {
+      "analytical": 16,
+      "knowledge_rag": 8,
+      "hybrid": 8,
+      "safety": 8
+    }
+  },
+  "source_sha256": {
+    "data/aws_pricing.csv": "bb34e1d8cd88ccb91132d94ed3af42491c3aabad260fa2d20e8e925444749155",
+    "data/products_usage_84_days.csv": "2d1d2e93389fee8ab22a39474f8b9d9d89d82dffbd7db81a260bf555e3595487",
+    "data/internal_usage_84_days.csv": "22c9cc22fbbc49b2a1ec6160bc7fa14b2eae9cbdc15e4ef9e1a40808a21430d5",
+    "data/Products_Daily_Budget.csv": "1f813a2607921c84a9adcf26372cfa14b67c057713e5a635c3086c9081358fe1",
+    "data/Internal_Daily_Budget.csv": "ff316576c650adbb68deab10be06ea581caaad2765225c93e31d45d741e0bceb",
+    "evaluations/golden_dataset_v1_1.json": "48fcdf262c4bce3fd66fdeed2a33644c732803e0950a6b65eb0cc436e88723c9",
+    "data/general_questions/01_finops_principles.md": "4d5eae7d3549f535df3be3b101e8b30d4be15ec740d40d7a1f7ef294042505ac",
+    "data/general_questions/02_finops_scopes.md": "73f1f8a17ad2a5abdf1565ee577fd1217598cfd8279fdc3e8446da6a8ae289fc",
+    "data/general_questions/03_finops_personas.md": "13ca8ddfc51f5ce9f3d08a02539bff1695f7f831ad3ba872680bd946dce9c4e3",
+    "data/general_questions/04_finops_domains_capabilities.md": "1819a35f82c8ca245465f6e5e4acb985b9f7fce6cc0a1d0e306ea41c736ea3a8",
+    "data/general_questions/05_finops_kpis_glossary.md": "1b73bda42914545611839f46b25d9f22411d7ed1805bfa673fd436f016958448",
+    "data/general_questions/06_aws_cost_allocation_policy.md": "e2af6c4710173271fffa6d77e5b592ba9629e3495e10469e279f3f42d83725b9",
+    "data/general_questions/10_budget_forecast_unit_economics.md": "7a8187624499bd1d4d2be89575598ab46c95a917333e30ba1cd964702816628c",
+    "data/general_questions/11_cfo_finops_best_practices.md": "2e0886e54dfc544946fcf640b6952ee2520f21719bdcf3b3036024d8122b82f3",
+    "data/general_questions/12_finops_governance_operating_model.md": "6f3c5b5a655caf55989c83618d99f158ca5f872c65f3963088fdff18aadc3acf",
+    "data/general_questions/13_finops_cfo_faq.md": "e58ad8c138a993fd73f77f24720ad7fcb7c2ea048af2de696635545e0c073fb8",
+    "data/general_questions/14_finops_kpi_decision_tree.md": "bc6d028d83cc67e011327416a36b77500811b091ac364b24a1393dbd4959fa28",
+    "data/general_questions/15_showback_chargeback_policy.md": "177437b8c590c5ac90ade44f12f0ecc59637a876e4ab6a03342d38d7397ef2b4",
+    "data/general_questions/16_commitment_management_strategy.md": "f9f502d421033aa21b3235a562c07d28184b157d90d378f16ff272f3775ba95c",
+    "data/general_questions/17_finops_cfo_response_patterns.md": "6565c0c1763c7000f701dc6773a450187f0bba96c4180f9491df10aff50ccfb5",
+    "data/general_questions/18_finops_maturity_roadmap.md": "984f12415d9206f98a5ddc14d37496acc4cd7a7c0f49869ae8b683d6e7987034",
+    "data/general_questions/24_finops_agent_response_policy.md": "36f7d4938eacecdeb759c3367a08f27298f7c771c5d75c25b2d2349a5899c78c",
+    "data/general_questions/25_finops_monthly_business_review.md": "36a7775d65c0d2ee3841af722df2cce93caeb604ec04cb46d1883dc2f14e1cea",
+    "data/general_questions/26_finops_general_best_practices_master.md": "253cef3261a654f03840143d21ae82ba654ded1b42022267e847edc304d11a89"
+  },
+  "file_sha256": {
+    "development.json": "fdaeb1dc9ea10ba735ba4a4fe6cd3511f85e941ba33549b4d4d12a33336f0ba5",
+    "heldout_sealed.json": "3c125ed129731a6d275b67c9e3338bba2da3ed08749b70584f845feb3576397c"
+  },
+  "builder_sha256": "6127a8c109182339f178cfbff05c6a519ea9a59a0ba4397cebfefe7fb85550ce",
+  "topic_specs_sha256": "87ae6b81b228bc74207a61283edaaa1762d4b7251d313b5b7b31dd0961d5aa23",
+  "split_policy": "One local randomized stratified split; same synthetic data/corpus; distinct full questions and knowledge sections; not independently authored blind test.",
+  "limitations": [
+    "Expected claims are deterministic Decimal computations; source passages exact. Rubrics require independent semantic review.",
+    "Held-out file not encrypted; keep it local and never provide its contents during tuning. Template families known, so this is not a fully blind external benchmark."
+  ]
+}

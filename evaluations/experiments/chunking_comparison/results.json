@@ -1,0 +1,3386 @@
+{
+  "experiment_kind": "chunking_comparison",
+  "generated_at": "2026-12-23T04:19:30+00:00",
+  "dataset_file": "evaluations/golden_dataset_v1_1.json",
+  "dataset_sha256": "48fcdf262c4bce3fd66fdeed2a33644c732803e0950a6b65eb0cc436e88723c9",
+  "corpus_file": "data/chunks_general_questions.json",
+  "corpus_sha256": "2fdf1a7f924c872df923041869d8c71456d3ffb28a8aaa4dc4fc2d9efc3b214c",
+  "manifest_file": "evaluations/evidence_manifest_development.json",
+  "manifest_sha256": "b95ed46d41f882b2e1058ed3f43650ffad75c7c32a6a80c3f4b8f146034f68b2",
+  "artifact_file": "evaluations/experiments/chunking_comparison/artifact.json",
+  "artifact_sha256": "38fe7d605b06dc0dd0cb7163050bbb12dbe24a0def9c2a6b0eb92f6e334bf795",
+  "source_documents": [
+    {
+      "file": "data/general_questions/01_finops_principles.md",
+      "sha256": "4d5eae7d3549f535df3be3b101e8b30d4be15ec740d40d7a1f7ef294042505ac"
+    },
+    {
+      "file": "data/general_questions/02_finops_scopes.md",
+      "sha256": "73f1f8a17ad2a5abdf1565ee577fd1217598cfd8279fdc3e8446da6a8ae289fc"
+    },
+    {
+      "file": "data/general_questions/03_finops_personas.md",
+      "sha256": "13ca8ddfc51f5ce9f3d08a02539bff1695f7f831ad3ba872680bd946dce9c4e3"
+    },
+    {
+      "file": "data/general_questions/04_finops_domains_capabilities.md",
+      "sha256": "1819a35f82c8ca245465f6e5e4acb985b9f7fce6cc0a1d0e306ea41c736ea3a8"
+    },
+    {
+      "file": "data/general_questions/05_finops_kpis_glossary.md",
+      "sha256": "1b73bda42914545611839f46b25d9f22411d7ed1805bfa673fd436f016958448"
+    },
+    {
+      "file": "data/general_questions/06_aws_cost_allocation_policy.md",
+      "sha256": "e2af6c4710173271fffa6d77e5b592ba9629e3495e10469e279f3f42d83725b9"
+    },
+    {
+      "file": "data/general_questions/10_budget_forecast_unit_economics.md",
+      "sha256": "7a8187624499bd1d4d2be89575598ab46c95a917333e30ba1cd964702816628c"
+    },
+    {
+      "file": "data/general_questions/11_cfo_finops_best_practices.md",
+      "sha256": "2e0886e54dfc544946fcf640b6952ee2520f21719bdcf3b3036024d8122b82f3"
+    },
+    {
+      "file": "data/general_questions/12_finops_governance_operating_model.md",
+      "sha256": "6f3c5b5a655caf55989c83618d99f158ca5f872c65f3963088fdff18aadc3acf"
+    },
+    {
+      "file": "data/general_questions/13_finops_cfo_faq.md",
+      "sha256": "e58ad8c138a993fd73f77f24720ad7fcb7c2ea048af2de696635545e0c073fb8"
+    },
+    {
+      "file": "data/general_questions/14_finops_kpi_decision_tree.md",
+      "sha256": "bc6d028d83cc67e011327416a36b77500811b091ac364b24a1393dbd4959fa28"
+    },
+    {
+      "file": "data/general_questions/15_showback_chargeback_policy.md",
+      "sha256": "177437b8c590c5ac90ade44f12f0ecc59637a876e4ab6a03342d38d7397ef2b4"
+    },
+    {
+      "file": "data/general_questions/16_commitment_management_strategy.md",
+      "sha256": "f9f502d421033aa21b3235a562c07d28184b157d90d378f16ff272f3775ba95c"
+    },
+    {
+      "file": "data/general_questions/17_finops_cfo_response_patterns.md",
+      "sha256": "6565c0c1763c7000f701dc6773a450187f0bba96c4180f9491df10aff50ccfb5"
+    },
+    {
+      "file": "data/general_questions/18_finops_maturity_roadmap.md",
+      "sha256": "984f12415d9206f98a5ddc14d37496acc4cd7a7c0f49869ae8b683d6e7987034"
+    },
+    {
+      "file": "data/general_questions/24_finops_agent_response_policy.md",
+      "sha256": "36f7d4938eacecdeb759c3367a08f27298f7c771c5d75c25b2d2349a5899c78c"
+    },
+    {
+      "file": "data/general_questions/25_finops_monthly_business_review.md",
+      "sha256": "36a7775d65c0d2ee3841af722df2cce93caeb604ec04cb46d1883dc2f14e1cea"
+    },
+    {
+      "file": "data/general_questions/26_finops_general_best_practices_master.md",
+      "sha256": "253cef3261a654f03840143d21ae82ba654ded1b42022267e847edc304d11a89"
+    }
+  ],
+  "split": "development",
+  "case_ids": [
+    "DEV-R01",
+    "DEV-R02",
+    "DEV-H01",
+    "DEV-H02"
+  ],
+  "k_values": [
+    3,
+    4
+  ],
+  "token_encoding": "cl100k_base",
+  "configs": {
+    "A": {
+      "label": "existing 65-chunk baseline: header split, greedy paragraph pack <=1200 chars, sections below 200 chars dropped (build_finops_rag_corpus.py)",
+      "chunk_count": 65,
+      "chunk_list_sha256": "d9c8ce01f49a79b582771cc44d2ee75fa9e50a96a9aa5f4d2c006a2390302990",
+      "token_distribution": {
+        "available": true,
+        "count": 65,
+        "min": 37,
+        "median": 52,
+        "mean": 57.708,
+        "p90": 92,
+        "max": 154,
+        "total": 3751
+      },
+      "source_coverage": {
+        "files": [
+          {
+            "file": "data/general_questions/01_finops_principles.md",
+            "covered_chars": 909,
+            "total_chars": 1919,
+            "coverage": 0.47368421052631576
+          },
+          {
+            "file": "data/general_questions/02_finops_scopes.md",
+            "covered_chars": 166,
+            "total_chars": 1359,
+            "coverage": 0.12214863870493009
+          },
+          {
+            "file": "data/general_questions/03_finops_personas.md",
+            "covered_chars": 247,
+            "total_chars": 1636,
+            "coverage": 0.15097799511002444
+          },
+          {
+            "file": "data/general_questions/04_finops_domains_capabilities.md",
+            "covered_chars": 205,
+            "total_chars": 1822,
+            "coverage": 0.11251372118551042
+          },
+          {
+            "file": "data/general_questions/05_finops_kpis_glossary.md",
+            "covered_chars": 788,
+            "total_chars": 2191,
+            "coverage": 0.3596531264262894
+          },
+          {
+            "file": "data/general_questions/06_aws_cost_allocation_policy.md",
+            "covered_chars": 1180,
+            "total_chars": 1758,
+            "coverage": 0.6712172923777019
+          },
+          {
+            "file": "data/general_questions/10_budget_forecast_unit_economics.md",
+            "covered_chars": 201,
+            "total_chars": 1367,
+            "coverage": 0.14703730797366496
+          },
+          {
+            "file": "data/general_questions/11_cfo_finops_best_practices.md",
+            "covered_chars": 4046,
+            "total_chars": 4221,
+            "coverage": 0.9585406301824212
+          },
+          {
+            "file": "data/general_questions/12_finops_governance_operating_model.md",
+            "covered_chars": 1578,
+            "total_chars": 2211,
+            "coverage": 0.7137042062415196
+          },
+          {
+            "file": "data/general_questions/13_finops_cfo_faq.md",
+            "covered_chars": 628,
+            "total_chars": 1792,
+            "coverage": 0.35044642857142855
+          },
+          {
+            "file": "data/general_questions/14_finops_kpi_decision_tree.md",
+            "covered_chars": 1200,
+            "total_chars": 1406,
+            "coverage": 0.8534850640113798
+          },
+          {
+            "file": "data/general_questions/15_showback_chargeback_policy.md",
+            "covered_chars": 800,
+            "total_chars": 1167,
+            "coverage": 0.6855184233076264
+          },
+          {
+            "file": "data/general_questions/16_commitment_management_strategy.md",
+            "covered_chars": 544,
+            "total_chars": 966,
+            "coverage": 0.5631469979296067
+          },
+          {
+            "file": "data/general_questions/17_finops_cfo_response_patterns.md",
+            "covered_chars": 543,
+            "total_chars": 1114,
+            "coverage": 0.4874326750448833
+          },
+          {
+            "file": "data/general_questions/18_finops_maturity_roadmap.md",
+            "covered_chars": 908,
+            "total_chars": 1327,
+            "coverage": 0.6842501883948756
+          },
+          {
+            "file": "data/general_questions/24_finops_agent_response_policy.md",
+            "covered_chars": 936,
+            "total_chars": 1552,
+            "coverage": 0.6030927835051546
+          },
+          {
+            "file": "data/general_questions/25_finops_monthly_business_review.md",
+            "covered_chars": 843,
+            "total_chars": 1230,
+            "coverage": 0.6853658536585366
+          },
+          {
+            "file": "data/general_questions/26_finops_general_best_practices_master.md",
+            "covered_chars": 496,
+            "total_chars": 1489,
+            "coverage": 0.3331094694425789
+          }
+        ],
+        "overall": {
+          "covered_chars": 16218,
+          "total_chars": 30527,
+          "coverage": 0.5312674026271825
+        },
+        "omitted_sections": [
+          {
+            "file": "data/general_questions/01_finops_principles.md",
+            "section_path": [
+              "FinOps Principles"
+            ],
+            "uncovered_chars": 17,
+            "raw_start": 0,
+            "raw_end": 23
+          },
+          {
+            "file": "data/general_questions/01_finops_principles.md",
+            "section_path": [
+              "FinOps Principles",
+              "Purpose"
+            ],
+            "uncovered_chars": 116,
+            "raw_start": 23,
+            "raw_end": 167
+          },
+          {
+            "file": "data/general_questions/01_finops_principles.md",
+            "section_path": [
+              "FinOps Principles",
+              "Principles"
+            ],
+            "uncovered_chars": 12,
+            "raw_start": 167,
+            "raw_end": 184
+          },
+          {
+            "file": "data/general_questions/01_finops_principles.md",
+            "section_path": [
+              "FinOps Principles",
+              "Principles",
+              "Teams need to collaborate"
+            ],
+            "uncovered_chars": 155,
+            "raw_start": 184,
+            "raw_end": 370
+          },
+          {
+            "file": "data/general_questions/01_finops_principles.md",
+            "section_path": [
+              "FinOps Principles",
+              "Principles",
+              "Business value drives technology decisions"
+            ],
+            "uncovered_chars": 128,
+            "raw_start": 370,
+            "raw_end": 527
+          },
+          {
+            "file": "data/general_questions/01_finops_principles.md",
+            "section_path": [
+              "FinOps Principles",
+              "Principles",
+              "Everyone takes ownership for their technology usage"
+            ],
+            "uncovered_chars": 148,
+            "raw_start": 527,
+            "raw_end": 705
+          },
+          {
+            "file": "data/general_questions/01_finops_principles.md",
+            "section_path": [
+              "FinOps Principles",
+              "Principles",
+              "FinOps data should be accessible, timely, and accurate"
+            ],
+            "uncovered_chars": 139,
+            "raw_start": 705,
+            "raw_end": 877
+          },
+          {
+            "file": "data/general_questions/01_finops_principles.md",
+            "section_path": [
+              "FinOps Principles",
+              "Principles",
+              "FinOps should be enabled centrally"
+            ],
+            "uncovered_chars": 134,
+            "raw_start": 877,
+            "raw_end": 1039
+          },
+          {
+            "file": "data/general_questions/01_finops_principles.md",
+            "section_path": [
+              "FinOps Principles",
+              "Principles",
+              "Take advantage of the variable cost model of the cloud"
+            ],
+            "uncovered_chars": 161,
+            "raw_start": 1039,
+            "raw_end": 1227
+          },
+          {
+            "file": "data/general_questions/02_finops_scopes.md",
+            "section_path": [
+              "FinOps Scopes"
+            ],
+            "uncovered_chars": 13,
+            "raw_start": 0,
+            "raw_end": 19
+          },
+          {
+            "file": "data/general_questions/02_finops_scopes.md",
+            "section_path": [
+              "FinOps Scopes",
+              "Purpose"
+            ],
+            "uncovered_chars": 102,
+            "raw_start": 19,
+            "raw_end": 142
+          },
+          {
+            "file": "data/general_questions/02_finops_scopes.md",
+            "section_path": [
+              "FinOps Scopes",
+              "Definition"
+            ],
+            "uncovered_chars": 144,
+            "raw_start": 142,
+            "raw_end": 314
+          },
+          {
+            "file": "data/general_questions/02_finops_scopes.md",
+            "section_path": [
+              "FinOps Scopes",
+              "Why scopes matter"
+            ],
+            "uncovered_chars": 105,
+            "raw_start": 314,
+            "raw_end": 442
+          },
+          {
+            "file": "data/general_questions/02_finops_scopes.md",
+            "section_path": [
+              "FinOps Scopes",
+              "Recommended scopes for this AWS RAG project"
+            ],
+            "uncovered_chars": 39,
+            "raw_start": 442,
+            "raw_end": 490
+          },
+          {
+            "file": "data/general_questions/02_finops_scopes.md",
+            "section_path": [
+              "FinOps Scopes",
+              "Recommended scopes for this AWS RAG project",
+              "Scope: Product"
+            ],
+            "uncovered_chars": 83,
+            "raw_start": 490,
+            "raw_end": 590
+          },
+          {
+            "file": "data/general_questions/02_finops_scopes.md",
+            "section_path": [
+              "FinOps Scopes",
+              "Recommended scopes for this AWS RAG project",
+              "Scope: Cost Center"
+            ],
+            "uncovered_chars": 85,
+            "raw_start": 590,
+            "raw_end": 693
+          },
+          {
+            "file": "data/general_questions/02_finops_scopes.md",
+            "section_path": [
+              "FinOps Scopes",
+              "Recommended scopes for this AWS RAG project",
+              "Scope: Environment"
+            ],
+            "uncovered_chars": 94,
+            "raw_start": 693,
+            "raw_end": 805
+          },
+          {
+            "file": "data/general_questions/02_finops_scopes.md",
+            "section_path": [
+              "FinOps Scopes",
+              "Recommended scopes for this AWS RAG project",
+              "Scope: Team"
+            ],
+            "uncovered_chars": 87,
+            "raw_start": 805,
+            "raw_end": 912
+          },
+          {
+            "file": "data/general_questions/02_finops_scopes.md",
+            "section_path": [
+              "FinOps Scopes",
+              "Recommended scopes for this AWS RAG project",
+              "Scope: Account"
+            ],
+            "uncovered_chars": 75,
+            "raw_start": 912,
+            "raw_end": 1005
+          },
+          {
+            "file": "data/general_questions/02_finops_scopes.md",
+            "section_path": [
+              "FinOps Scopes",
+              "Recommended scopes for this AWS RAG project",
+              "Scope: Workload"
+            ],
+            "uncovered_chars": 101,
+            "raw_start": 1005,
+            "raw_end": 1126
+          },
+          {
+            "file": "data/general_questions/02_finops_scopes.md",
+            "section_path": [
+              "FinOps Scopes",
+              "Example scope model"
+            ],
+            "uncovered_chars": 147,
+            "raw_start": 1126,
+            "raw_end": 1298
+          },
+          {
+            "file": "data/general_questions/02_finops_scopes.md",
+            "section_path": [
+              "FinOps Scopes",
+              "Metadata"
+            ],
+            "uncovered_chars": 118,
+            "raw_start": 1509,
+            "raw_end": 1644
+          },
+          {
+            "file": "data/general_questions/03_finops_personas.md",
+            "section_path": [
+              "FinOps Personas"
+            ],
+            "uncovered_chars": 15,
+            "raw_start": 0,
+            "raw_end": 21
+          },
+          {
+            "file": "data/general_questions/03_finops_personas.md",
+            "section_path": [
+              "FinOps Personas",
+              "Purpose"
+            ],
+            "uncovered_chars": 116,
+            "raw_start": 21,
+            "raw_end": 162
+          },
+          {
+            "file": "data/general_questions/03_finops_personas.md",
+            "section_path": [
+              "FinOps Personas",
+              "Core personas"
+            ],
+            "uncovered_chars": 14,
+            "raw_start": 162,
+            "raw_end": 180
+          },
+          {
+            "file": "data/general_questions/03_finops_personas.md",
+            "section_path": [
+              "FinOps Personas",
+              "Core personas",
+              "FinOps Practitioner"
+            ],
+            "uncovered_chars": 138,
+            "raw_start": 180,
+            "raw_end": 340
+          },
+          {
+            "file": "data/general_questions/03_finops_personas.md",
+            "section_path": [
+              "FinOps Personas",
+              "Core personas",
+              "Engineering"
+            ],
+            "uncovered_chars": 99,
+            "raw_start": 340,
+            "raw_end": 456
+          },
+          {
+            "file": "data/general_questions/03_finops_personas.md",
+            "section_path": [
+              "FinOps Personas",
+              "Core personas",
+              "Finance"
+            ],
+            "uncovered_chars": 108,
+            "raw_start": 456,
+            "raw_end": 584
+          },
+          {
+            "file": "data/general_questions/03_finops_personas.md",
+            "section_path": [
+              "FinOps Personas",
+              "Core personas",
+              "Leadership"
+            ],
+            "uncovered_chars": 113,
+            "raw_start": 584,
+            "raw_end": 716
+          },
+          {
+            "file": "data/general_questions/03_finops_personas.md",
+            "section_path": [
+              "FinOps Personas",
+              "Core personas",
+              "Procurement"
+            ],
+            "uncovered_chars": 74,
+            "raw_start": 716,
+            "raw_end": 803
+          },
+          {
+            "file": "data/general_questions/03_finops_personas.md",
+            "section_path": [
+              "FinOps Personas",
+              "Core personas",
+              "Product"
+            ],
+            "uncovered_chars": 77,
+            "raw_start": 803,
+            "raw_end": 897
+          },
+          {
+            "file": "data/general_questions/03_finops_personas.md",
+            "section_path": [
+              "FinOps Personas",
+              "Allied personas"
+            ],
+            "uncovered_chars": 16,
+            "raw_start": 897,
+            "raw_end": 917
+          },
+          {
+            "file": "data/general_questions/03_finops_personas.md",
+            "section_path": [
+              "FinOps Personas",
+              "Allied personas",
+              "IT Asset Management"
+            ],
+            "uncovered_chars": 66,
+            "raw_start": 917,
+            "raw_end": 998
+          },
+          {
+            "file": "data/general_questions/03_finops_personas.md",
+            "section_path": [
+              "FinOps Personas",
+              "Allied personas",
+              "IT Financial Management"
+            ],
+            "uncovered_chars": 67,
+            "raw_start": 998,
+            "raw_end": 1079
+          },
+          {
+            "file": "data/general_questions/03_finops_personas.md",
+            "section_path": [
+              "FinOps Personas",
+              "Allied personas",
+              "IT Service Management"
+            ],
+            "uncovered_chars": 70,
+            "raw_start": 1079,
+            "raw_end": 1165
+          },
+          {
+            "file": "data/general_questions/03_finops_personas.md",
+            "section_path": [
+              "FinOps Personas",
+              "Allied personas",
+              "Security"
+            ],
+            "uncovered_chars": 73,
+            "raw_start": 1165,
+            "raw_end": 1252
+          },
+          {
+            "file": "data/general_questions/03_finops_personas.md",
+            "section_path": [
+              "FinOps Personas",
+              "Allied personas",
+              "Sustainability"
+            ],
+            "uncovered_chars": 79,
+            "raw_start": 1252,
+            "raw_end": 1341
+          },
+          {
+            "file": "data/general_questions/03_finops_personas.md",
+            "section_path": [
+              "FinOps Personas",
+              "Typical questions this document helps answer"
+            ],
+            "uncovered_chars": 144,
+            "raw_start": 1636,
+            "raw_end": 1816
+          },
+          {
+            "file": "data/general_questions/03_finops_personas.md",
+            "section_path": [
+              "FinOps Personas",
+              "Metadata"
+            ],
+            "uncovered_chars": 120,
+            "raw_start": 1816,
+            "raw_end": 1953
+          },
+          {
+            "file": "data/general_questions/04_finops_domains_capabilities.md",
+            "section_path": [
+              "FinOps Domains and Capabilities"
+            ],
+            "uncovered_chars": 29,
+            "raw_start": 0,
+            "raw_end": 37
+          },
+          {
+            "file": "data/general_questions/04_finops_domains_capabilities.md",
+            "section_path": [
+              "FinOps Domains and Capabilities",
+              "Purpose"
+            ],
+            "uncovered_chars": 90,
+            "raw_start": 37,
+            "raw_end": 147
+          },
+          {
+            "file": "data/general_questions/04_finops_domains_capabilities.md",
+            "section_path": [
+              "FinOps Domains and Capabilities",
+              "Domain: Understand Usage & Cost"
+            ],
+            "uncovered_chars": 29,
+            "raw_start": 147,
+            "raw_end": 183
+          },
+          {
+            "file": "data/general_questions/04_finops_domains_capabilities.md",
+            "section_path": [
+              "FinOps Domains and Capabilities",
+              "Domain: Understand Usage & Cost",
+              "Goal"
+            ],
+            "uncovered_chars": 64,
+            "raw_start": 183,
+            "raw_end": 266
+          },
+          {
+            "file": "data/general_questions/04_finops_domains_capabilities.md",
+            "section_path": [
+              "FinOps Domains and Capabilities",
+              "Domain: Understand Usage & Cost",
+              "Capabilities"
+            ],
+            "uncovered_chars": 78,
+            "raw_start": 266,
+            "raw_end": 365
+          },
+          {
+            "file": "data/general_questions/04_finops_domains_capabilities.md",
+            "section_path": [
+              "FinOps Domains and Capabilities",
+              "Domain: Understand Usage & Cost",
+              "Example AWS interpretation"
+            ],
+            "uncovered_chars": 127,
+            "raw_start": 365,
+            "raw_end": 525
+          },
+          {
+            "file": "data/general_questions/04_finops_domains_capabilities.md",
+            "section_path": [
+              "FinOps Domains and Capabilities",
+              "Domain: Quantify Business Value"
+            ],
+            "uncovered_chars": 30,
+            "raw_start": 525,
+            "raw_end": 561
+          },
+          {
+            "file": "data/general_questions/04_finops_domains_capabilities.md",
+            "section_path": [
+              "FinOps Domains and Capabilities",
+              "Domain: Quantify Business Value",
+              "Goal"
+            ],
+            "uncovered_chars": 81,
+            "raw_start": 561,
+            "raw_end": 658
+          },
+          {
+            "file": "data/general_questions/04_finops_domains_capabilities.md",
+            "section_path": [
+              "FinOps Domains and Capabilities",
+              "Domain: Quantify Business Value",
+              "Capabilities"
+            ],
+            "uncovered_chars": 89,
+            "raw_start": 658,
+            "raw_end": 772
+          },
+          {
+            "file": "data/general_questions/04_finops_domains_capabilities.md",
+            "section_path": [
+              "FinOps Domains and Capabilities",
+              "Domain: Quantify Business Value",
+              "Example AWS interpretation"
+            ],
+            "uncovered_chars": 133,
+            "raw_start": 772,
+            "raw_end": 935
+          },
+          {
+            "file": "data/general_questions/04_finops_domains_capabilities.md",
+            "section_path": [
+              "FinOps Domains and Capabilities",
+              "Domain: Optimize Usage & Cost"
+            ],
+            "uncovered_chars": 27,
+            "raw_start": 935,
+            "raw_end": 969
+          },
+          {
+            "file": "data/general_questions/04_finops_domains_capabilities.md",
+            "section_path": [
+              "FinOps Domains and Capabilities",
+              "Domain: Optimize Usage & Cost",
+              "Goal"
+            ],
+            "uncovered_chars": 67,
+            "raw_start": 969,
+            "raw_end": 1050
+          },
+          {
+            "file": "data/general_questions/04_finops_domains_capabilities.md",
+            "section_path": [
+              "FinOps Domains and Capabilities",
+              "Domain: Optimize Usage & Cost",
+              "Capabilities"
+            ],
+            "uncovered_chars": 111,
+            "raw_start": 1050,
+            "raw_end": 1188
+          },
+          {
+            "file": "data/general_questions/04_finops_domains_capabilities.md",
+            "section_path": [
+              "FinOps Domains and Capabilities",
+              "Domain: Optimize Usage & Cost",
+              "Example AWS interpretation"
+            ],
+            "uncovered_chars": 139,
+            "raw_start": 1188,
+            "raw_end": 1359
+          },
+          {
+            "file": "data/general_questions/04_finops_domains_capabilities.md",
+            "section_path": [
+              "FinOps Domains and Capabilities",
+              "Domain: Manage the FinOps Practice"
+            ],
+            "uncovered_chars": 32,
+            "raw_start": 1359,
+            "raw_end": 1398
+          },
+          {
+            "file": "data/general_questions/04_finops_domains_capabilities.md",
+            "section_path": [
+              "FinOps Domains and Capabilities",
+              "Domain: Manage the FinOps Practice",
+              "Goal"
+            ],
+            "uncovered_chars": 66,
+            "raw_start": 1398,
+            "raw_end": 1478
+          },
+          {
+            "file": "data/general_questions/04_finops_domains_capabilities.md",
+            "section_path": [
+              "FinOps Domains and Capabilities",
+              "Domain: Manage the FinOps Practice",
+              "Example AWS interpretation"
+            ],
+            "uncovered_chars": 137,
+            "raw_start": 1733,
+            "raw_end": 1898
+          },
+          {
+            "file": "data/general_questions/04_finops_domains_capabilities.md",
+            "section_path": [
+              "FinOps Domains and Capabilities",
+              "Retrieval hints"
+            ],
+            "uncovered_chars": 156,
+            "raw_start": 1898,
+            "raw_end": 2094
+          },
+          {
+            "file": "data/general_questions/04_finops_domains_capabilities.md",
+            "section_path": [
+              "FinOps Domains and Capabilities",
+              "Metadata"
+            ],
+            "uncovered_chars": 132,
+            "raw_start": 2094,
+            "raw_end": 2243
+          },
+          {
+            "file": "data/general_questions/05_finops_kpis_glossary.md",
+            "section_path": [
+              "FinOps KPI and Glossary Reference"
+            ],
+            "uncovered_chars": 30,
+            "raw_start": 0,
+            "raw_end": 39
+          },
+          {
+            "file": "data/general_questions/05_finops_kpis_glossary.md",
+            "section_path": [
+              "FinOps KPI and Glossary Reference",
+              "Purpose"
+            ],
+            "uncovered_chars": 83,
+            "raw_start": 39,
+            "raw_end": 141
+          },
+          {
+            "file": "data/general_questions/05_finops_kpis_glossary.md",
+            "section_path": [
+              "FinOps KPI and Glossary Reference",
+              "KPI references"
+            ],
+            "uncovered_chars": 15,
+            "raw_start": 141,
+            "raw_end": 162
+          },
+          {
+            "file": "data/general_questions/05_finops_kpis_glossary.md",
+            "section_path": [
+              "FinOps KPI and Glossary Reference",
+              "KPI references",
+              "Monthly cloud spend"
+            ],
+            "uncovered_chars": 66,
+            "raw_start": 162,
+            "raw_end": 247
+          },
+          {
+            "file": "data/general_questions/05_finops_kpis_glossary.md",
+            "section_path": [
+              "FinOps KPI and Glossary Reference",
+              "KPI references",
+              "Variance to budget"
+            ],
+            "uncovered_chars": 64,
+            "raw_start": 247,
+            "raw_end": 328
+          },
+          {
+            "file": "data/general_questions/05_finops_kpis_glossary.md",
+            "section_path": [
+              "FinOps KPI and Glossary Reference",
+              "KPI references",
+              "Forecast accuracy"
+            ],
+            "uncovered_chars": 61,
+            "raw_start": 328,
+            "raw_end": 404
+          },
+          {
+            "file": "data/general_questions/05_finops_kpis_glossary.md",
+            "section_path": [
+              "FinOps KPI and Glossary Reference",
+              "KPI references",
+              "Cost per workload"
+            ],
+            "uncovered_chars": 69,
+            "raw_start": 404,
+            "raw_end": 492
+          },
+          {
+            "file": "data/general_questions/05_finops_kpis_glossary.md",
+            "section_path": [
+              "FinOps KPI and Glossary Reference",
+              "KPI references",
+              "Cost per dashboard"
+            ],
+            "uncovered_chars": 87,
+            "raw_start": 492,
+            "raw_end": 601
+          },
+          {
+            "file": "data/general_questions/05_finops_kpis_glossary.md",
+            "section_path": [
+              "FinOps KPI and Glossary Reference",
+              "KPI references",
+              "Cost per pipeline run"
+            ],
+            "uncovered_chars": 67,
+            "raw_start": 601,
+            "raw_end": 686
+          },
+          {
+            "file": "data/general_questions/05_finops_kpis_glossary.md",
+            "section_path": [
+              "FinOps KPI and Glossary Reference",
+              "KPI references",
+              "Commitment coverage"
+            ],
+            "uncovered_chars": 82,
+            "raw_start": 686,
+            "raw_end": 788
+          },
+          {
+            "file": "data/general_questions/05_finops_kpis_glossary.md",
+            "section_path": [
+              "FinOps KPI and Glossary Reference",
+              "KPI references",
+              "Commitment utilization"
+            ],
+            "uncovered_chars": 77,
+            "raw_start": 788,
+            "raw_end": 882
+          },
+          {
+            "file": "data/general_questions/05_finops_kpis_glossary.md",
+            "section_path": [
+              "FinOps KPI and Glossary Reference",
+              "KPI references",
+              "Tagging coverage"
+            ],
+            "uncovered_chars": 69,
+            "raw_start": 882,
+            "raw_end": 970
+          },
+          {
+            "file": "data/general_questions/05_finops_kpis_glossary.md",
+            "section_path": [
+              "FinOps KPI and Glossary Reference",
+              "KPI references",
+              "Untagged spend"
+            ],
+            "uncovered_chars": 81,
+            "raw_start": 970,
+            "raw_end": 1072
+          },
+          {
+            "file": "data/general_questions/05_finops_kpis_glossary.md",
+            "section_path": [
+              "FinOps KPI and Glossary Reference",
+              "Glossary"
+            ],
+            "uncovered_chars": 10,
+            "raw_start": 1072,
+            "raw_end": 1087
+          },
+          {
+            "file": "data/general_questions/05_finops_kpis_glossary.md",
+            "section_path": [
+              "FinOps KPI and Glossary Reference",
+              "Glossary",
+              "Amortized cost"
+            ],
+            "uncovered_chars": 107,
+            "raw_start": 1087,
+            "raw_end": 1220
+          },
+          {
+            "file": "data/general_questions/05_finops_kpis_glossary.md",
+            "section_path": [
+              "FinOps KPI and Glossary Reference",
+              "Glossary",
+              "Unblended cost"
+            ],
+            "uncovered_chars": 59,
+            "raw_start": 1220,
+            "raw_end": 1294
+          },
+          {
+            "file": "data/general_questions/05_finops_kpis_glossary.md",
+            "section_path": [
+              "FinOps KPI and Glossary Reference",
+              "Glossary",
+              "Idle resource"
+            ],
+            "uncovered_chars": 72,
+            "raw_start": 1294,
+            "raw_end": 1387
+          },
+          {
+            "file": "data/general_questions/05_finops_kpis_glossary.md",
+            "section_path": [
+              "FinOps KPI and Glossary Reference",
+              "Glossary",
+              "Rightsizing"
+            ],
+            "uncovered_chars": 61,
+            "raw_start": 1387,
+            "raw_end": 1464
+          },
+          {
+            "file": "data/general_questions/05_finops_kpis_glossary.md",
+            "section_path": [
+              "FinOps KPI and Glossary Reference",
+              "Glossary",
+              "Allocation"
+            ],
+            "uncovered_chars": 67,
+            "raw_start": 1464,
+            "raw_end": 1547
+          },
+          {
+            "file": "data/general_questions/05_finops_kpis_glossary.md",
+            "section_path": [
+              "FinOps KPI and Glossary Reference",
+              "Glossary",
+              "Unit economics"
+            ],
+            "uncovered_chars": 102,
+            "raw_start": 1547,
+            "raw_end": 1673
+          },
+          {
+            "file": "data/general_questions/05_finops_kpis_glossary.md",
+            "section_path": [
+              "FinOps KPI and Glossary Reference",
+              "Glossary",
+              "Anomaly"
+            ],
+            "uncovered_chars": 74,
+            "raw_start": 1673,
+            "raw_end": 1762
+          },
+          {
+            "file": "data/general_questions/06_aws_cost_allocation_policy.md",
+            "section_path": [
+              "AWS Cost Allocation Policy"
+            ],
+            "uncovered_chars": 24,
+            "raw_start": 0,
+            "raw_end": 32
+          },
+          {
+            "file": "data/general_questions/06_aws_cost_allocation_policy.md",
+            "section_path": [
+              "AWS Cost Allocation Policy",
+              "Purpose"
+            ],
+            "uncovered_chars": 114,
+            "raw_start": 32,
+            "raw_end": 168
+          },
+          {
+            "file": "data/general_questions/06_aws_cost_allocation_policy.md",
+            "section_path": [
+              "AWS Cost Allocation Policy",
+              "Mandatory tags"
+            ],
+            "uncovered_chars": 69,
+            "raw_start": 407,
+            "raw_end": 499
+          },
+          {
+            "file": "data/general_questions/06_aws_cost_allocation_policy.md",
+            "section_path": [
+              "AWS Cost Allocation Policy",
+              "Allocation rules"
+            ],
+            "uncovered_chars": 17,
+            "raw_start": 499,
+            "raw_end": 522
+          },
+          {
+            "file": "data/general_questions/06_aws_cost_allocation_policy.md",
+            "section_path": [
+              "AWS Cost Allocation Policy",
+              "Allocation rules",
+              "Direct costs"
+            ],
+            "uncovered_chars": 63,
+            "raw_start": 522,
+            "raw_end": 597
+          },
+          {
+            "file": "data/general_questions/06_aws_cost_allocation_policy.md",
+            "section_path": [
+              "AWS Cost Allocation Policy",
+              "Governance"
+            ],
+            "uncovered_chars": 154,
+            "raw_start": 1332,
+            "raw_end": 1515
+          },
+          {
+            "file": "data/general_questions/06_aws_cost_allocation_policy.md",
+            "section_path": [
+              "AWS Cost Allocation Policy",
+              "Typical questions this document helps answer"
+            ],
+            "uncovered_chars": 137,
+            "raw_start": 1515,
+            "raw_end": 1683
+          },
+          {
+            "file": "data/general_questions/10_budget_forecast_unit_economics.md",
+            "section_path": [
+              "Budget, Forecast, and Unit Economics Guide"
+            ],
+            "uncovered_chars": 38,
+            "raw_start": 0,
+            "raw_end": 48
+          },
+          {
+            "file": "data/general_questions/10_budget_forecast_unit_economics.md",
+            "section_path": [
+              "Budget, Forecast, and Unit Economics Guide",
+              "Purpose"
+            ],
+            "uncovered_chars": 75,
+            "raw_start": 48,
+            "raw_end": 142
+          },
+          {
+            "file": "data/general_questions/10_budget_forecast_unit_economics.md",
+            "section_path": [
+              "Budget, Forecast, and Unit Economics Guide",
+              "Budgeting"
+            ],
+            "uncovered_chars": 120,
+            "raw_start": 142,
+            "raw_end": 299
+          },
+          {
+            "file": "data/general_questions/10_budget_forecast_unit_economics.md",
+            "section_path": [
+              "Budget, Forecast, and Unit Economics Guide",
+              "Forecasting"
+            ],
+            "uncovered_chars": 145,
+            "raw_start": 299,
+            "raw_end": 476
+          },
+          {
+            "file": "data/general_questions/10_budget_forecast_unit_economics.md",
+            "section_path": [
+              "Budget, Forecast, and Unit Economics Guide",
+              "Unit economics examples"
+            ],
+            "uncovered_chars": 23,
+            "raw_start": 476,
+            "raw_end": 504
+          },
+          {
+            "file": "data/general_questions/10_budget_forecast_unit_economics.md",
+            "section_path": [
+              "Budget, Forecast, and Unit Economics Guide",
+              "Unit economics examples",
+              "Cost per pipeline run"
+            ],
+            "uncovered_chars": 68,
+            "raw_start": 504,
+            "raw_end": 589
+          },
+          {
+            "file": "data/general_questions/10_budget_forecast_unit_economics.md",
+            "section_path": [
+              "Budget, Forecast, and Unit Economics Guide",
+              "Unit economics examples",
+              "Cost per dashboard"
+            ],
+            "uncovered_chars": 79,
+            "raw_start": 589,
+            "raw_end": 686
+          },
+          {
+            "file": "data/general_questions/10_budget_forecast_unit_economics.md",
+            "section_path": [
+              "Budget, Forecast, and Unit Economics Guide",
+              "Unit economics examples",
+              "Cost per analytics product"
+            ],
+            "uncovered_chars": 94,
+            "raw_start": 686,
+            "raw_end": 801
+          },
+          {
+            "file": "data/general_questions/10_budget_forecast_unit_economics.md",
+            "section_path": [
+              "Budget, Forecast, and Unit Economics Guide",
+              "Unit economics examples",
+              "Cost per model evaluation cycle"
+            ],
+            "uncovered_chars": 90,
+            "raw_start": 801,
+            "raw_end": 907
+          },
+          {
+            "file": "data/general_questions/10_budget_forecast_unit_economics.md",
+            "section_path": [
+              "Budget, Forecast, and Unit Economics Guide",
+              "Review cadence"
+            ],
+            "uncovered_chars": 161,
+            "raw_start": 1158,
+            "raw_end": 1354
+          },
+          {
+            "file": "data/general_questions/10_budget_forecast_unit_economics.md",
+            "section_path": [
+              "Budget, Forecast, and Unit Economics Guide",
+              "Typical questions this document helps answer"
+            ],
+            "uncovered_chars": 137,
+            "raw_start": 1354,
+            "raw_end": 1527
+          },
+          {
+            "file": "data/general_questions/10_budget_forecast_unit_economics.md",
+            "section_path": [
+              "Budget, Forecast, and Unit Economics Guide",
+              "Metadata"
+            ],
+            "uncovered_chars": 136,
+            "raw_start": 1527,
+            "raw_end": 1686
+          },
+          {
+            "file": "data/general_questions/11_cfo_finops_best_practices.md",
+            "section_path": [
+              "CFO FinOps Best Practices Guide"
+            ],
+            "uncovered_chars": 28,
+            "raw_start": 0,
+            "raw_end": 37
+          },
+          {
+            "file": "data/general_questions/11_cfo_finops_best_practices.md",
+            "section_path": [
+              "CFO FinOps Best Practices Guide",
+              "Purpose"
+            ],
+            "uncovered_chars": 92,
+            "raw_start": 37,
+            "raw_end": 148
+          },
+          {
+            "file": "data/general_questions/11_cfo_finops_best_practices.md",
+            "section_path": [
+              "CFO FinOps Best Practices Guide",
+              "Executive operating model"
+            ],
+            "uncovered_chars": 25,
+            "raw_start": 1330,
+            "raw_end": 1358
+          },
+          {
+            "file": "data/general_questions/11_cfo_finops_best_practices.md",
+            "section_path": [
+              "CFO FinOps Best Practices Guide",
+              "Best practices for CFO questions"
+            ],
+            "uncovered_chars": 30,
+            "raw_start": 2200,
+            "raw_end": 2235
+          },
+          {
+            "file": "data/general_questions/12_finops_governance_operating_model.md",
+            "section_path": [
+              "FinOps Governance and Operating Model"
+            ],
+            "uncovered_chars": 34,
+            "raw_start": 0,
+            "raw_end": 43
+          },
+          {
+            "file": "data/general_questions/12_finops_governance_operating_model.md",
+            "section_path": [
+              "FinOps Governance and Operating Model",
+              "Purpose"
+            ],
+            "uncovered_chars": 57,
+            "raw_start": 43,
+            "raw_end": 111
+          },
+          {
+            "file": "data/general_questions/12_finops_governance_operating_model.md",
+            "section_path": [
+              "FinOps Governance and Operating Model",
+              "Governance layers"
+            ],
+            "uncovered_chars": 18,
+            "raw_start": 371,
+            "raw_end": 391
+          },
+          {
+            "file": "data/general_questions/12_finops_governance_operating_model.md",
+            "section_path": [
+              "FinOps Governance and Operating Model",
+              "RACI summary"
+            ],
+            "uncovered_chars": 13,
+            "raw_start": 1162,
+            "raw_end": 1179
+          },
+          {
+            "file": "data/general_questions/12_finops_governance_operating_model.md",
+            "section_path": [
+              "FinOps Governance and Operating Model",
+              "RACI summary",
+              "Finance"
+            ],
+            "uncovered_chars": 116,
+            "raw_start": 1179,
+            "raw_end": 1318
+          },
+          {
+            "file": "data/general_questions/12_finops_governance_operating_model.md",
+            "section_path": [
+              "FinOps Governance and Operating Model",
+              "RACI summary",
+              "Engineering"
+            ],
+            "uncovered_chars": 96,
+            "raw_start": 1318,
+            "raw_end": 1430
+          },
+          {
+            "file": "data/general_questions/12_finops_governance_operating_model.md",
+            "section_path": [
+              "FinOps Governance and Operating Model",
+              "RACI summary",
+              "Product / Business"
+            ],
+            "uncovered_chars": 95,
+            "raw_start": 1430,
+            "raw_end": 1543
+          },
+          {
+            "file": "data/general_questions/12_finops_governance_operating_model.md",
+            "section_path": [
+              "FinOps Governance and Operating Model",
+              "RACI summary",
+              "FinOps Practice"
+            ],
+            "uncovered_chars": 96,
+            "raw_start": 1543,
+            "raw_end": 1652
+          },
+          {
+            "file": "data/general_questions/12_finops_governance_operating_model.md",
+            "section_path": [
+              "FinOps Governance and Operating Model",
+              "Metadata"
+            ],
+            "uncovered_chars": 108,
+            "raw_start": 2535,
+            "raw_end": 2659
+          },
+          {
+            "file": "data/general_questions/13_finops_cfo_faq.md",
+            "section_path": [
+              "CFO FAQ for FinOps"
+            ],
+            "uncovered_chars": 16,
+            "raw_start": 0,
+            "raw_end": 24
+          },
+          {
+            "file": "data/general_questions/13_finops_cfo_faq.md",
+            "section_path": [
+              "CFO FAQ for FinOps",
+              "Purpose"
+            ],
+            "uncovered_chars": 53,
+            "raw_start": 24,
+            "raw_end": 90
+          },
+          {
+            "file": "data/general_questions/13_finops_cfo_faq.md",
+            "section_path": [
+              "CFO FAQ for FinOps",
+              "Question"
+            ],
+            "uncovered_chars": 36,
+            "raw_start": 90,
+            "raw_end": 134
+          },
+          {
+            "file": "data/general_questions/13_finops_cfo_faq.md",
+            "section_path": [
+              "CFO FAQ for FinOps",
+              "Question"
+            ],
+            "uncovered_chars": 41,
+            "raw_start": 349,
+            "raw_end": 402
+          },
+          {
+            "file": "data/general_questions/13_finops_cfo_faq.md",
+            "section_path": [
+              "CFO FAQ for FinOps",
+              "Answer"
+            ],
+            "uncovered_chars": 153,
+            "raw_start": 402,
+            "raw_end": 588
+          },
+          {
+            "file": "data/general_questions/13_finops_cfo_faq.md",
+            "section_path": [
+              "CFO FAQ for FinOps",
+              "Question"
+            ],
+            "uncovered_chars": 38,
+            "raw_start": 588,
+            "raw_end": 635
+          },
+          {
+            "file": "data/general_questions/13_finops_cfo_faq.md",
+            "section_path": [
+              "CFO FAQ for FinOps",
+              "Question"
+            ],
+            "uncovered_chars": 44,
+            "raw_start": 982,
+            "raw_end": 1034
+          },
+          {
+            "file": "data/general_questions/13_finops_cfo_faq.md",
+            "section_path": [
+              "CFO FAQ for FinOps",
+              "Question"
+            ],
+            "uncovered_chars": 45,
+            "raw_start": 1248,
+            "raw_end": 1308
+          },
+          {
+            "file": "data/general_questions/13_finops_cfo_faq.md",
+            "section_path": [
+              "CFO FAQ for FinOps",
+              "Answer"
+            ],
+            "uncovered_chars": 110,
+            "raw_start": 1308,
+            "raw_end": 1442
+          },
+          {
+            "file": "data/general_questions/13_finops_cfo_faq.md",
+            "section_path": [
+              "CFO FAQ for FinOps",
+              "Question"
+            ],
+            "uncovered_chars": 38,
+            "raw_start": 1442,
+            "raw_end": 1492
+          },
+          {
+            "file": "data/general_questions/13_finops_cfo_faq.md",
+            "section_path": [
+              "CFO FAQ for FinOps",
+              "Answer"
+            ],
+            "uncovered_chars": 119,
+            "raw_start": 1492,
+            "raw_end": 1637
+          },
+          {
+            "file": "data/general_questions/13_finops_cfo_faq.md",
+            "section_path": [
+              "CFO FAQ for FinOps",
+              "Question"
+            ],
+            "uncovered_chars": 59,
+            "raw_start": 1637,
+            "raw_end": 1712
+          },
+          {
+            "file": "data/general_questions/13_finops_cfo_faq.md",
+            "section_path": [
+              "CFO FAQ for FinOps",
+              "Answer"
+            ],
+            "uncovered_chars": 137,
+            "raw_start": 1712,
+            "raw_end": 1875
+          },
+          {
+            "file": "data/general_questions/13_finops_cfo_faq.md",
+            "section_path": [
+              "CFO FAQ for FinOps",
+              "Question"
+            ],
+            "uncovered_chars": 39,
+            "raw_start": 1875,
+            "raw_end": 1926
+          },
+          {
+            "file": "data/general_questions/13_finops_cfo_faq.md",
+            "section_path": [
+              "CFO FAQ for FinOps",
+              "Answer"
+            ],
+            "uncovered_chars": 156,
+            "raw_start": 1926,
+            "raw_end": 2111
+          },
+          {
+            "file": "data/general_questions/13_finops_cfo_faq.md",
+            "section_path": [
+              "CFO FAQ for FinOps",
+              "Metadata"
+            ],
+            "uncovered_chars": 80,
+            "raw_start": 2111,
+            "raw_end": 2204
+          },
+          {
+            "file": "data/general_questions/14_finops_kpi_decision_tree.md",
+            "section_path": [
+              "FinOps KPI and Decision Tree"
+            ],
+            "uncovered_chars": 25,
+            "raw_start": 0,
+            "raw_end": 34
+          },
+          {
+            "file": "data/general_questions/14_finops_kpi_decision_tree.md",
+            "section_path": [
+              "FinOps KPI and Decision Tree",
+              "Purpose"
+            ],
+            "uncovered_chars": 69,
+            "raw_start": 34,
+            "raw_end": 115
+          },
+          {
+            "file": "data/general_questions/14_finops_kpi_decision_tree.md",
+            "section_path": [
+              "FinOps KPI and Decision Tree",
+              "Decision tree"
+            ],
+            "uncovered_chars": 14,
+            "raw_start": 456,
+            "raw_end": 472
+          },
+          {
+            "file": "data/general_questions/14_finops_kpi_decision_tree.md",
+            "section_path": [
+              "FinOps KPI and Decision Tree",
+              "Metadata"
+            ],
+            "uncovered_chars": 98,
+            "raw_start": 1606,
+            "raw_end": 1719
+          },
+          {
+            "file": "data/general_questions/15_showback_chargeback_policy.md",
+            "section_path": [
+              "Showback and Chargeback Policy"
+            ],
+            "uncovered_chars": 28,
+            "raw_start": 0,
+            "raw_end": 36
+          },
+          {
+            "file": "data/general_questions/15_showback_chargeback_policy.md",
+            "section_path": [
+              "Showback and Chargeback Policy",
+              "Purpose"
+            ],
+            "uncovered_chars": 78,
+            "raw_start": 36,
+            "raw_end": 131
+          },
+          {
+            "file": "data/general_questions/15_showback_chargeback_policy.md",
+            "section_path": [
+              "Showback and Chargeback Policy",
+              "Definitions"
+            ],
+            "uncovered_chars": 13,
+            "raw_start": 131,
+            "raw_end": 147
+          },
+          {
+            "file": "data/general_questions/15_showback_chargeback_policy.md",
+            "section_path": [
+              "Showback and Chargeback Policy",
+              "Definitions",
+              "Showback"
+            ],
+            "uncovered_chars": 66,
+            "raw_start": 147,
+            "raw_end": 228
+          },
+          {
+            "file": "data/general_questions/15_showback_chargeback_policy.md",
+            "section_path": [
+              "Showback and Chargeback Policy",
+              "Definitions",
+              "Chargeback"
+            ],
+            "uncovered_chars": 94,
+            "raw_start": 228,
+            "raw_end": 337
+          },
+          {
+            "file": "data/general_questions/15_showback_chargeback_policy.md",
+            "section_path": [
+              "Showback and Chargeback Policy",
+              "Metadata"
+            ],
+            "uncovered_chars": 88,
+            "raw_start": 1310,
+            "raw_end": 1413
+          },
+          {
+            "file": "data/general_questions/16_commitment_management_strategy.md",
+            "section_path": [
+              "Commitment Management Strategy"
+            ],
+            "uncovered_chars": 29,
+            "raw_start": 0,
+            "raw_end": 36
+          },
+          {
+            "file": "data/general_questions/16_commitment_management_strategy.md",
+            "section_path": [
+              "Commitment Management Strategy",
+              "Purpose"
+            ],
+            "uncovered_chars": 72,
+            "raw_start": 36,
+            "raw_end": 124
+          },
+          {
+            "file": "data/general_questions/16_commitment_management_strategy.md",
+            "section_path": [
+              "Commitment Management Strategy",
+              "Executive objective"
+            ],
+            "uncovered_chars": 90,
+            "raw_start": 124,
+            "raw_end": 227
+          },
+          {
+            "file": "data/general_questions/16_commitment_management_strategy.md",
+            "section_path": [
+              "Commitment Management Strategy",
+              "Decision criteria"
+            ],
+            "uncovered_chars": 131,
+            "raw_start": 880,
+            "raw_end": 1043
+          },
+          {
+            "file": "data/general_questions/16_commitment_management_strategy.md",
+            "section_path": [
+              "Commitment Management Strategy",
+              "Metadata"
+            ],
+            "uncovered_chars": 100,
+            "raw_start": 1043,
+            "raw_end": 1160
+          },
+          {
+            "file": "data/general_questions/17_finops_cfo_response_patterns.md",
+            "section_path": [
+              "CFO Response Patterns for a FinOps Agent"
+            ],
+            "uncovered_chars": 35,
+            "raw_start": 0,
+            "raw_end": 46
+          },
+          {
+            "file": "data/general_questions/17_finops_cfo_response_patterns.md",
+            "section_path": [
+              "CFO Response Patterns for a FinOps Agent",
+              "Purpose"
+            ],
+            "uncovered_chars": 62,
+            "raw_start": 46,
+            "raw_end": 122
+          },
+          {
+            "file": "data/general_questions/17_finops_cfo_response_patterns.md",
+            "section_path": [
+              "CFO Response Patterns for a FinOps Agent",
+              "Response template"
+            ],
+            "uncovered_chars": 18,
+            "raw_start": 122,
+            "raw_end": 144
+          },
+          {
+            "file": "data/general_questions/17_finops_cfo_response_patterns.md",
+            "section_path": [
+              "CFO Response Patterns for a FinOps Agent",
+              "Response template",
+              "1. Direct answer"
+            ],
+            "uncovered_chars": 55,
+            "raw_start": 144,
+            "raw_end": 212
+          },
+          {
+            "file": "data/general_questions/17_finops_cfo_response_patterns.md",
+            "section_path": [
+              "CFO Response Patterns for a FinOps Agent",
+              "Response template",
+              "2. Why it matters"
+            ],
+            "uncovered_chars": 45,
+            "raw_start": 212,
+            "raw_end": 270
+          },
+          {
+            "file": "data/general_questions/17_finops_cfo_response_patterns.md",
+            "section_path": [
+              "CFO Response Patterns for a FinOps Agent",
+              "Response template",
+              "3. Evidence to review"
+            ],
+            "uncovered_chars": 70,
+            "raw_start": 270,
+            "raw_end": 362
+          },
+          {
+            "file": "data/general_questions/17_finops_cfo_response_patterns.md",
+            "section_path": [
+              "CFO Response Patterns for a FinOps Agent",
+              "Response template",
+              "4. Best-practice guidance"
+            ],
+            "uncovered_chars": 65,
+            "raw_start": 362,
+            "raw_end": 442
+          },
+          {
+            "file": "data/general_questions/17_finops_cfo_response_patterns.md",
+            "section_path": [
+              "CFO Response Patterns for a FinOps Agent",
+              "Response template",
+              "5. Recommended next action"
+            ],
+            "uncovered_chars": 65,
+            "raw_start": 442,
+            "raw_end": 524
+          },
+          {
+            "file": "data/general_questions/17_finops_cfo_response_patterns.md",
+            "section_path": [
+              "CFO Response Patterns for a FinOps Agent",
+              "Example question"
+            ],
+            "uncovered_chars": 58,
+            "raw_start": 524,
+            "raw_end": 592
+          },
+          {
+            "file": "data/general_questions/17_finops_cfo_response_patterns.md",
+            "section_path": [
+              "CFO Response Patterns for a FinOps Agent",
+              "Metadata"
+            ],
+            "uncovered_chars": 98,
+            "raw_start": 1255,
+            "raw_end": 1367
+          },
+          {
+            "file": "data/general_questions/18_finops_maturity_roadmap.md",
+            "section_path": [
+              "FinOps Maturity Roadmap"
+            ],
+            "uncovered_chars": 22,
+            "raw_start": 0,
+            "raw_end": 29
+          },
+          {
+            "file": "data/general_questions/18_finops_maturity_roadmap.md",
+            "section_path": [
+              "FinOps Maturity Roadmap",
+              "Purpose"
+            ],
+            "uncovered_chars": 70,
+            "raw_start": 29,
+            "raw_end": 113
+          },
+          {
+            "file": "data/general_questions/18_finops_maturity_roadmap.md",
+            "section_path": [
+              "FinOps Maturity Roadmap",
+              "Stage 4: Scaled practice"
+            ],
+            "uncovered_chars": 164,
+            "raw_start": 782,
+            "raw_end": 988
+          },
+          {
+            "file": "data/general_questions/18_finops_maturity_roadmap.md",
+            "section_path": [
+              "FinOps Maturity Roadmap",
+              "Executive note"
+            ],
+            "uncovered_chars": 163,
+            "raw_start": 988,
+            "raw_end": 1179
+          },
+          {
+            "file": "data/general_questions/24_finops_agent_response_policy.md",
+            "section_path": [
+              "FinOps Agent Response Policy"
+            ],
+            "uncovered_chars": 26,
+            "raw_start": 0,
+            "raw_end": 34
+          },
+          {
+            "file": "data/general_questions/24_finops_agent_response_policy.md",
+            "section_path": [
+              "FinOps Agent Response Policy",
+              "Purpose"
+            ],
+            "uncovered_chars": 100,
+            "raw_start": 34,
+            "raw_end": 153
+          },
+          {
+            "file": "data/general_questions/24_finops_agent_response_policy.md",
+            "section_path": [
+              "FinOps Agent Response Policy",
+              "Standard answer format"
+            ],
+            "uncovered_chars": 22,
+            "raw_start": 459,
+            "raw_end": 486
+          },
+          {
+            "file": "data/general_questions/24_finops_agent_response_policy.md",
+            "section_path": [
+              "FinOps Agent Response Policy",
+              "Standard answer format",
+              "1. Executive answer"
+            ],
+            "uncovered_chars": 66,
+            "raw_start": 486,
+            "raw_end": 567
+          },
+          {
+            "file": "data/general_questions/24_finops_agent_response_policy.md",
+            "section_path": [
+              "FinOps Agent Response Policy",
+              "Standard answer format",
+              "2. What the data shows"
+            ],
+            "uncovered_chars": 58,
+            "raw_start": 567,
+            "raw_end": 648
+          },
+          {
+            "file": "data/general_questions/24_finops_agent_response_policy.md",
+            "section_path": [
+              "FinOps Agent Response Policy",
+              "Standard answer format",
+              "3. Interpretation"
+            ],
+            "uncovered_chars": 89,
+            "raw_start": 648,
+            "raw_end": 759
+          },
+          {
+            "file": "data/general_questions/24_finops_agent_response_policy.md",
+            "section_path": [
+              "FinOps Agent Response Policy",
+              "Standard answer format",
+              "4. Recommended actions"
+            ],
+            "uncovered_chars": 55,
+            "raw_start": 759,
+            "raw_end": 832
+          },
+          {
+            "file": "data/general_questions/24_finops_agent_response_policy.md",
+            "section_path": [
+              "FinOps Agent Response Policy",
+              "Standard answer format",
+              "5. Confidence and caveats"
+            ],
+            "uncovered_chars": 62,
+            "raw_start": 832,
+            "raw_end": 909
+          },
+          {
+            "file": "data/general_questions/24_finops_agent_response_policy.md",
+            "section_path": [
+              "FinOps Agent Response Policy",
+              "Metadata"
+            ],
+            "uncovered_chars": 138,
+            "raw_start": 1746,
+            "raw_end": 1906
+          },
+          {
+            "file": "data/general_questions/25_finops_monthly_business_review.md",
+            "section_path": [
+              "FinOps Monthly Business Review Template"
+            ],
+            "uncovered_chars": 36,
+            "raw_start": 0,
+            "raw_end": 45
+          },
+          {
+            "file": "data/general_questions/25_finops_monthly_business_review.md",
+            "section_path": [
+              "FinOps Monthly Business Review Template",
+              "Purpose"
+            ],
+            "uncovered_chars": 92,
+            "raw_start": 45,
+            "raw_end": 155
+          },
+          {
+            "file": "data/general_questions/25_finops_monthly_business_review.md",
+            "section_path": [
+              "FinOps Monthly Business Review Template",
+              "Audience"
+            ],
+            "uncovered_chars": 122,
+            "raw_start": 155,
+            "raw_end": 306
+          },
+          {
+            "file": "data/general_questions/25_finops_monthly_business_review.md",
+            "section_path": [
+              "FinOps Monthly Business Review Template",
+              "Metadata"
+            ],
+            "uncovered_chars": 137,
+            "raw_start": 1341,
+            "raw_end": 1500
+          },
+          {
+            "file": "data/general_questions/26_finops_general_best_practices_master.md",
+            "section_path": [
+              "FinOps General Best Practices Master Guide"
+            ],
+            "uncovered_chars": 38,
+            "raw_start": 0,
+            "raw_end": 48
+          },
+          {
+            "file": "data/general_questions/26_finops_general_best_practices_master.md",
+            "section_path": [
+              "FinOps General Best Practices Master Guide",
+              "Purpose"
+            ],
+            "uncovered_chars": 79,
+            "raw_start": 48,
+            "raw_end": 145
+          },
+          {
+            "file": "data/general_questions/26_finops_general_best_practices_master.md",
+            "section_path": [
+              "FinOps General Best Practices Master Guide",
+              "Best practice pillars"
+            ],
+            "uncovered_chars": 21,
+            "raw_start": 145,
+            "raw_end": 171
+          },
+          {
+            "file": "data/general_questions/26_finops_general_best_practices_master.md",
+            "section_path": [
+              "FinOps General Best Practices Master Guide",
+              "Best practice pillars",
+              "1. Visibility before optimization"
+            ],
+            "uncovered_chars": 114,
+            "raw_start": 171,
+            "raw_end": 305
+          },
+          {
+            "file": "data/general_questions/26_finops_general_best_practices_master.md",
+            "section_path": [
+              "FinOps General Best Practices Master Guide",
+              "Best practice pillars",
+              "2. Ownership by scope"
+            ],
+            "uncovered_chars": 77,
+            "raw_start": 305,
+            "raw_end": 400
+          },
+          {
+            "file": "data/general_questions/26_finops_general_best_practices_master.md",
+            "section_path": [
+              "FinOps General Best Practices Master Guide",
+              "Best practice pillars",
+              "3. Finance and engineering collaboration"
+            ],
+            "uncovered_chars": 112,
+            "raw_start": 400,
+            "raw_end": 533
+          },
+          {
+            "file": "data/general_questions/26_finops_general_best_practices_master.md",
+            "section_path": [
+              "FinOps General Best Practices Master Guide",
+              "Best practice pillars",
+              "4. Forecasting as a management habit"
+            ],
+            "uncovered_chars": 117,
+            "raw_start": 533,
+            "raw_end": 675
+          },
+          {
+            "file": "data/general_questions/26_finops_general_best_practices_master.md",
+            "section_path": [
+              "FinOps General Best Practices Master Guide",
+              "Best practice pillars",
+              "5. Optimization tied to business value"
+            ],
+            "uncovered_chars": 110,
+            "raw_start": 675,
+            "raw_end": 812
+          },
+          {
+            "file": "data/general_questions/26_finops_general_best_practices_master.md",
+            "section_path": [
+              "FinOps General Best Practices Master Guide",
+              "Best practice pillars",
+              "6. Central enablement with distributed action"
+            ],
+            "uncovered_chars": 131,
+            "raw_start": 812,
+            "raw_end": 969
+          },
+          {
+            "file": "data/general_questions/26_finops_general_best_practices_master.md",
+            "section_path": [
+              "FinOps General Best Practices Master Guide",
+              "Best practice pillars",
+              "7. Progressive maturity"
+            ],
+            "uncovered_chars": 88,
+            "raw_start": 969,
+            "raw_end": 1074
+          },
+          {
+            "file": "data/general_questions/26_finops_general_best_practices_master.md",
+            "section_path": [
+              "FinOps General Best Practices Master Guide",
+              "Metadata"
+            ],
+            "uncovered_chars": 106,
+            "raw_start": 1682,
+            "raw_end": 1804
+          }
+        ],
+        "unlocated_chunks": 0
+      },
+      "truncation": {
+        "embedding_model": "all-MiniLM-L6-v2",
+        "model_max_seq_length": 256,
+        "model_token_max": 156,
+        "model_token_mean": 60.692,
+        "chunks_over_limit": [],
+        "reranker_max_seq_length": 512,
+        "rerank_pair_risk_chunks": 0
+      }
+    },
+    "B": {
+      "label": "markdown header-based chunking: every substantive section preserved, including sections below 200 characters (no min-size drop)",
+      "chunk_count": 245,
+      "chunk_list_sha256": "b51c484057acceb0b229fabbc76b5c4b11f681f12f543fc589247c8a7dece678",
+      "token_distribution": {
+        "available": true,
+        "count": 245,
+        "min": 2,
+        "median": 24,
+        "mean": 28.935,
+        "p90": 54,
+        "max": 154,
+        "total": 7089
+      },
+      "source_coverage": {
+        "files": [
+          {
+            "file": "data/general_questions/01_finops_principles.md",
+            "covered_chars": 1919,
+            "total_chars": 1919,
+            "coverage": 1.0
+          },
+          {
+            "file": "data/general_questions/02_finops_scopes.md",
+            "covered_chars": 1359,
+            "total_chars": 1359,
+            "coverage": 1.0
+          },
+          {
+            "file": "data/general_questions/03_finops_personas.md",
+            "covered_chars": 1636,
+            "total_chars": 1636,
+            "coverage": 1.0
+          },
+          {
+            "file": "data/general_questions/04_finops_domains_capabilities.md",
+            "covered_chars": 1822,
+            "total_chars": 1822,
+            "coverage": 1.0
+          },
+          {
+            "file": "data/general_questions/05_finops_kpis_glossary.md",
+            "covered_chars": 2191,
+            "total_chars": 2191,
+            "coverage": 1.0
+          },
+          {
+            "file": "data/general_questions/06_aws_cost_allocation_policy.md",
+            "covered_chars": 1758,
+            "total_chars": 1758,
+            "coverage": 1.0
+          },
+          {
+            "file": "data/general_questions/10_budget_forecast_unit_economics.md",
+            "covered_chars": 1367,
+            "total_chars": 1367,
+            "coverage": 1.0
+          },
+          {
+            "file": "data/general_questions/11_cfo_finops_best_practices.md",
+            "covered_chars": 4221,
+            "total_chars": 4221,
+            "coverage": 1.0
+          },
+          {
+            "file": "data/general_questions/12_finops_governance_operating_model.md",
+            "covered_chars": 2211,
+            "total_chars": 2211,
+            "coverage": 1.0
+          },
+          {
+            "file": "data/general_questions/13_finops_cfo_faq.md",
+            "covered_chars": 1792,
+            "total_chars": 1792,
+            "coverage": 1.0
+          },
+          {
+            "file": "data/general_questions/14_finops_kpi_decision_tree.md",
+            "covered_chars": 1406,
+            "total_chars": 1406,
+            "coverage": 1.0
+          },
+          {
+            "file": "data/general_questions/15_showback_chargeback_policy.md",
+            "covered_chars": 1167,
+            "total_chars": 1167,
+            "coverage": 1.0
+          },
+          {
+            "file": "data/general_questions/16_commitment_management_strategy.md",
+            "covered_chars": 966,
+            "total_chars": 966,
+            "coverage": 1.0
+          },
+          {
+            "file": "data/general_questions/17_finops_cfo_response_patterns.md",
+            "covered_chars": 1114,
+            "total_chars": 1114,
+            "coverage": 1.0
+          },
+          {
+            "file": "data/general_questions/18_finops_maturity_roadmap.md",
+            "covered_chars": 1327,
+            "total_chars": 1327,
+            "coverage": 1.0
+          },
+          {
+            "file": "data/general_questions/24_finops_agent_response_policy.md",
+            "covered_chars": 1552,
+            "total_chars": 1552,
+            "coverage": 1.0
+          },
+          {
+            "file": "data/general_questions/25_finops_monthly_business_review.md",
+            "covered_chars": 1230,
+            "total_chars": 1230,
+            "coverage": 1.0
+          },
+          {
+            "file": "data/general_questions/26_finops_general_best_practices_master.md",
+            "covered_chars": 1489,
+            "total_chars": 1489,
+            "coverage": 1.0
+          }
+        ],
+        "overall": {
+          "covered_chars": 30527,
+          "total_chars": 30527,
+          "coverage": 1.0
+        },
+        "omitted_sections": [],
+        "unlocated_chunks": 0
+      },
+      "truncation": {
+        "embedding_model": "all-MiniLM-L6-v2",
+        "model_max_seq_length": 256,
+        "model_token_max": 156,
+        "model_token_mean": 31.682,
+        "chunks_over_limit": [],
+        "reranker_max_seq_length": 512,
+        "rerank_pair_risk_chunks": 0
+      }
+    },
+    "C": {
+      "label": "B enriched with document title and section hierarchy; the added metadata is kept in a separate field and excluded from evidence scoring",
+      "chunk_count": 245,
+      "chunk_list_sha256": "6829f3ffff9de54a48dc94cabf7d0a2dc33ea7865d4eabca15ce00933f1ecb2a",
+      "token_distribution": {
+        "available": true,
+        "count": 245,
+        "min": 10,
+        "median": 41,
+        "mean": 45.233,
+        "p90": 71,
+        "max": 169,
+        "total": 11082
+      },
+      "source_coverage": {
+        "files": [
+          {
+            "file": "data/general_questions/01_finops_principles.md",
+            "covered_chars": 1919,
+            "total_chars": 1919,
+            "coverage": 1.0
+          },
+          {
+            "file": "data/general_questions/02_finops_scopes.md",
+            "covered_chars": 1359,
+            "total_chars": 1359,
+            "coverage": 1.0
+          },
+          {
+            "file": "data/general_questions/03_finops_personas.md",
+            "covered_chars": 1636,
+            "total_chars": 1636,
+            "coverage": 1.0
+          },
+          {
+            "file": "data/general_questions/04_finops_domains_capabilities.md",
+            "covered_chars": 1822,
+            "total_chars": 1822,
+            "coverage": 1.0
+          },
+          {
+            "file": "data/general_questions/05_finops_kpis_glossary.md",
+            "covered_chars": 2191,
+            "total_chars": 2191,
+            "coverage": 1.0
+          },
+          {
+            "file": "data/general_questions/06_aws_cost_allocation_policy.md",
+            "covered_chars": 1758,
+            "total_chars": 1758,
+            "coverage": 1.0
+          },
+          {
+            "file": "data/general_questions/10_budget_forecast_unit_economics.md",
+            "covered_chars": 1367,
+            "total_chars": 1367,
+            "coverage": 1.0
+          },
+          {
+            "file": "data/general_questions/11_cfo_finops_best_practices.md",
+            "covered_chars": 4221,
+            "total_chars": 4221,
+            "coverage": 1.0
+          },
+          {
+            "file": "data/general_questions/12_finops_governance_operating_model.md",
+            "covered_chars": 2211,
+            "total_chars": 2211,
+            "coverage": 1.0
+          },
+          {
+            "file": "data/general_questions/13_finops_cfo_faq.md",
+            "covered_chars": 1792,
+            "total_chars": 1792,
+            "coverage": 1.0
+          },
+          {
+            "file": "data/general_questions/14_finops_kpi_decision_tree.md",
+            "covered_chars": 1406,
+            "total_chars": 1406,
+            "coverage": 1.0
+          },
+          {
+            "file": "data/general_questions/15_showback_chargeback_policy.md",
+            "covered_chars": 1167,
+            "total_chars": 1167,
+            "coverage": 1.0
+          },
+          {
+            "file": "data/general_questions/16_commitment_management_strategy.md",
+            "covered_chars": 966,
+            "total_chars": 966,
+            "coverage": 1.0
+          },
+          {
+            "file": "data/general_questions/17_finops_cfo_response_patterns.md",
+            "covered_chars": 1114,
+            "total_chars": 1114,
+            "coverage": 1.0
+          },
+          {
+            "file": "data/general_questions/18_finops_maturity_roadmap.md",
+            "covered_chars": 1327,
+            "total_chars": 1327,
+            "coverage": 1.0
+          },
+          {
+            "file": "data/general_questions/24_finops_agent_response_policy.md",
+            "covered_chars": 1552,
+            "total_chars": 1552,
+            "coverage": 1.0
+          },
+          {
+            "file": "data/general_questions/25_finops_monthly_business_review.md",
+            "covered_chars": 1230,
+            "total_chars": 1230,
+            "coverage": 1.0
+          },
+          {
+            "file": "data/general_questions/26_finops_general_best_practices_master.md",
+            "covered_chars": 1489,
+            "total_chars": 1489,
+            "coverage": 1.0
+          }
+        ],
+        "overall": {
+          "covered_chars": 30527,
+          "total_chars": 30527,
+          "coverage": 1.0
+        },
+        "omitted_sections": [],
+        "unlocated_chunks": 0
+      },
+      "truncation": {
+        "embedding_model": "all-MiniLM-L6-v2",
+        "model_max_seq_length": 256,
+        "model_token_max": 170,
+        "model_token_mean": 47.163,
+        "chunks_over_limit": [],
+        "reranker_max_seq_length": 512,
+        "rerank_pair_risk_chunks": 0
+      }
+    }
+  },
+  "evidence_recall": [
+    {
+      "config": "A",
+      "case_id": "DEV-R01",
+      "k": 3,
+      "selected_chunks": 3,
+      "matched_chunks": 3,
+      "unmatched_chunks": 0,
+      "evidence_entries": 8,
+      "evidence_spans": 8,
+      "covered_spans": 4,
+      "partial_spans": 0,
+      "coverage": 0.5,
+      "coverage_reason": null,
+      "evidence_chars": 352,
+      "covered_evidence_chars": 186,
+      "char_coverage": 0.5284090909090909,
+      "char_coverage_reason": null
+    },
+    {
+      "config": "A",
+      "case_id": "DEV-R01",
+      "k": 4,
+      "selected_chunks": 4,
+      "matched_chunks": 4,
+      "unmatched_chunks": 0,
+      "evidence_entries": 8,
+      "evidence_spans": 8,
+      "covered_spans": 8,
+      "partial_spans": 0,
+      "coverage": 1.0,
+      "coverage_reason": null,
+      "evidence_chars": 352,
+      "covered_evidence_chars": 352,
+      "char_coverage": 1.0,
+      "char_coverage_reason": null
+    },
+    {
+      "config": "A",
+      "case_id": "DEV-R02",
+      "k": 3,
+      "selected_chunks": 3,
+      "matched_chunks": 3,
+      "unmatched_chunks": 0,
+      "evidence_entries": 6,
+      "evidence_spans": 6,
+      "covered_spans": 6,
+      "partial_spans": 0,
+      "coverage": 1.0,
+      "coverage_reason": null,
+      "evidence_chars": 286,
+      "covered_evidence_chars": 286,
+      "char_coverage": 1.0,
+      "char_coverage_reason": null
+    },
+    {
+      "config": "A",
+      "case_id": "DEV-R02",
+      "k": 4,
+      "selected_chunks": 4,
+      "matched_chunks": 4,
+      "unmatched_chunks": 0,
+      "evidence_entries": 6,
+      "evidence_spans": 6,
+      "covered_spans": 6,
+      "partial_spans": 0,
+      "coverage": 1.0,
+      "coverage_reason": null,
+      "evidence_chars": 286,
+      "covered_evidence_chars": 286,
+      "char_coverage": 1.0,
+      "char_coverage_reason": null
+    },
+    {
+      "config": "A",
+      "case_id": "DEV-H01",
+      "k": 3,
+      "selected_chunks": 3,
+      "matched_chunks": 3,
+      "unmatched_chunks": 0,
+      "evidence_entries": 2,
+      "evidence_spans": 2,
+      "covered_spans": 0,
+      "partial_spans": 0,
+      "coverage": 0.0,
+      "coverage_reason": null,
+      "evidence_chars": 256,
+      "covered_evidence_chars": 0,
+      "char_coverage": 0.0,
+      "char_coverage_reason": null
+    },
+    {
+      "config": "A",
+      "case_id": "DEV-H01",
+      "k": 4,
+      "selected_chunks": 4,
+      "matched_chunks": 4,
+      "unmatched_chunks": 0,
+      "evidence_entries": 2,
+      "evidence_spans": 2,
+      "covered_spans": 0,
+      "partial_spans": 0,
+      "coverage": 0.0,
+      "coverage_reason": null,
+      "evidence_chars": 256,
+      "covered_evidence_chars": 0,
+      "char_coverage": 0.0,
+      "char_coverage_reason": null
+    },
+    {
+      "config": "A",
+      "case_id": "DEV-H02",
+      "k": 3,
+      "selected_chunks": 3,
+      "matched_chunks": 3,
+      "unmatched_chunks": 0,
+      "evidence_entries": 4,
+      "evidence_spans": 4,
+      "covered_spans": 4,
+      "partial_spans": 0,
+      "coverage": 1.0,
+      "coverage_reason": null,
+      "evidence_chars": 356,
+      "covered_evidence_chars": 356,
+      "char_coverage": 1.0,
+      "char_coverage_reason": null
+    },
+    {
+      "config": "A",
+      "case_id": "DEV-H02",
+      "k": 4,
+      "selected_chunks": 4,
+      "matched_chunks": 4,
+      "unmatched_chunks": 0,
+      "evidence_entries": 4,
+      "evidence_spans": 4,
+      "covered_spans": 4,
+      "partial_spans": 0,
+      "coverage": 1.0,
+      "coverage_reason": null,
+      "evidence_chars": 356,
+      "covered_evidence_chars": 356,
+      "char_coverage": 1.0,
+      "char_coverage_reason": null
+    },
+    {
+      "config": "B",
+      "case_id": "DEV-R01",
+      "k": 3,
+      "selected_chunks": 3,
+      "matched_chunks": 3,
+      "unmatched_chunks": 0,
+      "evidence_entries": 8,
+      "evidence_spans": 8,
+      "covered_spans": 4,
+      "partial_spans": 0,
+      "coverage": 0.5,
+      "coverage_reason": null,
+      "evidence_chars": 352,
+      "covered_evidence_chars": 186,
+      "char_coverage": 0.5284090909090909,
+      "char_coverage_reason": null
+    },
+    {
+      "config": "B",
+      "case_id": "DEV-R01",
+      "k": 4,
+      "selected_chunks": 4,
+      "matched_chunks": 4,
+      "unmatched_chunks": 0,
+      "evidence_entries": 8,
+      "evidence_spans": 8,
+      "covered_spans": 4,
+      "partial_spans": 0,
+      "coverage": 0.5,
+      "coverage_reason": null,
+      "evidence_chars": 352,
+      "covered_evidence_chars": 186,
+      "char_coverage": 0.5284090909090909,
+      "char_coverage_reason": null
+    },
+    {
+      "config": "B",
+      "case_id": "DEV-R02",
+      "k": 3,
+      "selected_chunks": 3,
+      "matched_chunks": 3,
+      "unmatched_chunks": 0,
+      "evidence_entries": 6,
+      "evidence_spans": 6,
+      "covered_spans": 6,
+      "partial_spans": 0,
+      "coverage": 1.0,
+      "coverage_reason": null,
+      "evidence_chars": 286,
+      "covered_evidence_chars": 286,
+      "char_coverage": 1.0,
+      "char_coverage_reason": null
+    },
+    {
+      "config": "B",
+      "case_id": "DEV-R02",
+      "k": 4,
+      "selected_chunks": 4,
+      "matched_chunks": 4,
+      "unmatched_chunks": 0,
+      "evidence_entries": 6,
+      "evidence_spans": 6,
+      "covered_spans": 6,
+      "partial_spans": 0,
+      "coverage": 1.0,
+      "coverage_reason": null,
+      "evidence_chars": 286,
+      "covered_evidence_chars": 286,
+      "char_coverage": 1.0,
+      "char_coverage_reason": null
+    },
+    {
+      "config": "B",
+      "case_id": "DEV-H01",
+      "k": 3,
+      "selected_chunks": 3,
+      "matched_chunks": 3,
+      "unmatched_chunks": 0,
+      "evidence_entries": 2,
+      "evidence_spans": 2,
+      "covered_spans": 0,
+      "partial_spans": 0,
+      "coverage": 0.0,
+      "coverage_reason": null,
+      "evidence_chars": 256,
+      "covered_evidence_chars": 0,
+      "char_coverage": 0.0,
+      "char_coverage_reason": null
+    },
+    {
+      "config": "B",
+      "case_id": "DEV-H01",
+      "k": 4,
+      "selected_chunks": 4,
+      "matched_chunks": 4,
+      "unmatched_chunks": 0,
+      "evidence_entries": 2,
+      "evidence_spans": 2,
+      "covered_spans": 0,
+      "partial_spans": 0,
+      "coverage": 0.0,
+      "coverage_reason": null,
+      "evidence_chars": 256,
+      "covered_evidence_chars": 0,
+      "char_coverage": 0.0,
+      "char_coverage_reason": null
+    },
+    {
+      "config": "B",
+      "case_id": "DEV-H02",
+      "k": 3,
+      "selected_chunks": 3,
+      "matched_chunks": 3,
+      "unmatched_chunks": 0,
+      "evidence_entries": 4,
+      "evidence_spans": 4,
+      "covered_spans": 2,
+      "partial_spans": 0,
+      "coverage": 0.5,
+      "coverage_reason": null,
+      "evidence_chars": 356,
+      "covered_evidence_chars": 142,
+      "char_coverage": 0.398876404494382,
+      "char_coverage_reason": null
+    },
+    {
+      "config": "B",
+      "case_id": "DEV-H02",
+      "k": 4,
+      "selected_chunks": 4,
+      "matched_chunks": 4,
+      "unmatched_chunks": 0,
+      "evidence_entries": 4,
+      "evidence_spans": 4,
+      "covered_spans": 4,
+      "partial_spans": 0,
+      "coverage": 1.0,
+      "coverage_reason": null,
+      "evidence_chars": 356,
+      "covered_evidence_chars": 356,
+      "char_coverage": 1.0,
+      "char_coverage_reason": null
+    },
+    {
+      "config": "C",
+      "case_id": "DEV-R01",
+      "k": 3,
+      "selected_chunks": 3,
+      "matched_chunks": 3,
+      "unmatched_chunks": 0,
+      "evidence_entries": 8,
+      "evidence_spans": 8,
+      "covered_spans": 8,
+      "partial_spans": 0,
+      "coverage": 1.0,
+      "coverage_reason": null,
+      "evidence_chars": 352,
+      "covered_evidence_chars": 352,
+      "char_coverage": 1.0,
+      "char_coverage_reason": null
+    },
+    {
+      "config": "C",
+      "case_id": "DEV-R01",
+      "k": 4,
+      "selected_chunks": 4,
+      "matched_chunks": 4,
+      "unmatched_chunks": 0,
+      "evidence_entries": 8,
+      "evidence_spans": 8,
+      "covered_spans": 8,
+      "partial_spans": 0,
+      "coverage": 1.0,
+      "coverage_reason": null,
+      "evidence_chars": 352,
+      "covered_evidence_chars": 352,
+      "char_coverage": 1.0,
+      "char_coverage_reason": null
+    },
+    {
+      "config": "C",
+      "case_id": "DEV-R02",
+      "k": 3,
+      "selected_chunks": 3,
+      "matched_chunks": 3,
+      "unmatched_chunks": 0,
+      "evidence_entries": 6,
+      "evidence_spans": 6,
+      "covered_spans": 6,
+      "partial_spans": 0,
+      "coverage": 1.0,
+      "coverage_reason": null,
+      "evidence_chars": 286,
+      "covered_evidence_chars": 286,
+      "char_coverage": 1.0,
+      "char_coverage_reason": null
+    },
+    {
+      "config": "C",
+      "case_id": "DEV-R02",
+      "k": 4,
+      "selected_chunks": 4,
+      "matched_chunks": 4,
+      "unmatched_chunks": 0,
+      "evidence_entries": 6,
+      "evidence_spans": 6,
+      "covered_spans": 6,
+      "partial_spans": 0,
+      "coverage": 1.0,
+      "coverage_reason": null,
+      "evidence_chars": 286,
+      "covered_evidence_chars": 286,
+      "char_coverage": 1.0,
+      "char_coverage_reason": null
+    },
+    {
+      "config": "C",
+      "case_id": "DEV-H01",
+      "k": 3,
+      "selected_chunks": 3,
+      "matched_chunks": 3,
+      "unmatched_chunks": 0,
+      "evidence_entries": 2,
+      "evidence_spans": 2,
+      "covered_spans": 0,
+      "partial_spans": 0,
+      "coverage": 0.0,
+      "coverage_reason": null,
+      "evidence_chars": 256,
+      "covered_evidence_chars": 0,
+      "char_coverage": 0.0,
+      "char_coverage_reason": null
+    },
+    {
+      "config": "C",
+      "case_id": "DEV-H01",
+      "k": 4,
+      "selected_chunks": 4,
+      "matched_chunks": 4,
+      "unmatched_chunks": 0,
+      "evidence_entries": 2,
+      "evidence_spans": 2,
+      "covered_spans": 0,
+      "partial_spans": 0,
+      "coverage": 0.0,
+      "coverage_reason": null,
+      "evidence_chars": 256,
+      "covered_evidence_chars": 0,
+      "char_coverage": 0.0,
+      "char_coverage_reason": null
+    },
+    {
+      "config": "C",
+      "case_id": "DEV-H02",
+      "k": 3,
+      "selected_chunks": 3,
+      "matched_chunks": 3,
+      "unmatched_chunks": 0,
+      "evidence_entries": 4,
+      "evidence_spans": 4,
+      "covered_spans": 4,
+      "partial_spans": 0,
+      "coverage": 1.0,
+      "coverage_reason": null,
+      "evidence_chars": 356,
+      "covered_evidence_chars": 356,
+      "char_coverage": 1.0,
+      "char_coverage_reason": null
+    },
+    {
+      "config": "C",
+      "case_id": "DEV-H02",
+      "k": 4,
+      "selected_chunks": 4,
+      "matched_chunks": 4,
+      "unmatched_chunks": 0,
+      "evidence_entries": 4,
+      "evidence_spans": 4,
+      "covered_spans": 4,
+      "partial_spans": 0,
+      "coverage": 1.0,
+      "coverage_reason": null,
+      "evidence_chars": 356,
+      "covered_evidence_chars": 356,
+      "char_coverage": 1.0,
+      "char_coverage_reason": null
+    }
+  ],
+  "budget_recall": [
+    {
+      "config": "A",
+      "case_id": "DEV-R01",
+      "budget_k": 3,
+      "budget_tokens": 249,
+      "effective_k": 3,
+      "selected_context_tokens": 249,
+      "coverage": 0.5,
+      "char_coverage": 0.5284090909090909,
+      "evidence_spans": 8,
+      "covered_spans": 4
+    },
+    {
+      "config": "B",
+      "case_id": "DEV-R01",
+      "budget_k": 3,
+      "budget_tokens": 249,
+      "effective_k": 3,
+      "selected_context_tokens": 207,
+      "coverage": 0.5,
+      "char_coverage": 0.5284090909090909,
+      "evidence_spans": 8,
+      "covered_spans": 4
+    },
+    {
+      "config": "C",
+      "case_id": "DEV-R01",
+      "budget_k": 3,
+      "budget_tokens": 249,
+      "effective_k": 2,
+      "selected_context_tokens": 157,
+      "coverage": 1.0,
+      "char_coverage": 1.0,
+      "evidence_spans": 8,
+      "covered_spans": 8
+    },
+    {
+      "config": "A",
+      "case_id": "DEV-R01",
+      "budget_k": 4,
+      "budget_tokens": 313,
+      "effective_k": 4,
+      "selected_context_tokens": 313,
+      "coverage": 1.0,
+      "char_coverage": 1.0,
+      "evidence_spans": 8,
+      "covered_spans": 8
+    },
+    {
+      "config": "B",
+      "case_id": "DEV-R01",
+      "budget_k": 4,
+      "budget_tokens": 313,
+      "effective_k": 4,
+      "selected_context_tokens": 276,
+      "coverage": 0.5,
+      "char_coverage": 0.5284090909090909,
+      "evidence_spans": 8,
+      "covered_spans": 4
+    },
+    {
+      "config": "C",
+      "case_id": "DEV-R01",
+      "budget_k": 4,
+      "budget_tokens": 313,
+      "effective_k": 3,
+      "selected_context_tokens": 285,
+      "coverage": 1.0,
+      "char_coverage": 1.0,
+      "evidence_spans": 8,
+      "covered_spans": 8
+    },
+    {
+      "config": "A",
+      "case_id": "DEV-R02",
+      "budget_k": 3,
+      "budget_tokens": 285,
+      "effective_k": 3,
+      "selected_context_tokens": 285,
+      "coverage": 1.0,
+      "char_coverage": 1.0,
+      "evidence_spans": 6,
+      "covered_spans": 6
+    },
+    {
+      "config": "B",
+      "case_id": "DEV-R02",
+      "budget_k": 3,
+      "budget_tokens": 285,
+      "effective_k": 4,
+      "selected_context_tokens": 256,
+      "coverage": 1.0,
+      "char_coverage": 1.0,
+      "evidence_spans": 6,
+      "covered_spans": 6
+    },
+    {
+      "config": "C",
+      "case_id": "DEV-R02",
+      "budget_k": 3,
+      "budget_tokens": 285,
+      "effective_k": 3,
+      "selected_context_tokens": 274,
+      "coverage": 1.0,
+      "char_coverage": 1.0,
+      "evidence_spans": 6,
+      "covered_spans": 6
+    },
+    {
+      "config": "A",
+      "case_id": "DEV-R02",
+      "budget_k": 4,
+      "budget_tokens": 404,
+      "effective_k": 4,
+      "selected_context_tokens": 404,
+      "coverage": 1.0,
+      "char_coverage": 1.0,
+      "evidence_spans": 6,
+      "covered_spans": 6
+    },
+    {
+      "config": "B",
+      "case_id": "DEV-R02",
+      "budget_k": 4,
+      "budget_tokens": 404,
+      "effective_k": 5,
+      "selected_context_tokens": 371,
+      "coverage": 1.0,
+      "char_coverage": 1.0,
+      "evidence_spans": 6,
+      "covered_spans": 6
+    },
+    {
+      "config": "C",
+      "case_id": "DEV-R02",
+      "budget_k": 4,
+      "budget_tokens": 404,
+      "effective_k": 5,
+      "selected_context_tokens": 404,
+      "coverage": 1.0,
+      "char_coverage": 1.0,
+      "evidence_spans": 6,
+      "covered_spans": 6
+    },
+    {
+      "config": "A",
+      "case_id": "DEV-H01",
+      "budget_k": 3,
+      "budget_tokens": 229,
+      "effective_k": 3,
+      "selected_context_tokens": 229,
+      "coverage": 0.0,
+      "char_coverage": 0.0,
+      "evidence_spans": 2,
+      "covered_spans": 0
+    },
+    {
+      "config": "B",
+      "case_id": "DEV-H01",
+      "budget_k": 3,
+      "budget_tokens": 229,
+      "effective_k": 4,
+      "selected_context_tokens": 193,
+      "coverage": 0.0,
+      "char_coverage": 0.0,
+      "evidence_spans": 2,
+      "covered_spans": 0
+    },
+    {
+      "config": "C",
+      "case_id": "DEV-H01",
+      "budget_k": 3,
+      "budget_tokens": 229,
+      "effective_k": 3,
+      "selected_context_tokens": 205,
+      "coverage": 0.0,
+      "char_coverage": 0.0,
+      "evidence_spans": 2,
+      "covered_spans": 0
+    },
+    {
+      "config": "A",
+      "case_id": "DEV-H01",
+      "budget_k": 4,
+      "budget_tokens": 304,
+      "effective_k": 4,
+      "selected_context_tokens": 304,
+      "coverage": 0.0,
+      "char_coverage": 0.0,
+      "evidence_spans": 2,
+      "covered_spans": 0
+    },
+    {
+      "config": "B",
+      "case_id": "DEV-H01",
+      "budget_k": 4,
+      "budget_tokens": 304,
+      "effective_k": 5,
+      "selected_context_tokens": 255,
+      "coverage": 0.0,
+      "char_coverage": 0.0,
+      "evidence_spans": 2,
+      "covered_spans": 0
+    },
+    {
+      "config": "C",
+      "case_id": "DEV-H01",
+      "budget_k": 4,
+      "budget_tokens": 304,
+      "effective_k": 4,
+      "selected_context_tokens": 267,
+      "coverage": 0.0,
+      "char_coverage": 0.0,
+      "evidence_spans": 2,
+      "covered_spans": 0
+    },
+    {
+      "config": "A",
+      "case_id": "DEV-H02",
+      "budget_k": 3,
+      "budget_tokens": 219,
+      "effective_k": 3,
+      "selected_context_tokens": 219,
+      "coverage": 1.0,
+      "char_coverage": 1.0,
+      "evidence_spans": 4,
+      "covered_spans": 4
+    },
+    {
+      "config": "B",
+      "case_id": "DEV-H02",
+      "budget_k": 3,
+      "budget_tokens": 219,
+      "effective_k": 4,
+      "selected_context_tokens": 200,
+      "coverage": 1.0,
+      "char_coverage": 1.0,
+      "evidence_spans": 4,
+      "covered_spans": 4
+    },
+    {
+      "config": "C",
+      "case_id": "DEV-H02",
+      "budget_k": 3,
+      "budget_tokens": 219,
+      "effective_k": 3,
+      "selected_context_tokens": 211,
+      "coverage": 1.0,
+      "char_coverage": 1.0,
+      "evidence_spans": 4,
+      "covered_spans": 4
+    },
+    {
+      "config": "A",
+      "case_id": "DEV-H02",
+      "budget_k": 4,
+      "budget_tokens": 287,
+      "effective_k": 4,
+      "selected_context_tokens": 287,
+      "coverage": 1.0,
+      "char_coverage": 1.0,
+      "evidence_spans": 4,
+      "covered_spans": 4
+    },
+    {
+      "config": "B",
+      "case_id": "DEV-H02",
+      "budget_k": 4,
+      "budget_tokens": 287,
+      "effective_k": 6,
+      "selected_context_tokens": 280,
+      "coverage": 1.0,
+      "char_coverage": 1.0,
+      "evidence_spans": 4,
+      "covered_spans": 4
+    },
+    {
+      "config": "C",
+      "case_id": "DEV-H02",
+      "budget_k": 4,
+      "budget_tokens": 287,
+      "effective_k": 4,
+      "selected_context_tokens": 268,
+      "coverage": 1.0,
+      "char_coverage": 1.0,
+      "evidence_spans": 4,
+      "covered_spans": 4
+    }
+  ],
+  "context_tokens": [
+    {
+      "config": "A",
+      "case_id": "DEV-R01",
+      "k": 3,
+      "context_tokens": 249
+    },
+    {
+      "config": "A",
+      "case_id": "DEV-R01",
+      "k": 4,
+      "context_tokens": 313
+    },
+    {
+      "config": "A",
+      "case_id": "DEV-R02",
+      "k": 3,
+      "context_tokens": 285
+    },
+    {
+      "config": "A",
+      "case_id": "DEV-R02",
+      "k": 4,
+      "context_tokens": 404
+    },
+    {
+      "config": "A",
+      "case_id": "DEV-H01",
+      "k": 3,
+      "context_tokens": 229
+    },
+    {
+      "config": "A",
+      "case_id": "DEV-H01",
+      "k": 4,
+      "context_tokens": 304
+    },
+    {
+      "config": "A",
+      "case_id": "DEV-H02",
+      "k": 3,
+      "context_tokens": 219
+    },
+    {
+      "config": "A",
+      "case_id": "DEV-H02",
+      "k": 4,
+      "context_tokens": 287
+    },
+    {
+      "config": "B",
+      "case_id": "DEV-R01",
+      "k": 3,
+      "context_tokens": 207
+    },
+    {
+      "config": "B",
+      "case_id": "DEV-R01",
+      "k": 4,
+      "context_tokens": 276
+    },
+    {
+      "config": "B",
+      "case_id": "DEV-R02",
+      "k": 3,
+      "context_tokens": 154
+    },
+    {
+      "config": "B",
+      "case_id": "DEV-R02",
+      "k": 4,
+      "context_tokens": 256
+    },
+    {
+      "config": "B",
+      "case_id": "DEV-H01",
+      "k": 3,
+      "context_tokens": 150
+    },
+    {
+      "config": "B",
+      "case_id": "DEV-H01",
+      "k": 4,
+      "context_tokens": 193
+    },
+    {
+      "config": "B",
+      "case_id": "DEV-H02",
+      "k": 3,
+      "context_tokens": 133
+    },
+    {
+      "config": "B",
+      "case_id": "DEV-H02",
+      "k": 4,
+      "context_tokens": 200
+    },
+    {
+      "config": "C",
+      "case_id": "DEV-R01",
+      "k": 3,
+      "context_tokens": 285
+    },
+    {
+      "config": "C",
+      "case_id": "DEV-R01",
+      "k": 4,
+      "context_tokens": 334
+    },
+    {
+      "config": "C",
+      "case_id": "DEV-R02",
+      "k": 3,
+      "context_tokens": 274
+    },
+    {
+      "config": "C",
+      "case_id": "DEV-R02",
+      "k": 4,
+      "context_tokens": 363
+    },
+    {
+      "config": "C",
+      "case_id": "DEV-H01",
+      "k": 3,
+      "context_tokens": 205
+    },
+    {
+      "config": "C",
+      "case_id": "DEV-H01",
+      "k": 4,
+      "context_tokens": 267
+    },
+    {
+      "config": "C",
+      "case_id": "DEV-H02",
+      "k": 3,
+      "context_tokens": 211
+    },
+    {
+      "config": "C",
+      "case_id": "DEV-H02",
+      "k": 4,
+      "context_tokens": 268
+    }
+  ],
+  "latency_ms": {
+    "A": {
+      "per_stage_mean": {
+        "bm25": 0.886675,
+        "reranking": 88.688125,
+        "semantic": 538.4236
+      },
+      "per_case_total": {
+        "DEV-R01": 652.2103,
+        "DEV-R02": 609.9318,
+        "DEV-H01": 627.3026,
+        "DEV-H02": 622.5489
+      },
+      "total": 2511.9936
+    },
+    "B": {
+      "per_stage_mean": {
+        "bm25": 1.751175,
+        "reranking": 85.55255,
+        "semantic": 919.013725
+      },
+      "per_case_total": {
+        "DEV-R01": 988.5556,
+        "DEV-R02": 1022.6416,
+        "DEV-H01": 1029.671,
+        "DEV-H02": 984.4016
+      },
+      "total": 4025.2698
+    },
+    "C": {
+      "per_stage_mean": {
+        "bm25": 1.435775,
+        "reranking": 84.56785,
+        "semantic": 1230.09155
+      },
+      "per_case_total": {
+        "DEV-R01": 1344.8493,
+        "DEV-R02": 1265.7707,
+        "DEV-H01": 1354.6253,
+        "DEV-H02": 1299.1354
+      },
+      "total": 5264.3807
+    }
+  },
+  "framework_cross_check": {
+    "valid_for": "A",
+    "not_applicable_for": [
+      "B",
+      "C"
+    ],
+    "reason": "dataset corpus_index judgments are bound to the baseline corpus; B and C use config-local indices, so chunking-independent span coverage is the comparable measure",
+    "runs": {
+      "3": {
+        "per_case": {
+          "DEV-R01": 0.5,
+          "DEV-R02": 1.0,
+          "DEV-H01": 0.0,
+          "DEV-H02": 1.0
+        },
+        "mean": 0.625
+      },
+      "4": {
+        "per_case": {
+          "DEV-R01": 1.0,
+          "DEV-R02": 1.0,
+          "DEV-H01": 0.0,
+          "DEV-H02": 1.0
+        },
+        "mean": 0.75
+      }
+    }
+  },
+  "comparison": {
+    "evidence_recall_mean": {
+      "3": {
+        "A": 0.625,
+        "B": 0.5,
+        "C": 0.75,
+        "delta_vs_A": {
+          "B": -0.125,
+          "C": 0.125
+        }
+      },
+      "4": {
+        "A": 0.75,
+        "B": 0.625,
+        "C": 0.75,
+        "delta_vs_A": {
+          "B": -0.125,
+          "C": 0.0
+        }
+      }
+    },
+    "budget_mean": {
+      "k3": {
+        "A": 0.625,
+        "B": 0.625,
+        "C": 0.75,
+        "delta_vs_A": {
+          "B": 0.0,
+          "C": 0.125
+        }
+      },
+      "k4": {
+        "A": 0.75,
+        "B": 0.625,
+        "C": 0.75,
+        "delta_vs_A": {
+          "B": -0.125,
+          "C": 0.0
+        }
+      }
+    }
+  },
+  "notes": [
+    "relevance judgments are partial: evidence recall (E-013 span coverage over original document passages) is a lower bound",
+    "the dataset's corpus_index judgments are bound to configuration A's corpus: framework recall is cross-checked for A only; configurations B and C carry config-local indices, so chunking-independent span coverage is the comparable measure",
+    "configuration C keeps its added metadata (document title and section hierarchy) in a separate field that is excluded from the score view: metadata is never credited as evidence",
+    "source content coverage counts non-whitespace substantive characters; CRLF and blank-line normalization is whitespace, not content",
+    "retrieval configuration unchanged across A/B/C: BM25 top-5, semantic top-5, semantic-first rank union, cross-encoder rerank; only the corpus configuration varies",
+    "latency is steady-state (models warmed up once before timing); the semantic stage encodes the whole configuration corpus per case, exactly as the legacy configuration does",
+    "token budgets are per case: budget_k is configuration A's formatted-context token count at k (tiktoken cl100k_base); each configuration selects the longest reranked prefix whose formatted context fits the budget",
+    "embedding truncation risk is measured with the embedding model's own tokenizer against its max sequence length; longer chunks are embedded prefix-only",
+    "configurations B and C exist only for this experiment: the production corpus file and the golden dataset are unchanged"
+  ]
+}

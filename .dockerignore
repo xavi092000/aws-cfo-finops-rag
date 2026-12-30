@@ -1,7 +1,34 @@
-.venv
-__pycache__
-*.pyc
-outputs/*.mp3
-outputs/pipeline_events.jsonl
+# Secrets and local environment files must never enter the build context/image.
 .env
+.env.*
+!.env.example
+*.pem
+*.key
+
+# Version control, editors, local virtualenvs and caches.
 .git
+.github
+.idea
+.vscode
+.venv*
+**/__pycache__
+**/*.pyc
+**/*.pyo
+.pytest_cache
+.mypy_cache
+.ruff_cache
+
+# Local-only state, generated artifacts and binary media.
+models
+outputs
+screenshots
+files_for_chatgpt
+files_for_chatgpt.zip
+*.mp3
+*.wav
+*.onnx
+
+# Tests and cloud provisioning state are not needed at runtime.
+operator_tests
+terraform
+evaluations/experiments

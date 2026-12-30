@@ -1,0 +1,17 @@
+# Lightweight dependencies for offline unit tests / static manifest checks.
+# The Docker image installs requirements-api.txt (including torch and models).
+fastapi==0.115.6
+uvicorn==0.34.0
+httpx==0.29.0
+pydantic==2.13.4
+pandas==2.3.3
+numpy==2.4.6
+PyYAML>=6,<7
+python-dotenv>=1,<2
+requests>=2.31,<3
+openai>=1.30,<3
+rank-bm25>=0.2,<1
+prometheus-client==0.21.1
+opentelemetry-api==1.29.0
+opentelemetry-sdk==1.29.0
+opentelemetry-exporter-otlp-proto-http==1.29.0

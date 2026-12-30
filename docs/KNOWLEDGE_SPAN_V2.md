@@ -1,0 +1,5 @@
+# V2 comparison — corrected subset judge and candidate IDs
+Generic punctuation/connector boundary heuristic proposes exact text candidates. Model selects immutable candidate IDs. Strict schema, unique nonoverlapping verbatim spans enforced. The judge receives both analytical tasks and knowledge tasks, explicitly excludes independent numerical work from review. Same two-stage protocol for GPT-4.1-mini and GPT-5.4-mini; no retries, max 16 paid requests total for 4 hybrids across models; general question preserved at zero API cost.
+No dataset, retrieval, legacy, or existing files modified. No gold evidence in model calls. Candidate heuristic not a universal extractor; no suitable boundary blocks. Targeted 5 cases, not generalization. Tests and check free. Models not called in patch builder. CLI:
+python -m evaluations.knowledge_span_comparison --check --input outputs/query_understanding/geo2-v4-regression/results.json
+python -m evaluations.knowledge_span_comparison --live --input outputs/query_understanding/geo2-v4-regression/results.json --output outputs/knowledge_retrieval/span-comparison-v2.json

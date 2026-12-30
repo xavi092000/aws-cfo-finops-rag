@@ -8,6 +8,14 @@ __pycache__/
 
 # Environment variables
 .env
+.env.*
+!.env.example
+
+# Local model weights are downloaded separately (see docs/VOICE_AGENT_V1.md)
+models/
+
+# Sealed benchmark split: do not upload/publish
+evaluations/geo2_benchmark/heldout_sealed.json
 
 # Outputs
 outputs/

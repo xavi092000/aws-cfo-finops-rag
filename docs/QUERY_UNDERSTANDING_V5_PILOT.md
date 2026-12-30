@@ -1,0 +1,7 @@
+# V5 integrated pilot
+Additive adapter reuses V4 operation schema, original Pydantic Understanding and gate. Knowledge route: pure general retains full original; hybrid selects exact candidate IDs (including contiguous combinations), or quotes exact original text if no candidate works; non-knowledge routes have no spans. Strict wire schema and deterministic unique-substring/order/overlap validation; judge sees actual decomposed analytical tasks and excerpts in one review. One generator and one judge per attempt, at most one correction from existing gate (32 API calls for 8 cases); invalid wire normalization can fail closed before correction. No separate extraction calls. No live API from builder.
+Pilot uses eight development cases outside the five targeted retrieval pilots; they were not unseen overall (previous V3 benchmark). Execute approved plans through the deterministic Analytical Engine and existing retrieval; only score expected values/passages after execution. Safety checks only expected behavior, not the message text or full security. No final answer generation or held-out evaluation. No claim of generalized segmentation success. Local CSV and local models needed to run. No existing source changed.
+Check:
+python -m evaluations.query_understanding_v5_pilot --check
+Live explicit paid opt-in:
+python -m evaluations.query_understanding_v5_pilot --live --output outputs/query_understanding/geo2-v5-pilot.json

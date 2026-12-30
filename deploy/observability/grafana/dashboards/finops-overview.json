@@ -1,0 +1,162 @@
+{
+  "annotations": {"list": []},
+  "description": "FinOps Agentic Platform API overview. LLM tokens and cost are recorded only when reported by the provider; cost stays zero when unavailable. Panels never contain prompts, answers or secrets.",
+  "editable": false,
+  "graphTooltip": 1,
+  "id": null,
+  "links": [],
+  "panels": [
+    {
+      "type": "timeseries",
+      "title": "HTTP request rate by route",
+      "description": "Requests per second by bounded route template and method.",
+      "gridPos": {"x": 0, "y": 0, "w": 12, "h": 8},
+      "id": 1,
+      "datasource": {"type": "prometheus", "uid": "finops-prometheus"},
+      "fieldConfig": {"defaults": {"unit": "reqps"}, "overrides": []},
+      "targets": [
+        {
+          "refId": "A",
+          "expr": "sum by (route, method) (rate(finops_http_requests_total[5m]))",
+          "legendFormat": "{{method}} {{route}}"
+        }
+      ]
+    },
+    {
+      "type": "timeseries",
+      "title": "HTTP p95 latency by route",
+      "description": "95th percentile request duration from Prometheus histogram buckets.",
+      "gridPos": {"x": 12, "y": 0, "w": 12, "h": 8},
+      "id": 2,
+      "datasource": {"type": "prometheus", "uid": "finops-prometheus"},
+      "fieldConfig": {"defaults": {"unit": "s"}, "overrides": []},
+      "targets": [
+        {
+          "refId": "A",
+          "expr": "histogram_quantile(0.95, sum by (le, route) (rate(finops_http_request_duration_seconds_bucket[5m])))",
+          "legendFormat": "p95 {{route}}"
+        }
+      ]
+    },
+    {
+      "type": "timeseries",
+      "title": "FinOps turn outcomes (released / blocked / timeout / errors)",
+      "description": "Harness results including released, blocked by validation gates, timeouts, cancellations and overload.",
+      "gridPos": {"x": 0, "y": 8, "w": 8, "h": 8},
+      "id": 3,
+      "datasource": {"type": "prometheus", "uid": "finops-prometheus"},
+      "fieldConfig": {"defaults": {"unit": "short"}, "overrides": []},
+      "targets": [
+        {
+          "refId": "A",
+          "expr": "sum by (status) (increase(finops_ask_total[5m]))",
+          "legendFormat": "{{status}}"
+        }
+      ]
+    },
+    {
+      "type": "timeseries",
+      "title": "Queries blocked by validation gate",
+      "description": "Blocked outcomes by validation stage: query_understanding, analytical_execution, knowledge_retrieval, response_gate.",
+      "gridPos": {"x": 8, "y": 8, "w": 8, "h": 8},
+      "id": 4,
+      "datasource": {"type": "prometheus", "uid": "finops-prometheus"},
+      "fieldConfig": {"defaults": {"unit": "short"}, "overrides": []},
+      "targets": [
+        {
+          "refId": "A",
+          "expr": "sum by (stage) (increase(finops_validation_gate_blocked_total[5m]))",
+          "legendFormat": "{{stage}}"
+        }
+      ]
+    },
+    {
+      "type": "timeseries",
+      "title": "Harness concurrency and saturation",
+      "description": "Occupied worker slots, capacity, active in-memory sessions and saturation ratio. Session state is per process, not shared across replicas.",
+      "gridPos": {"x": 16, "y": 8, "w": 8, "h": 8},
+      "id": 5,
+      "datasource": {"type": "prometheus", "uid": "finops-prometheus"},
+      "fieldConfig": {"defaults": {"unit": "short"}, "overrides": []},
+      "targets": [
+        {"refId": "A", "expr": "finops_harness_saturation_ratio", "legendFormat": "saturation ratio"},
+        {"refId": "B", "expr": "finops_harness_occupied_slots", "legendFormat": "occupied slots"},
+        {"refId": "C", "expr": "finops_harness_capacity", "legendFormat": "capacity"},
+        {"refId": "D", "expr": "finops_harness_sessions", "legendFormat": "active sessions"}
+      ]
+    },
+    {
+      "type": "timeseries",
+      "title": "V3 stage p95 latency",
+      "description": "Per-stage worker latency: query_understanding, analytical_execution, knowledge_retrieval, response_gate.",
+      "gridPos": {"x": 0, "y": 16, "w": 12, "h": 8},
+      "id": 6,
+      "datasource": {"type": "prometheus", "uid": "finops-prometheus"},
+      "fieldConfig": {"defaults": {"unit": "s"}, "overrides": []},
+      "targets": [
+        {
+          "refId": "A",
+          "expr": "histogram_quantile(0.95, sum by (le, stage) (rate(finops_stage_latency_seconds_bucket[5m])))",
+          "legendFormat": "p95 {{stage}}"
+        }
+      ]
+    },
+    {
+      "type": "timeseries",
+      "title": "LLM tokens reported by provider",
+      "description": "Prompt, completion and total token rates; recorded only when reported by the provider.",
+      "gridPos": {"x": 12, "y": 16, "w": 12, "h": 8},
+      "id": 7,
+      "datasource": {"type": "prometheus", "uid": "finops-prometheus"},
+      "fieldConfig": {"defaults": {"unit": "short"}, "overrides": []},
+      "targets": [
+        {
+          "refId": "A",
+          "expr": "sum by (kind) (rate(finops_llm_tokens_total[5m]))",
+          "legendFormat": "{{kind}} tokens/s"
+        }
+      ]
+    },
+    {
+      "type": "timeseries",
+      "title": "LLM cost reported by provider (USD)",
+      "description": "Cost rate is only meaningful and populated when the provider reports cost_usd; otherwise it stays zero because cost is unavailable.",
+      "gridPos": {"x": 0, "y": 24, "w": 12, "h": 8},
+      "id": 8,
+      "datasource": {"type": "prometheus", "uid": "finops-prometheus"},
+      "fieldConfig": {"defaults": {"unit": "currencyUSD"}, "overrides": []},
+      "targets": [
+        {
+          "refId": "A",
+          "expr": "sum(rate(finops_llm_cost_usd_total[5m]))",
+          "legendFormat": "cost USD/s"
+        }
+      ]
+    },
+    {
+      "type": "stat",
+      "title": "HTTP 5xx ratio",
+      "description": "Share of HTTP requests returning 5xx.",
+      "gridPos": {"x": 12, "y": 24, "w": 12, "h": 8},
+      "id": 9,
+      "datasource": {"type": "prometheus", "uid": "finops-prometheus"},
+      "fieldConfig": {"defaults": {"unit": "percentunit"}, "overrides": []},
+      "targets": [
+        {
+          "refId": "A",
+          "expr": "sum(rate(finops_http_requests_total{status=~\"5..\"}[5m])) / clamp_min(sum(rate(finops_http_requests_total[5m])), 1e-9)",
+          "legendFormat": "5xx ratio"
+        }
+      ]
+    }
+  ],
+  "refresh": "30s",
+  "schemaVersion": 39,
+  "tags": ["finops", "api", "observability"],
+  "templating": {"list": []},
+  "time": {"from": "now-1h", "to": "now"},
+  "timezone": "browser",
+  "title": "FinOps Agentic Platform — Overview",
+  "uid": "finops-overview",
+  "version": 1
+}
